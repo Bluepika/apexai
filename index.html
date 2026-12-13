@@ -1,0 +1,1800 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>APEX GT 0.10.2 — Raceline</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#172434;color:white;font:600 15px Arial,sans-serif;overflow:hidden;--y:#edff39}canvas,#shade{position:fixed;inset:0}#shade{background:linear-gradient(90deg,#06101ee6,transparent 62%),linear-gradient(#09182977,transparent 24%,transparent 65%,#060c18dc);pointer-events:none}
+header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer,main,#race{position:fixed;left:5%;right:5%}header{top:5%}b,h1,strong{font-weight:1000;font-style:italic;letter-spacing:-.055em}b{font-size:32px}b i{display:inline-block;background:var(--y);height:23px;width:8px;transform:skew(-24deg);box-shadow:11px 0 var(--y),22px 0 var(--y);margin-right:31px}small,label{font:bold 11px Arial;letter-spacing:.16em}header small{border-left:1px solid #fff6;padding:6px 18px;margin-left:16px}button{cursor:pointer;border:1px solid #fff4;color:white;background:#0c1523a8;font:bold 14px Arial;border-radius:9px;padding:12px 16px}button:hover,button:active{color:var(--y);border-color:var(--y)}main{top:21%;pointer-events:none}label{color:var(--y)}h1{font-size:min(5.1vw,9vh);line-height:.94;margin:16px 0;text-transform:uppercase;letter-spacing:-.06em}#meta{font-size:14px;color:#dae6ef}svg{width:min(23vw,31vh);height:17vh;margin-top:3vh;overflow:visible;filter:drop-shadow(0 3px 5px #0007)}footer{bottom:6%;gap:14px}.pick,#go{height:94px;border-radius:14px}.pick{background:#0b1421ed;border:1px solid #ffffff40;flex:1;display:flex;align-items:center;justify-content:space-between;padding:8px;min-width:0}.pick button{background:none;border:none;font-size:28px;padding:12px}.pick div{flex:1;min-width:0;padding:0 8px}.pick small{color:#acbac9}.pick p{margin:7px 0 0;font-size:clamp(13px,1.5vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#go{background:var(--y);color:#101516;width:23%;font-size:20px;border:none}#go:hover{background:white}#go span{margin-left:12%;font-size:26px}#race{top:5%;align-items:flex-start;text-shadow:0 2px 6px #000}strong{font-size:38px}#nav{position:fixed;bottom:7%;left:5%}#notice{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-size:22px;color:var(--y)}dialog{color:white;background:#111b28;border:1px solid #ffffff35;border-radius:18px;width:400px;padding:30px;line-height:2}dialog::backdrop{background:#041020a8}dialog button{margin-top:15px;width:100%}#touch{display:none} [hidden]{display:none!important}
+@media(pointer:coarse){#touch{position:fixed;display:flex;bottom:3%;left:3%;right:3%;justify-content:space-between}#touch button{padding:20px;font-size:18px}#speed,#nav{bottom:23%}}
+@media(max-width:820px),(max-height:550px){header small{display:none}.pick,#go{height:66px}.pick button,.pick div,.pick{padding:4px}.pick small{font-size:9px}#go{font-size:15px}#go span{display:none}footer{gap:6px}h1{margin:8px 0}button{padding:9px}}
+@media(max-aspect-ratio:1/1){footer{display:grid;grid-template-columns:1fr 1fr;bottom:3%}#go{grid-column:span 2;width:100%;height:54px}main{top:16%}h1{font-size:min(7.6vw,7vh)!important}main svg{position:absolute;right:1%;top:-4%;width:19vw;height:11vh}header{top:3%}#shade{background:linear-gradient(#051223ac,transparent 70%,#051223aa)}#meta{font-size:12px}}
+
+#engine{font:12px/1.5 Arial;color:#a4b6ca;margin:12px 0 3px}
+#weather:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--y);margin:0 9px 1px 0}
+#weather[aria-pressed=true]:before{background:#4fcaff}
+#go:disabled{opacity:.64;cursor:wait}
+#notice{white-space:nowrap;text-shadow:0 2px 6px #000}
+#race .flex{flex-shrink:0}
+@media(max-height:550px){main{top:23%}main svg{height:13vh}#meta{font-size:11px}#race{top:3%}}
+@media(max-width:600px){header .flex,#race .flex{gap:4px}button{font-size:12px;padding:9px 7px}header b{font-size:21px}b i{height:15px;width:6px;box-shadow:8px 0 var(--y),16px 0 var(--y);margin-right:24px}header small{display:none}#weather:before{display:none}#notice{font-size:16px}#lap{font-size:10px}#race{gap:1px}#time{font-size:29px}}
+#specs{pointer-events:auto;display:flex;align-items:center;margin-top:3vh;text-align:left;border:none;background:transparent;padding:0;gap:min(2vw,29px);color:white}
+#specs span{display:flex;flex-direction:column;gap:4px;font:bold italic clamp(15px,1.68vw,25px) Arial;text-shadow:0 1px 4px #0009}
+#specs small{font:700 10px Arial;letter-spacing:.08em;color:#dbe0ea}
+#specs em{font:700 13px Arial;color:var(--y)}
+#specs:hover em{text-decoration:underline}
+#sheet{line-height:1.5;max-height:92vh;overflow:auto;touch-action:pan-y}
+#sheet *{touch-action:pan-y}
+#sheet table{width:100%;border-collapse:collapse;margin:12px 0 16px}
+#sheet h2{font-style:italic;margin:7px 0}
+#sheet td{padding:8px 0;border-bottom:1px solid #ffffff20;font-size:14px}
+#sheet td+td{text-align:right;color:var(--y);font-weight:bold}
+#sheet a{color:var(--y);font-size:13px;display:inline-block;margin:10px 0}
+#sheet small{line-height:1.6;letter-spacing:0;color:#b6c6d2}
+@media(max-aspect-ratio:1/1){#specs{margin-top:1.5vh;gap:4vw}#specs small{font-size:9px}#specs span{font-size:14px}#specs em{font-size:12px}}
+@media(max-height:610px) and (orientation:landscape){#specs{margin-top:1.3vh}#specs span{display:none}#specs em{font-size:12px}#panel{line-height:1.25;padding:15px;max-height:94vh;overflow:auto}#panel,#panel *{touch-action:pan-y}#panel button{margin-top:6px}#panel p{margin:6px 0}}
+#tuning{margin:12px 0;border-top:1px solid #ffffff30;padding-top:14px}
+#tuning label{font-size:14px;color:white;letter-spacing:0}
+#percent{color:var(--y);font:italic 900 19px Arial}
+#sensitivity{width:100%;margin:6px 0;accent-color:var(--y);height:24px;touch-action:none}
+#tuning small{font-size:11px;letter-spacing:0;color:#abbccc}
+#tuning #neutral{padding:4px 9px;font-size:12px;width:auto;margin:0}
+#panel{max-height:92vh;overflow:auto;line-height:1.6;touch-action:pan-y}
+#panel p{font-size:14px;touch-action:pan-y}
+#spin{position:fixed;bottom:calc(6% + 110px);right:5%;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.035em;text-shadow:0 1px 3px #000;pointer-events:none}
+#paints{display:flex;align-items:center;gap:9px;background:#0c1424e6;border:1px solid #d0e2ff30;border-radius:26px;padding:9px 13px;pointer-events:auto;box-shadow:0 7px 22px #0002}
+#paints button,#customWell{border:1px solid #ffffff57;background:transparent;border-radius:22px;height:23px;min-width:23px;padding:0;position:relative;font-size:11px}
+#paints button:first-child{padding:0 8px;white-space:nowrap}
+#paints button:not(:first-child)::after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#fff5,transparent 47%,#0002);border-radius:100%}
+#paints button[aria-pressed=true],#customWell[data-selected=true]{outline:2px solid var(--y);outline-offset:2px}
+#paints button:hover,#customWell:focus-within{border-color:white;transform:scale(1.1)}
+#customWell{display:grid;place-items:center;background:conic-gradient(#ff6273,#ffee67,#38f7a7,#219dff,#af69fa,#ff6273)}
+#customWell:after{content:'+';color:white;border-radius:50%;background:#12223c;font:700 12px/15px Arial;text-align:center;width:15px;pointer-events:none}
+#customPaint{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+@media(max-width:1100px),(max-height:670px){#spin span{display:none}}
+@media(max-width:820px),(max-height:550px){#spin{bottom:calc(6% + 78px)}#paints{gap:8px}#paints button,#customWell{min-width:21px;height:21px}}
+@media(max-aspect-ratio:1/1){#spin{bottom:calc(3% + 145px);right:50%;transform:translateX(50%)}#spin span{display:none}}
+@media(max-width:500px){#paints{display:grid;grid-template-columns:auto repeat(6,1fr);gap:9px 13px;border-radius:17px}#paints button,#customWell{min-width:24px;height:24px}#paints button:first-child{grid-row:1/3;height:32px}#customWell{grid-column:8;grid-row:1/3}}
+@media(max-width:365px){#paints{gap:8px}#paints button,#customWell{min-width:21px;height:21px}}
+@media(max-height:500px) and (orientation:landscape){#spin{left:4%;right:auto}main svg{display:none}#paints{gap:7px;padding:6px 10px}#paints button,#customWell{height:18px;min-width:18px}}
+#telemetry{position:fixed;top:calc(5% + 108px);left:5%;width:255px;pointer-events:none;background:#081420dc;border-left:3px solid var(--y);padding:11px 13px 10px;font:600 12px/1.8 Arial,sans-serif;color:#b9c9da;box-shadow:0 6px 30px #0001}
+#telemetry div,.option{display:flex;align-items:center;justify-content:space-between}
+#telemetry div:first-child{color:white;letter-spacing:.08em;margin-bottom:4px;font-size:11px}
+#telemetry span{font-variant-numeric:tabular-nums;color:white;letter-spacing:0}
+#telemetry #mode{color:var(--y)}
+.option{margin-top:8px;cursor:pointer;padding-top:8px;border-top:1px solid #fff2}
+.option input{width:18px;height:18px;accent-color:var(--y)}
+@media(max-height:600px),(max-width:700px){#telemetry{top:calc(4% + 80px);font-size:10px;width:213px;line-height:1.55;padding:6px 8px;left:3%}#telemetry div:first-child{font-size:10px;margin:0}#race:has(#telemetry:not([hidden])) #notice{top:60%;font-size:13px}}
+@media(max-height:540px){#race:has(#telemetry:not([hidden])) #map{display:none}}
+#mixer{background:linear-gradient(145deg,#192535,#0c1422 76%);width:min(438px,94vw);padding:25px 26px 20px;max-height:92dvh;overflow:auto;line-height:1.45;touch-action:pan-y;box-shadow:0 26px 80px #0007;font-variant-numeric:tabular-nums}
+#mixer *{touch-action:pan-y}#mixer button{margin:0;padding:9px 13px;font-size:13px;width:auto;white-space:nowrap}
+#mixer h2{font-size:22px;letter-spacing:-.06em;margin:0}
+#mixer label{font-size:14px;letter-spacing:0;font-weight:700;color:white}
+#mixer .switch{display:flex;gap:8px;align-items:center;cursor:pointer}
+#mixer input[type=checkbox]{accent-color:var(--y);width:18px;height:18px;margin:0}
+#mixer .channel{border-top:1px solid #ffffff25;margin-top:18px;padding-top:18px}
+#mixer .channel small{letter-spacing:.07em;font-size:11px;display:block;color:#bac8d9;margin:4px 0 0}
+#mixer .channel .name{font-size:17px;font-weight:800;letter-spacing:-.02em}
+#mixer .level{display:grid;grid-template-columns:68px 1fr 48px;align-items:center;gap:10px;margin-top:14px}
+#mixer input[type=range]{width:100%;height:26px;accent-color:var(--y);touch-action:none;margin:0}
+#mixer output{color:var(--y);font-size:15px;text-align:right}
+#mixer button:disabled{color:#8794a4;border-color:#ffffff20;cursor:default}
+#mixer #closeMix{width:100%;background:var(--y);border:0;color:#101516;padding:13px;font-size:15px;margin-top:12px}
+#mixer #closeMix:hover{background:white}
+#mixer #mixStatus{color:var(--y);font-size:13px}
+#mixer #mixStatus:not(:empty){margin-top:10px}
+#mixer .song-option{margin-top:12px}
+#mixer .key{color:#adbed4;letter-spacing:.055em;font-weight:600;font-size:12px}
+#pauseSound{margin:10px 0 0;padding:9px 14px;width:100%;display:flex;align-items:center;justify-content:space-between}
+#pauseSound small{color:#bac8d9}
+@media(max-width:490px){#mixer{padding:18px 16px}#mixer .channel .name{font-size:15px}#mixer .channel small{font-size:10px;letter-spacing:0}#mixer .flex{gap:5px}#mixer button{padding:8px;font-size:12px}}
+/* Clear the chase view and keep the instruments outside the touch controls. */
+#speed{position:fixed;bottom:5.6%;right:4.3%;width:19em;pointer-events:none;isolation:isolate;color:white;--rpmColor:var(--y);font:750 clamp(12px,min(1.18vw,1.96vh),18px)/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+#speed::before{content:'';position:absolute;z-index:-1;inset:-1.3em -1.3em -1.12em -2.5em;background:linear-gradient(107deg,transparent 4%,#050e1b78 28%,#07111eab 78%,#07111e79);mask-image:linear-gradient(transparent,#000 31%,#000 86%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 31%,#000 86%,transparent)}
+.velocity{display:flex;align-items:baseline;justify-content:flex-end;gap:.52em;padding-bottom:.38em}
+#km{font:italic 900 4.6em/.92 Arial,sans-serif;letter-spacing:-.07em}
+#gear{color:var(--rpmColor);font:italic 900 3.27em/1 Arial,sans-serif;padding-right:.35em;margin-right:auto;position:relative;min-width:.82em;text-align:center}
+#gear:after{content:'';position:absolute;right:0;bottom:.045em;height:.76em;width:2px;background:#ffffff88;transform:skew(-14deg)}
+#speed .unit{font-size:1.02em;font-weight:900;letter-spacing:.015em}
+.gauge{display:grid;grid-template-columns:4.1em 1fr 3.3em;gap:.49em;align-items:center;min-height:1.49em;--bar:#41f0a7}
+.gauge.brake{--bar:#ff524c}
+.gauge.revs{--bar:var(--rpmColor);margin-bottom:.29em}
+.gauge span:first-child{font-size:.88em;font-weight:800;white-space:nowrap;letter-spacing:-.03em}
+.gauge.revs span:first-child{letter-spacing:.06em}
+.gauge span:last-child{text-align:right;font-weight:900;font-size:.98em}
+.meter{height:.53em;background:#ced9eb47;box-shadow:0 0 0 1px #06102048;overflow:hidden;transform:skewX(-14deg)}
+.meter>div{background:var(--bar);height:100%;transform-origin:left;transform:scaleX(0)}
+.revs .meter{height:.85em;mask:repeating-linear-gradient(to right,#000 0 calc(5% - 1.5px),transparent calc(5% - 1.5px) 5%);-webkit-mask:repeating-linear-gradient(to right,#000 0 calc(5% - 1.5px),transparent calc(5% - 1.5px) 5%)}
+#speed[data-shift="near"]{--rpmColor:#ffb835}
+#speed[data-shift="shift"]{--rpmColor:#ff5747}
+#speed #revs{color:var(--rpmColor);font-size:1.07em}
+@media(max-width:790px),(max-height:550px){#speed{font-size:11px;width:17.7em}#km{font-size:3.8em}#gear{font-size:2.9em}}
+@media(max-width:540px){#speed{font-size:11px;width:min(54vw,18.5em);right:4%}#speed .gauge{grid-template-columns:3.8em 1fr 3em;gap:.36em}.gauge span:first-child{font-size:.91em}#km{font-size:3.45em}}
+@media(pointer:coarse){#speed,#nav{bottom:max(100px,15vh)}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:530px){#speed,#nav{bottom:72px}#touch button{padding:12px 17px;font-size:16px}#km{font-size:3.3em}#speed{width:16.4em}#gear{font-size:2.45em}}
+#circuitView{display:flex;align-items:center;gap:min(1.6vw,22px)}
+#courseTools,#climb{width:clamp(130px,13vw,200px);text-shadow:0 1px 6px #001}
+#courseTools{margin-top:2vh}#courseTools small{font-size:10px;color:#e2ebf1}
+#relief svg,#elevation svg{display:block;position:static;width:100%;height:auto;margin:6px 0}
+#practice{pointer-events:auto;display:block;font-size:clamp(12px,1vw,14px);background:#0b1423ae;color:var(--y);padding:8px 12px;margin-top:10px;border-color:#edff3977}
+#practice:hover{color:#101516;background:var(--y)}
+#climb{margin-top:14px;font:700 14px Arial;letter-spacing:.025em}
+#corner{font-size:15px;letter-spacing:-.02em}
+#grade{color:var(--y)}#alt{color:#e4edf1}
+#nav:has(#climb:not([hidden])) #map svg{width:clamp(130px,13vw,200px);height:min(14vh,155px)}
+@media(max-aspect-ratio:1/1),(max-height:610px){#courseTools{margin-top:8px;width:auto}#relief,#courseTools small{display:none}#practice{padding:6px 10px;margin-top:0}#climb{width:115px;font-size:12px}#corner{font-size:12px}#nav:has(#climb:not([hidden])) #map svg{width:106px;height:12vh}}
+@media(max-height:550px),(max-width:510px){#climb{margin-top:4px}#elevation{display:none}#climb .flex{margin-top:2px}#nav:has(#climb:not([hidden])) #map svg{width:86px;height:14vh}#nav{left:3%}}
+#race:has(#telemetry:not([hidden])) #climb{display:none}
+#diagnostic{position:fixed;bottom:0;left:0;pointer-events:none;max-width:100vw;background:#000d;color:white;padding:4px 8px;white-space:pre-wrap;z-index:8;font:11px/1.3 monospace}
+#guideNote span{font-weight:bold;color:#4ef8c6}#guideNote span:nth-child(2){color:#ffcb50}#guideNote span:last-child{color:#ff7468}
+#courseTools{width:max-content;max-width:210px}#relief{width:clamp(130px,13vw,200px)}
+#practice{white-space:nowrap}
+#panel{overflow-y:auto;overscroll-behavior:contain}
+@media(max-height:510px) and (orientation:landscape){#practice{margin-top:0;font-size:11px}#courseTools{margin-top:3px}#specs{margin-top:4px}}
+#brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+#release{font:800 16px/1.1 Arial;color:var(--y);letter-spacing:.01em;text-shadow:0 2px 8px #0008}
+#garageGuide{display:flex;align-items:center;gap:7px;color:#eef5f9;white-space:nowrap}
+#garageGuide:before{content:'';width:4px;height:13px;transform:skew(-25deg);background:currentColor;box-shadow:6px 0 currentColor;margin-right:7px}
+#garageGuide[aria-pressed=true]{border-color:#60fbd989;color:#67ffda;background:#082329df}
+#garageGuide:hover,#garageGuide:focus-visible{border-color:white}
+#garageGuide kbd{font:700 12px/1 Arial;border:1px solid #ffffff55;border-radius:4px;padding:3px 5px;color:white}
+#lineState{min-width:2.1em;text-align:left}
+@media(max-width:1000px){header small,#garageGuide kbd{display:none}header .flex{gap:6px}header button{padding:10px 11px}}
+@media(max-width:700px){#brand{flex-direction:column;align-items:flex-start;gap:3px}#release{font-size:13px}header .flex{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}header button{font-size:12px;line-height:16px;padding:6px 8px}#garageGuide{justify-content:center;gap:4px}#garageGuide:before{display:none}#lineState{min-width:0}header{top:2.4%}main{top:max(16%,86px)}}
+@media(max-width:700px) and (orientation:landscape){header .flex{display:flex}header button{padding:6px}header{top:3%}main{top:21%}}
+</style><output id="diagnostic" hidden></output>
+<div id="menu"><div id="shade"></div><header><div id="brand"><b><i></i>APEX</b><span id="release">v0.10.2</span><small>TIME ATTACK</small></div><div class="flex"><button id="garageGuide" aria-pressed="true" aria-label="추천 주행선" aria-keyshortcuts="L" title="추천 주행선 전환 (L)">주행선 <span id="lineState">ON</span><kbd>L</kbd></button><button title="노면 상태 변경" id="weather" aria-pressed="false">건조 노면</button><button id="sound" aria-haspopup="dialog" title="사운드 설정 및 미리 듣기">사운드 ON</button><button id="help">조작 설정</button></div></header>
+<main><label id="country"></label><h1 id="title"></h1><div id="meta"></div><div id="circuitView"><div id="route"></div><div id="courseTools"><small>ELEVATION</small><div id="relief"></div><button id="practice" title="610 m 지점에서 시작합니다. 기록은 저장되지 않습니다" disabled>오 루주 연습　↗</button></div></div><button id="specs" aria-label="차량 성능표 보기"></button></main>
+<div id="spin"><span>↔　드래그해서 차량 회전</span>
+<div id="paints" role="group" aria-label="차량 색상">
+<button aria-label="기본색" title="기본색" aria-pressed="true">기본색</button>
+<button aria-label="펄 화이트" title="펄 화이트" data-color="#f5f4ee"></button>
+<button aria-label="실버" title="실버" data-color="#bfc5cf"></button>
+<button aria-label="그라파이트" title="그라파이트" data-color="#444b59"></button>
+<button aria-label="블랙" title="블랙" data-color="#0e1016"></button>
+<button aria-label="레이싱 레드" title="레이싱 레드" data-color="#ef1015"></button>
+<button aria-label="오렌지" title="오렌지" data-color="#ff7300"></button>
+<button aria-label="옐로" title="옐로" data-color="#ffcf09"></button>
+<button aria-label="라임" title="라임" data-color="#76ea12"></button>
+<button aria-label="브리티시 그린" title="브리티시 그린" data-color="#006246"></button>
+<button aria-label="코발트 블루" title="코발트 블루" data-color="#1156e9"></button>
+<button aria-label="바이올렛" title="바이올렛" data-color="#7426c8"></button>
+<button aria-label="로즈" title="로즈" data-color="#f32d83"></button>
+<label id="customWell" title="직접 색상 선택"><input id="customPaint" aria-label="직접 색상 선택" type="color" value="#ff1016"></label></div></div><footer><div class="pick"><button aria-label="이전 트랙">‹</button><div><small id="tn"></small><p id="track"></p></div><button aria-label="다음 트랙">›</button></div><div class="pick"><button aria-label="이전 차량">‹</button><div><small id="cn"></small><p id="car"></p></div><button aria-label="다음 차량">›</button></div><button id="go" disabled>준비 중…</button></footer></div>
+<div id="race" hidden><div><label id="lap"></label><br><strong id="time"></strong><div id="best"></div></div><div class="flex"><button id="recover" aria-label="트랙 복귀">복귀 R</button><button id="cam">시점 C</button><button id="pause" aria-label="일시 정지">Ⅱ</button></div><aside id="telemetry" hidden>
+<div>TELEMETRY　/　T <span id="mode"></span></div>
+<div>앞바퀴 각도 좌·우<span id="wangle"></span></div>
+<div>슬립각 앞·뒤<span id="slips"></span></div>
+<div>차체 슬립각<span id="drift"></span></div>
+<div>요레이트 실측·기준 /s<span id="yaw"></span></div>
+<div>전륜 하중 비율<span id="load"></span></div>
+</aside><div id="nav"><div id="map"></div><div id="climb"><div id="corner"></div><div id="elevation"></div><div class="flex"><span id="alt"></span><span id="grade"></span></div></div></div><section id="speed" aria-label="주행 계기판">
+<div class="velocity"><span id="gear" aria-label="기어"></span><strong id="km">0</strong><span class="unit">KM/H</span></div>
+<div class="gauge revs"><span>RPM</span><div class="meter"><div id="rpm"></div></div><span id="revs">0</span></div>
+<div class="gauge gas"><span>스로틀</span><div class="meter"><div id="gasBar"></div></div><span id="gasValue">0%</span></div>
+<div class="gauge brake"><span>브레이크</span><div class="meter"><div id="brakeBar"></div></div><span id="brakeValue">0%</span></div>
+</section><div id="notice"></div><div id="touch"><div><button data-k="a">◀</button> <button data-k="d">▶</button></div><div><button data-k="s">제동 / 후진</button> <button data-k="w">가속</button></div></div></div>
+<dialog id="mixer" aria-labelledby="mixTitle">
+<div class="flex"><h2 id="mixTitle">사운드 설정</h2><label class="switch">전체 사운드 <span class="key">M</span><input id="master" type="checkbox" checked autocomplete="off"></label></div>
+<div class="channel">
+<div class="flex"><div><div class="name" id="voiceName"></div><small id="motorData"></small></div><button id="audition">엔진음 듣기</button></div>
+<div class="level"><label for="engineLevel">엔진음</label><input id="engineLevel" type="range" min="0" max="100" step="1"><output id="enginePercent" for="engineLevel"></output></div>
+</div>
+<div class="channel">
+<div class="flex"><div><div class="name">Slipstream</div><small>APEX ORIGINAL　·　160 BPM</small></div><button id="listen">음악 듣기</button></div>
+<div class="level"><label for="musicLevel">배경음악</label><input id="musicLevel" type="range" min="0" max="100" step="1"><output id="musicPercent" for="musicLevel"></output></div>
+<div class="song-option"><label class="switch"><input id="song" type="checkbox" checked autocomplete="off">주행 중 음악 재생 <span class="key">B</span></label></div>
+</div><div id="mixStatus" role="status"></div>
+<button id="closeMix">완료</button>
+</dialog>
+<dialog id="sheet"><label>VEHICLE DATA</label><h2 id="model"></h2><table><tbody id="rows"></tbody></table><small>건조 노면에서 가속·제동을 조정할 때 사용한 참고값입니다. 실제 시험 조건은 기록마다 다를 수 있습니다.</small><br><a id="source" target="_blank" rel="noopener noreferrer">FastestLaps에서 원문 보기 ↗</a><div id="credits" style="font-size:11px;line-height:1.5;margin-top:10px;color:#aec1cf"></div><button id="closeSheet">닫기</button></dialog>
+<dialog id="panel"><b>APEX</b>　<small>v0.10.2</small><div id="tuning"><div class="flex"><label for="sensitivity">조향 감도</label><output id="percent" for="sensitivity">100%</output></div><input id="sensitivity" type="range" min="70" max="130" value="100" step="5"><div class="flex"><small>정밀</small><button id="neutral">기본값</button><small>민첩</small></div>
+<div id="assistRow"><label class="option">코너링 보조<input type="checkbox" id="assisted" checked autocomplete="off"></label>
+<small>세 차량 모두 후륜구동입니다. 코너에서 가속하거나 제동할 때 뒤가 흐르면 짧게 역조향해 보세요. 보조를 끄면 기본 그립으로 주행합니다.</small></div>
+<label class="option">추천 주행선　L<input type="checkbox" id="guideToggle" checked autocomplete="off" aria-describedby="guideNote"></label>
+<small id="guideNote">TUM 최소 곡률 경로　<span>여유</span> · <span>감속 준비</span> · <span>제동</span></small>
+<label class="option">주행 데이터 표시　T<input type="checkbox" id="data" autocomplete="off"></label>
+<button id="pauseSound">사운드 설정 <small>엔진음 · 음악</small></button></div><p>W / ↑　 가속<br>S / ↓　 제동 · 정지 후 길게 눌러 후진<br>A D / ← →　 조향<br>− / +　 조향 감도 조절<br>C　 추적 · 후드 시점 전환<br>R　 트랙 중앙 복귀<br>ESC　 일시정지</p><small>자동 변속 · 속도 감응 조향 · 노면별 접지력</small><div id="engine"></div><button id="back">닫기</button><button id="restart">다시 시작</button><button id="exit">차고로</button></dialog>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Circuit GeoJSON: https://github.com/bacinger/f1-circuits
+Copyright (c) 2019-2025 Tomislav Bacinger (MIT, terms above)
+-->
+<script>
+window.addEventListener('error',function(e){
+  const go=document.getElementById('go')
+  if(e.target && e.target.id==='apexBundle'){
+    go.textContent='다시 불러오기'
+    go.disabled=false
+    go.onclick=function(){location.reload()}
+  }else if(e.message && e.message.includes('WebGL'))go.textContent='WebGL 2를 켜 주세요'
+},true)
+</script>
+<!--
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<!--
+Rapier 3D 0.12.0 / Dimforge (bundled and minified)
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2020 Dimforge EURL
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+--><!--
+// SPDX-License-Identifier: LGPL-3.0-only
+// Adapted 2026-12-13 for APEX GT from TUMFTM/racetrack-database tracks/Spa.csv.
+// Technical University of Munich, Chair of Automotive Technology. Width extraction
+// by Andressa de Paula Suiti. Map data © OpenStreetMap contributors (ODbL).
+// https://github.com/TUMFTM/racetrack-database  https://www.openstreetmap.org/copyright
+// Reduced centreline: sample index (about 5 m/row), east & south in decimetres.
+export const controls=[
+0,-2,-21, 12,-321,-529, 39,-1037,-1673, 55,-1463,-2350, 68,-1806,-2902, 70,-1858,-2987, 72,-1913,-3071, 75,-1981,-3204, 76,-1990,-3252, 78,-1971,-3347, 80,-1912,-3431, 81,-1872,-3459, 82,-1825,-3458, 84,-1731,-3429, 86,-1639,-3390, 90,-1456,-3307, 97,-1136,-3168, 108,-635,-2941, 123,20,-2577, 135,513,-2235, 143,829,-1990, 154,1220,-1605, 161,1457,-1347, 180,2099,-647, 192,2503,-204, 203,2874,202, 209,3082,418, 212,3196,515, 214,3279,569, 218,3459,658, 222,3631,758, 225,3759,838, 228,3873,934, 232,4000,1087, 238,4149,1348, 242,4221,1533, 247,4283,1775, 250,4308,1924, 254,4345,2121, 258,4406,2309, 263,4528,2528, 267,4641,2693, 274,4842,2979, 297,5500,3922, 307,5787,4331, 312,5927,4538, 316,6035,4706, 321,6157,4924, 330,6330,5339, 338,6458,5718, 346,6583,6098, 360,6803,6762, 379,7101,7664, 422,7775,9705, 448,8182,10939, 461,8386,11556, 470,8528,11983, 475,8606,12220, 481,8688,12508, 484,8694,12657, 486,8674,12754, 488,8628,12842, 491,8525,12953, 492,8486,12983, 497,8280,13122, 500,8191,13242, 505,8121,13480, 507,8129,13579, 509,8154,13676, 511,8183,13772, 517,8266,14060, 521,8324,14251, 524,8367,14395, 528,8403,14591, 531,8400,14740, 536,8309,14972, 538,8242,15044, 542,8084,15166, 545,7963,15255, 551,7723,15436, 558,7445,15647, 580,6569,16312, 589,6212,16585, 594,6012,16736, 598,5850,16855, 601,5720,16926, 603,5624,16943, 605,5522,16934, 610,5288,16856, 614,5141,16722, 619,5054,16491, 624,5095,16247, 628,5210,16086, 630,5285,16019, 633,5408,15935, 638,5622,15805, 646,5957,15587, 650,6123,15475, 654,6287,15361, 656,6361,15295, 660,6468,15127, 664,6500,14931, 668,6463,14736, 670,6430,14641, 675,6338,14409, 680,6248,14176, 695,5985,13473, 702,5882,13139, 708,5806,12849, 721,5662,12216, 741,5444,11240, 749,5360,10849, 754,5310,10603, 757,5272,10458, 762,5179,10228, 770,4923,9925, 774,4752,9821, 779,4518,9737, 783,4319,9723, 787,4119,9714, 795,3720,9712, 799,3521,9738, 805,3236,9826, 815,2821,10101, 823,2566,10406, 829,2429,10672, 832,2375,10812, 837,2295,11049, 845,2162,11426, 868,1774,12509, 880,1573,13074, 885,1488,13309, 888,1438,13450, 893,1348,13683, 896,1273,13812, 900,1139,13960, 907,827,14109, 909,728,14121, 912,579,14110, 914,483,14082, 918,297,14012, 922,122,13915, 924,35,13865, 926,-56,13826, 930,-252,13789, 933,-402,13791, 935,-499,13813, 941,-761,13954, 943,-835,14022, 945,-898,14099, 948,-977,14226, 953,-1100,14444, 961,-1296,14793, 978,-1729,15524, 983,-1853,15741, 986,-1937,15864, 988,-2004,15937, 992,-2180,16030, 996,-2377,16038, 999,-2522,16001, 1002,-2649,15923, 1005,-2775,15840, 1011,-3026,15677, 1018,-3319,15485, 1024,-3571,15323, 1026,-3650,15262, 1029,-3757,15158, 1033,-3870,14993, 1040,-3988,14666, 1044,-4002,14466, 1052,-3912,14078, 1056,-3851,13888, 1062,-3752,13605, 1068,-3635,13329, 1074,-3493,13065, 1081,-3301,12772, 1092,-2954,12346, 1099,-2718,12088, 1106,-2481,11830, 1111,-2307,11652, 1120,-1962,11364, 1133,-1409,11024, 1140,-1104,10851, 1148,-759,10650, 1156,-411,10452, 1163,-104,10283, 1166,23,10205, 1170,185,10088, 1187,775,9480, 1192,914,9272, 1201,1109,8867, 1207,1222,8590, 1216,1390,8172, 1225,1558,7755, 1233,1695,7380, 1240,1741,7033, 1243,1734,6883, 1245,1718,6785, 1252,1611,6453, 1256,1535,6268, 1264,1378,5900, 1284,987,4980, 1295,778,4472, 1301,687,4186, 1308,608,3845, 1320,516,3253, 1327,475,2905, 1335,427,2508, 1344,372,2062, 1347,353,1913, 1349,352,1814, 1351,391,1722, 1352,430,1695, 1354,530,1681, 1357,677,1691, 1358,728,1701, 1360,827,1702, 1361,866,1677, 1362,900,1640, 1364,949,1552, 1365,950,1504, 1366,935,1456, 1369,856,1329, 1372,774,1204, 1377,640,992, 1385,426,655]
+// Width sums in dm every tenth sample. Last interval to row 0 is one sample.
+export const widths=[135,135,136,136,137,138,139,138,140,163,162,131,113,102,101,95,96,96,96,97,97,91,91,90,90,86,86,84,85,87,88,87,89,90,92,95,95,96,97,97,98,98,98,98,98,98,98,98,97,94,88,86,89,88,92,91,91,91,90,90,91,89,88,89,90,90,90,90,101,111,112,89,89,90,90,89,88,90,88,85,86,88,88,88,88,88,89,89,89,88,81,81,90,88,87,89,90,93,87,91,88,88,89,91,89,87,90,89,87,86,92,94,93,94,95,100,97,96,96,93,94,93,94,93,91,94,93,94,94,95,104,110,109,108,108,105,104,125,129,132,135]
+
+// SPDX-License-Identifier: LGPL-3.0-only
+// Data adapted from TUMFTM/racetrack-database tracks/ and racelines/.
+// Technical University of Munich, Chair of Automotive Technology.
+// Widths by Andressa de Paula Suiti. © OpenStreetMap contributors (ODbL).
+// https://github.com/TUMFTM/racetrack-database   https://www.openstreetmap.org/copyright
+// APEX GT 0.10.0 edits: planar coordinates (east, south), full width,
+// and signed racing-line offsets (positive right), in cm. See tools/prepare-tracks.py.
+export const samples=[
+{name:"Spa",line:[
+314,297,279,261,243,224,205,185,165,145,125,104,83,62,41,20,-1,-22,-44,-65,-86,-108,-129,-150,-170,-191,-211,-232,-252,-271,-290,-309,
+-328,-346,-364,-381,-398,-414,-429,-444,-459,-473,-486,-499,-511,-522,-533,-543,-552,-561,-569,-577,-584,-590,-596,-601,-605,-608,-611,-613,-615,-616,-616,-617,
+-617,-619,-621,-620,-607,-574,-513,-415,-269,-83,120,311,452,531,559,572,600,608,432,112,-168,-385,-544,-651,-715,-746,-758,-758,-751,-739,-723,-704,
+-683,-659,-633,-605,-575,-545,-514,-482,-451,-420,-389,-358,-329,-299,-271,-243,-215,-189,-163,-137,-113,-89,-67,-45,-24,-4,14,32,48,64,78,91,
+103,115,127,138,150,162,176,190,207,224,244,268,295,324,351,369,379,381,378,371,361,350,337,324,310,296,282,269,257,246,237,230,
+226,224,224,226,230,235,241,249,258,267,277,287,298,309,320,330,341,351,361,370,379,387,394,400,404,408,410,411,410,407,402,395,
+387,376,364,349,331,310,286,257,225,188,147,100,49,-6,-63,-121,-180,-238,-289,-327,-346,-342,-310,-252,-180,-104,-35,17,50,78,119,177,
+238,287,321,344,358,366,370,371,371,370,368,366,363,360,357,351,343,332,319,301,278,248,210,162,107,45,-19,-84,-146,-203,-252,-291,
+-316,-325,-317,-292,-253,-205,-150,-91,-33,25,79,130,176,216,249,276,298,316,329,340,347,352,355,355,353,349,344,337,329,320,311,300,
+289,278,266,254,243,232,221,211,202,194,188,182,179,176,176,178,181,187,194,203,213,225,239,254,271,290,308,326,341,353,360,362,
+359,351,338,319,296,268,237,202,165,126,86,45,5,-34,-71,-106,-138,-169,-197,-223,-246,-268,-287,-305,-321,-335,-347,-357,-366,-373,-380,-385,
+-389,-392,-395,-397,-399,-400,-401,-402,-403,-403,-403,-403,-403,-403,-403,-403,-403,-403,-403,-402,-402,-402,-402,-401,-401,-401,-400,-400,-400,-399,-399,-399,
+-398,-398,-398,-397,-397,-397,-397,-396,-396,-396,-396,-396,-396,-396,-396,-396,-396,-396,-396,-396,-396,-396,-397,-397,-397,-397,-397,-398,-398,-398,-398,-399,
+-399,-399,-399,-400,-400,-400,-401,-401,-401,-402,-402,-402,-402,-403,-403,-403,-404,-404,-404,-405,-405,-405,-406,-406,-406,-407,-407,-407,-407,-408,-408,-408,
+-408,-408,-409,-409,-409,-409,-409,-409,-409,-409,-409,-409,-409,-409,-409,-409,-409,-408,-408,-407,-406,-405,-404,-401,-395,-383,-363,-333,-288,-227,-151,-66,
+24,115,202,283,353,406,438,444,421,378,329,276,208,106,-31,-170,-270,-322,-346,-356,-359,-361,-363,-362,-354,-331,-285,-207,-102,4,88,146,
+181,198,201,193,177,158,138,123,115,117,129,149,176,206,238,271,302,329,350,363,369,368,362,345,309,245,151,41,-66,-157,-229,-283,
+-320,-345,-360,-369,-373,-374,-374,-373,-372,-371,-369,-367,-365,-363,-361,-360,-358,-356,-355,-354,-354,-354,-354,-355,-356,-358,-359,-361,-364,-366,-369,-371,
+-374,-377,-380,-383,-385,-388,-390,-393,-395,-397,-399,-400,-402,-402,-400,-393,-380,-358,-322,-271,-200,-107,8,129,240,324,369,369,339,310,305,318,
+332,343,349,351,351,347,346,346,348,353,356,358,355,352,346,338,323,295,256,206,149,88,23,-41,-103,-158,-202,-232,-245,-242,-224,-195,
+-156,-109,-58,-5,47,95,136,167,185,188,173,136,77,0,-86,-171,-246,-304,-343,-369,-383,-385,-373,-342,-292,-227,-150,-68,14,93,166,231,
+287,332,364,385,399,407,413,416,418,419,421,422,425,428,433,438,445,451,458,464,469,474,477,478,478,476,473,468,463,457,449,441,
+432,422,412,401,389,377,364,352,340,329,318,308,300,292,286,282,278,277,276,276,278,280,283,287,291,296,301,307,312,318,324,330,
+336,341,346,351,355,358,360,361,360,356,350,340,324,302,273,234,189,137,82,23,-36,-93,-149,-199,-244,-282,-311,-333,-349,-359,-365,-367,
+-365,-361,-353,-340,-321,-295,-269,-250,-241,-227,-195,-139,-62,35,137,226,292,336,362,371,367,350,323,288,247,201,153,103,53,4,-44,-91,
+-135,-176,-213,-246,-273,-295,-310,-321,-329,-334,-340,-345,-352,-358,-364,-368,-369,-368,-363,-356,-345,-332,-315,-295,-271,-241,-207,-167,-122,-73,-22,31,
+84,136,185,229,269,302,328,346,357,362,363,359,352,341,328,314,297,280,262,244,225,205,184,163,140,117,92,67,41,13,-15,-43,
+-71,-100,-128,-155,-181,-206,-230,-251,-271,-289,-306,-320,-333,-344,-353,-361,-367,-371,-373,-373,-369,-359,-340,-308,-264,-208,-144,-76,-9,54,111,160,
+202,236,261,277,286,291,291,290,287,286,286,288,290,293,295,289,266,228,193,173,164,158,146,120,73,3,-80,-164,-241,-299,-333,-346,
+-346,-342,-337,-339,-346,-348,-338,-315,-292,-274,-262,-252,-241,-226,-205,-173,-126,-59,24,107,180,239,285,321,347,363,372,373,368,356,338,313,
+283,248,208,166,120,73,24,-24,-73,-120,-165,-207,-246,-280,-309,-333,-350,-360,-361,-351,-328,-289,-235,-168,-90,-2,93,185,260,306,333,348,
+357,354,334,302,270,247,223,174,83,-33,-139,-218,-274,-312,-335,-347,-353,-354,-353,-352,-351,-351,-350,-346,-338,-321,-294,-253,-199,-135,-66,7,
+78,146,208,262,306,339,358,368,369,366,361,356,353,350,348,344,338,330,315,293,262,219,162,91,12,-69,-148,-217,-273,-316,-347,-369,
+-383,-391,-393,-392,-386,-378,-368,-356,-343,-329,-316,-304,-293,-285,-278,-273,-269,-267,-267,-267,-269,-273,-277,-282,-287,-294,-301,-308,-316,-324,-333,-341,
+-350,-358,-366,-373,-380,-384,-386,-386,-382,-374,-362,-345,-322,-293,-258,-218,-174,-127,-79,-29,20,69,115,158,197,233,264,291,314,332,347,358,
+365,367,366,361,352,341,328,314,298,282,267,251,238,225,215,207,201,196,194,193,194,197,201,206,213,221,230,238,246,251,253,252,
+246,235,217,193,162,124,82,37,-11,-59,-108,-154,-198,-237,-271,-300,-323,-341,-356,-368,-376,-383,-387,-390,-392,-394,-394,-395,-394,-393,-392,-390,
+-388,-385,-381,-375,-368,-360,-348,-333,-313,-286,-253,-213,-169,-122,-74,-26,21,66,109,150,189,225,258,288,314,336,354,368,378,385,389,390,
+389,386,381,373,362,347,328,304,272,232,182,122,55,-14,-83,-146,-199,-243,-277,-305,-328,-347,-365,-381,-392,-398,-395,-380,-355,-319,-275,-224,
+-167,-108,-47,13,71,124,172,214,251,282,309,331,349,364,375,383,389,392,392,391,388,383,377,370,361,352,343,334,325,316,307,300,
+293,288,285,283,283,286,291,299,309,321,333,347,359,372,383,392,398,402,402,398,391,380,367,350,332,311,288,263,237,209,180,149,
+118,87,54,22,-11,-44,-76,-109,-140,-171,-201,-230,-257,-283,-308,-330,-351,-369,-385,-399,-410,-420,-428,-434,-440,-445,-450,-455,-460,-465,-470,-471,
+-461,-426,-350,-212,-22,185,376,494,516,445,331,243,163,43,-159,-373,-478,-477,-447,-456,-477,-400,-226,-2,211,362,455,507,532,542,544,544,
+542,541,538,536,532,528,523,518,512,505,498,490,482,473,463,453,442,430,418,405,391,377,362,346,330
+]},
+{name:"Silverstone",line:[
+-577,-576,-574,-573,-572,-571,-570,-569,-568,-567,-567,-566,-565,-564,-563,-563,-562,-561,-561,-560,-559,-559,-558,-558,-558,-557,-557,-557,-557,-557,-557,-557,
+-557,-557,-557,-558,-558,-558,-559,-559,-560,-561,-562,-562,-563,-564,-566,-567,-568,-569,-571,-572,-574,-575,-577,-579,-580,-582,-583,-584,-585,-585,-583,-576,
+-562,-541,-513,-476,-431,-376,-311,-236,-151,-57,49,174,323,467,565,614,620,585,530,480,439,404,367,323,271,211,147,80,14,-48,-104,-152,
+-189,-215,-230,-238,-240,-239,-235,-233,-232,-236,-246,-261,-282,-306,-334,-365,-398,-432,-467,-501,-532,-559,-580,-591,-592,-587,-579,-574,-576,-583,-592,-599,
+-598,-588,-568,-541,-509,-476,-443,-410,-379,-350,-323,-299,-279,-263,-252,-246,-245,-248,-255,-266,-281,-298,-317,-339,-363,-389,-415,-442,-470,-498,-526,-553,
+-579,-603,-625,-644,-658,-667,-668,-659,-633,-587,-515,-416,-291,-143,27,212,397,553,657,701,701,692,665,612,523,413,320,265,244,252,281,327,
+384,447,511,569,617,650,664,653,613,539,427,271,82,-124,-333,-524,-633,-655,-579,-423,-242,-75,52,150,245,342,433,510,569,605,622,628,
+627,623,619,614,606,594,579,560,536,508,476,439,397,349,296,236,169,96,14,-76,-173,-273,-371,-460,-538,-591,-600,-546,-445,-330,-217,-108,
+-3,97,189,275,351,419,477,525,565,596,620,637,648,654,658,660,662,663,665,667,669,670,672,674,675,677,678,680,681,682,683,684,
+685,686,687,688,689,690,690,691,691,691,692,692,692,692,691,691,691,690,690,689,688,687,686,685,684,682,681,679,678,676,674,672,
+670,669,667,665,663,660,658,656,654,652,650,648,646,644,642,640,638,636,634,632,630,629,627,625,624,623,621,620,619,618,617,616,
+616,615,615,615,615,615,616,616,617,618,619,620,622,624,625,626,627,626,622,613,599,579,552,517,475,424,364,295,216,126,30,-52,
+-99,-122,-139,-163,-189,-214,-241,-270,-304,-340,-379,-419,-460,-497,-529,-551,-556,-546,-522,-482,-424,-346,-252,-151,-55,27,93,146,188,221,249,274,
+298,323,353,389,428,468,507,545,577,600,611,609,596,586,588,595,601,607,611,614,614,607,591,571,559,555,559,567,576,583,587,590,
+593,594,593,585,567,534,483,412,320,212,96,-20,-129,-229,-317,-392,-452,-499,-533,-556,-570,-575,-574,-567,-556,-542,-523,-500,-473,-442,-407,-368,
+-325,-278,-228,-173,-116,-59,-3,49,97,138,170,193,205,208,206,204,206,214,226,242,256,268,279,295,320,360,419,487,548,591,603,586,
+555,525,498,470,440,408,371,328,279,224,165,104,40,-23,-86,-146,-202,-254,-300,-343,-380,-414,-444,-470,-492,-511,-527,-541,-551,-559,-565,-569,
+-570,-570,-569,-567,-565,-563,-561,-558,-556,-554,-552,-550,-548,-546,-544,-542,-540,-538,-535,-533,-531,-529,-527,-525,-522,-520,-518,-516,-514,-512,-511,-509,
+-508,-507,-507,-506,-506,-506,-506,-506,-506,-506,-506,-505,-502,-497,-488,-475,-458,-437,-411,-380,-342,-298,-247,-189,-123,-48,37,129,223,311,384,437,
+468,484,491,495,503,514,529,545,561,576,591,603,613,621,626,628,627,623,614,589,530,432,317,205,97,-6,-102,-191,-273,-347,-413,-469,
+-517,-555,-585,-608,-623,-632,-635,-634,-628,-618,-605,-589,-570,-547,-522,-495,-465,-433,-400,-365,-329,-291,-252,-213,-173,-132,-91,-50,-9,32,73,113,
+152,190,228,263,298,331,362,391,419,445,469,491,512,530,547,562,574,585,593,599,603,605,605,602,596,588,577,562,543,522,497,468,
+436,400,361,317,270,219,165,106,43,-25,-95,-167,-238,-307,-373,-433,-486,-531,-566,-591,-606,-612,-611,-602,-586,-562,-531,-491,-440,-378,-302,-209,
+-96,34,169,298,408,494,556,595,614,610,584,540,481,409,328,244,162,88,26,-19,-52,-79,-105,-134,-169,-206,-243,-280,-313,-343,-371,-398,
+-425,-452,-479,-505,-530,-553,-574,-591,-603,-611,-614,-615,-610,-600,-583,-556,-520,-472,-410,-332,-242,-142,-36,71,176,275,363,438,496,540,572,594,
+607,614,616,617,617,613,606,596,582,564,541,511,476,433,382,324,260,195,129,66,7,-49,-102,-152,-200,-247,-294,-343,-393,-446,-496,-543,
+-581,-610,-624,-623,-627,-635,-626,-599,-554,-493,-415,-325,-228,-129,-33,55,135,208,272,330,381,426,464,497,524,546,564,577,585,590,592,592,
+591,590,587,584,580,575,570,563,556,549,540,531,522,511,500,489,476,464,450,436,422,407,391,375,358,341,324,306,287,268,249,229,
+209,188,167,146,125,103,81,59,36,14,-9,-32,-54,-77,-100,-122,-145,-167,-189,-211,-233,-254,-276,-296,-317,-337,-356,-376,-394,-412,-430,-447,
+-463,-479,-493,-508,-521,-534,-545,-556,-566,-575,-583,-590,-596,-600,-603,-605,-606,-605,-602,-598,-593,-586,-577,-566,-553,-539,-526,-515,-508,-507,-510,-516,
+-524,-531,-536,-539,-542,-544,-546,-547,-549,-552,-556,-561,-567,-574,-581,-588,-595,-601,-606,-611,-613,-613,-609,-600,-584,-561,-530,-489,-439,-377,-306,-226,
+-139,-49,44,136,226,311,389,459,518,566,599,615,618,611,598,584,573,564,559,557,560,566,576,585,595,602,603,597,585,568,547,521,
+491,457,419,375,322,258,180,88,-13,-116,-212,-295,-365,-422,-469,-506,-535,-558,-575,-587,-596,-602,-606,-606,-604,-598,-589,-578,-564,-548,-530,-510,
+-488,-463,-437,-408,-378,-345,-311,-274,-236,-197,-156,-114,-72,-29,15,58,101,144,187,228,268,307,345,380,414,445,474,501,525,547,567,584,
+598,610,619,626,630,628,612,575,515,426,306,146,-55,-288,-499,-598,-630,-607,-558,-495,-405,-276,-114,57,212,335,424,490,541,585,622,634,
+599,520,406,264,106,-56,-207,-335,-435,-512,-567,-605,-628,-638,-639,-632,-619,-599,-574,-543,-507,-464,-417,-364,-306,-243,-175,-101,-21,67,164,267,
+368,457,526,568,572,529,436,310,182,62,-48,-147,-234,-310,-374,-429,-474,-510,-538,-558,-571,-578,-580,-580,-579,-578
+],axis:[
+344,50,1309,637,-356,1310,930,-761,1310,1223,-1166,1310,1516,-1571,1310,1809,-1976,1311,2102,-2381,1311,2395,-2786,1311,2688,-3191,1312,2981,-3597,1312,3274,-4002,
+1312,3567,-4407,1313,3860,-4812,1313,4153,-5217,1313,4446,-5622,1314,4739,-6028,1314,5032,-6433,1314,5325,-6838,1315,5618,-7243,1315,5911,-7648,1315,6204,-8054,1316,6497,
+-8459,1316,6790,-8864,1316,7083,-9269,1316,7376,-9675,1317,7669,-10080,1317,7962,-10485,1317,8255,-10890,1318,8547,-11295,1318,8840,-11701,1318,9133,-12106,1319,9426,-12511,1319,
+9719,-12916,1319,10012,-13322,1320,10305,-13727,1320,10598,-14132,1320,10891,-14537,1321,11184,-14942,1321,11477,-15348,1321,11770,-15753,1322,12063,-16158,1322,12356,-16563,1322,12649,-16968,
+1323,12942,-17373,1323,13235,-17779,1323,13528,-18184,1324,13821,-18589,1324,14114,-18994,1324,14407,-19399,1324,14700,-19804,1325,14994,-20209,1325,15287,-20615,1325,15580,-21020,1326,15873,
+-21425,1326,16166,-21830,1326,16458,-22235,1327,16751,-22641,1327,17044,-23046,1327,17336,-23452,1328,17628,-23857,1328,17920,-24263,1328,18212,-24669,1329,18504,-25076,1331,18795,-25482,1333,
+19086,-25889,1335,19376,-26296,1338,19666,-26703,1340,19956,-27111,1342,20246,-27519,1344,20535,-27927,1346,20824,-28335,1348,21113,-28742,1351,21404,-29148,1353,21697,-29553,1344,21992,-29956,
+1335,22284,-30363,1327,22569,-30776,1318,22865,-31181,1309,23199,-31548,1332,23581,-31862,1380,24005,-32114,1406,24461,-32308,1412,24937,-32468,1373,25418,-32616,1394,25901,-32756,1383,26386,
+-32883,1380,26873,-32990,1388,27363,-33074,1400,27856,-33133,1401,28351,-33169,1408,28849,-33187,1416,29347,-33189,1423,29847,-33180,1427,30348,-33164,1416,30850,-33143,1407,31351,-33121,1403,
+31853,-33102,1402,32354,-33087,1402,32854,-33076,1403,33354,-33067,1404,33853,-33059,1406,34352,-33050,1402,34851,-33039,1394,35350,-33025,1385,35848,-33005,1380,36346,-32978,1380,36844,-32944,
+1381,37342,-32903,1382,37840,-32858,1382,38338,-32809,1383,38836,-32759,1384,39335,-32709,1384,39833,-32660,1385,40332,-32614,1375,40831,-32572,1377,41330,-32537,1394,41830,-32512,1385,42329,
+-32498,1372,42828,-32501,1376,43325,-32522,1384,43822,-32564,1384,44317,-32624,1386,44811,-32698,1394,45304,-32780,1400,45798,-32868,1383,46289,-32963,1372,46777,-33070,1368,47260,-33194,1374,
+47736,-33341,1389,48204,-33515,1385,48662,-33714,1388,49111,-33934,1399,49552,-34172,1396,49985,-34424,1397,50410,-34688,1404,50828,-34961,1406,51240,-35244,1406,51646,-35535,1406,52047,-35833,
+1405,52444,-36137,1405,52837,-36445,1402,53227,-36758,1399,53615,-37073,1404,54001,-37391,1408,54385,-37710,1413,54769,-38031,1418,55150,-38354,1423,55531,-38678,1428,55911,-39003,1432,56290,
+-39329,1437,56668,-39656,1442,57046,-39983,1447,57423,-40311,1452,57801,-40639,1457,58178,-40968,1461,58555,-41296,1466,58933,-41624,1471,59310,-41951,1476,59689,-42279,1481,60068,-42605,1486,
+60448,-42930,1490,60829,-43255,1495,61210,-43578,1500,61592,-43901,1505,61973,-44225,1510,62355,-44549,1514,62735,-44873,1519,63113,-45200,1524,63490,-45527,1529,63865,-45858,1534,64237,-46190,
+1539,64611,-46521,1543,64991,-46844,1548,65384,-47154,1535,65794,-47444,1550,66228,-47706,1551,66682,-47920,1544,67152,-48064,1547,67632,-48114,1536,68118,-48046,1545,68595,-47864,1532,69035,
+-47599,1533,69416,-47275,1530,69729,-46899,1537,69973,-46472,1556,70164,-46009,1552,70330,-45532,1543,70492,-45058,1533,70653,-44585,1530,70813,-44113,1529,70973,-43639,1527,71132,-43166,1526,
+71291,-42692,1524,71450,-42217,1522,71608,-41743,1521,71765,-41268,1519,71922,-40793,1518,72079,-40318,1516,72235,-39843,1514,72392,-39368,1513,72550,-38894,1511,72711,-38421,1510,72875,-37949,
+1508,73049,-37481,1510,73248,-37026,1452,73488,-36591,1408,73787,-36186,1361,74156,-35825,1367,74582,-35566,1416,75042,-35478,1415,75511,-35573,1388,75960,-35794,1407,76370,-36091,1442,76747,
+-36431,1448,77100,-36789,1440,77425,-37163,1417,77708,-37566,1402,77950,-37998,1404,78159,-38451,1423,78346,-38918,1426,78521,-39391,1415,78692,-39864,1411,78861,-40335,1410,79025,-40806,1410,
+79185,-41278,1394,79338,-41752,1376,79484,-42229,1372,79623,-42709,1370,79755,-43191,1371,79879,-43676,1375,79996,-44163,1378,80106,-44651,1380,80207,-45142,1382,80301,-45633,1374,80387,-46126,
+1367,80465,-46620,1369,80535,-47114,1379,80597,-47610,1382,80651,-48106,1377,80698,-48604,1372,80737,-49102,1367,80769,-49601,1362,80794,-50100,1358,80811,-50600,1356,80820,-51100,1365,80815,
+-51600,1359,80792,-52099,1345,80744,-52596,1329,80666,-53093,1328,80547,-53582,1336,80363,-54043,1334,80096,-54458,1345,79775,-54840,1363,79434,-55207,1383,79084,-55564,1364,78726,-55913,1352,
+78362,-56254,1347,77992,-56590,1353,77618,-56922,1359,77241,-57249,1365,76861,-57575,1370,76480,-57899,1376,76100,-58223,1382,75720,-58548,1388,75340,-58874,1393,74960,-59199,1399,74581,-59525,
+1405,74202,-59851,1411,73823,-60177,1416,73444,-60504,1422,73065,-60830,1428,72686,-61156,1434,72308,-61483,1439,71929,-61809,1445,71550,-62135,1451,71171,-62461,1457,70791,-62787,1462,70412,
+-63113,1468,70033,-63439,1474,69654,-63765,1480,69275,-64091,1485,68895,-64417,1491,68516,-64742,1497,68137,-65068,1503,67758,-65394,1508,67378,-65720,1514,66999,-66045,1520,66619,-66371,1526,
+66240,-66697,1531,65861,-67022,1537,65481,-67348,1543,65102,-67674,1549,64722,-67999,1554,64343,-68325,1560,63963,-68651,1566,63584,-68976,1572,63205,-69302,1577,62825,-69628,1583,62446,-69953,
+1589,62066,-70279,1594,61687,-70605,1600,61308,-70931,1606,60928,-71256,1612,60549,-71582,1618,60170,-71908,1623,59791,-72234,1629,59411,-72560,1635,59032,-72886,1640,58653,-73212,1646,58274,
+-73538,1652,57895,-73864,1658,57516,-74190,1664,57137,-74516,1669,56758,-74842,1675,56379,-75169,1681,56000,-75495,1686,55621,-75821,1692,55242,-76147,1698,54863,-76474,1704,54484,-76800,1709,
+54106,-77126,1715,53727,-77453,1721,53348,-77779,1727,52969,-78105,1732,52590,-78431,1738,52211,-78758,1744,51832,-79084,1750,51453,-79410,1755,51074,-79736,1761,50695,-80062,1767,50316,-80388,
+1773,49937,-80714,1778,49558,-81040,1784,49179,-81366,1765,48799,-81692,1727,48420,-82018,1689,48041,-82344,1651,47661,-82669,1613,47282,-82995,1575,46902,-83321,1537,46523,-83646,1499,46143,
+-83972,1461,45764,-84297,1423,45384,-84622,1388,45004,-84947,1382,44624,-85272,1376,44244,-85597,1376,43864,-85922,1376,43484,-86247,1376,43103,-86571,1376,42723,-86896,1376,42342,-87220,1376,
+41962,-87544,1375,41581,-87869,1375,41200,-88192,1375,40819,-88516,1375,40438,-88840,1375,40057,-89163,1375,39675,-89487,1375,39294,-89810,1375,38912,-90133,1375,38530,-90456,1375,38148,-90778,
+1375,37766,-91101,1375,37384,-91423,1375,37001,-91745,1375,36619,-92068,1375,36237,-92390,1375,35855,-92713,1375,35473,-93036,1375,35092,-93360,1375,34712,-93684,1375,34332,-94009,1375,33952,
+-94334,1375,33572,-94660,1375,33193,-94985,1375,32812,-95309,1375,32430,-95631,1375,32046,-95952,1375,31660,-96269,1375,31271,-96584,1375,30879,-96895,1366,30481,-97196,1361,30065,-97468,1365,
+29621,-97692,1367,29154,-97871,1374,28676,-98024,1364,28194,-98160,1353,27708,-98275,1323,27216,-98363,1328,26720,-98425,1376,26221,-98462,1386,25722,-98473,1368,25223,-98454,1354,24727,-98405,
+1342,24234,-98322,1338,23746,-98203,1337,23272,-98044,1334,22817,-97840,1308,22390,-97588,1295,21997,-97284,1284,21643,-96932,1312,21334,-96539,1314,21074,-96112,1322,20868,-95659,1312,20717,
+-95187,1330,20614,-94701,1348,20545,-94205,1355,20499,-93704,1356,20463,-93203,1357,20431,-92703,1358,20401,-92205,1358,20373,-91707,1359,20345,-91210,1360,20315,-90712,1360,20284,-90215,1361,
+20248,-89717,1362,20208,-89217,1363,20161,-88717,1373,20106,-88215,1377,20038,-87717,1362,19950,-87223,1349,19839,-86738,1336,19699,-86264,1337,19526,-85804,1343,19313,-85361,1324,19057,-84939,
+1339,18752,-84539,1350,18400,-84166,1348,18019,-83824,1348,17629,-83515,1367,17226,-83243,1370,16795,-83009,1363,16332,-82817,1355,15847,-82670,1358,15350,-82574,1361,14852,-82532,1393,14362,
+-82549,1392,13878,-82624,1359,13397,-82756,1356,12922,-82937,1397,12465,-83158,1396,12033,-83410,1364,11629,-83694,1377,11254,-84009,1374,10907,-84357,1370,10590,-84737,1363,10305,-85147,1346,
+10053,-85582,1342,9837,-86038,1331,9660,-86511,1330,9523,-86996,1330,9429,-87489,1331,9381,-87986,1333,9381,-88483,1320,9430,-88974,1354,9525,-89459,1366,9659,-89938,1359,9821,-90411,
+1362,10005,-90877,1360,10202,-91338,1381,10408,-91794,1374,10620,-92248,1365,10834,-92699,1354,11049,-93150,1349,11263,-93603,1344,11475,-94055,1338,11686,-94509,1333,11895,-94963,1328,12104,
+-95417,1323,12312,-95872,1318,12519,-96327,1313,12725,-96783,1308,12932,-97238,1302,13137,-97694,1297,13343,-98149,1292,13549,-98605,1287,13755,-99060,1282,13962,-99515,1277,14169,-99970,1272,
+14377,-100425,1266,14587,-100880,1261,14797,-101334,1253,15009,-101787,1244,15224,-102239,1234,15444,-102688,1249,15670,-103133,1275,15905,-103573,1302,16150,-104007,1324,16407,-104433,1340,16678,-104851,
+1349,16964,-105260,1355,17266,-105657,1355,17583,-106046,1342,17911,-106427,1315,18245,-106802,1333,18581,-107175,1364,18917,-107546,1381,19254,-107914,1398,19595,-108277,1414,19942,-108634,1418,20297,
+-108983,1419,20660,-109326,1421,21027,-109666,1418,21394,-110008,1414,21757,-110355,1409,22113,-110709,1405,22467,-111064,1398,22830,-111407,1392,23210,-111725,1388,23616,-112008,1386,24049,-112254,1403,
+24495,-112479,1413,24945,-112696,1413,25398,-112906,1408,25855,-113108,1405,26317,-113300,1405,26784,-113480,1416,27256,-113647,1419,27731,-113800,1415,28211,-113938,1424,28693,-114062,1433,29179,-114175,
+1433,29667,-114277,1432,30158,-114370,1432,30650,-114456,1432,31143,-114537,1434,31638,-114613,1437,32133,-114688,1439,32628,-114761,1428,33123,-114834,1416,33618,-114906,1405,34113,-114978,1394,34608,
+-115049,1382,35103,-115119,1371,35598,-115189,1360,36094,-115258,1348,36589,-115327,1337,37084,-115395,1326,37580,-115462,1314,38075,-115530,1303,38571,-115596,1292,39067,-115662,1280,39562,-115728,1270,
+40058,-115793,1266,40554,-115858,1261,41049,-115923,1256,41545,-115987,1252,42041,-116051,1247,42537,-116114,1242,43033,-116177,1238,43529,-116240,1233,44025,-116302,1228,44521,-116364,1224,45017,-116426,
+1219,45513,-116488,1214,46009,-116549,1210,46506,-116610,1205,47002,-116671,1201,47498,-116732,1196,47994,-116792,1191,48491,-116852,1187,48987,-116913,1182,49484,-116973,1177,49980,-117033,1173,50476,
+-117093,1168,50973,-117152,1164,51469,-117212,1159,51966,-117271,1154,52463,-117331,1149,52959,-117390,1145,53456,-117448,1140,53952,-117507,1136,54449,-117565,1131,54946,-117623,1127,55443,-117680,1128,
+55940,-117736,1130,56436,-117793,1132,56933,-117848,1133,57430,-117903,1135,57927,-117957,1136,58425,-118011,1138,58922,-118064,1140,59419,-118116,1141,59916,-118167,1143,60413,-118218,1144,60911,-118267,
+1146,61408,-118316,1147,61906,-118365,1149,62403,-118414,1151,62901,-118462,1152,63398,-118511,1154,63896,-118559,1155,64393,-118608,1157,64891,-118657,1158,65389,-118707,1160,65886,-118757,1162,66384,
+-118809,1163,66882,-118861,1165,67379,-118914,1166,67877,-118968,1168,68375,-119024,1170,68872,-119081,1171,69370,-119138,1184,69867,-119189,1204,70364,-119224,1224,70860,-119236,1245,71355,-119216,1268,
+71850,-119161,1291,72342,-119076,1315,72832,-118969,1346,73319,-118848,1383,73803,-118719,1414,74283,-118582,1416,74760,-118436,1413,75232,-118279,1414,75700,-118108,1422,76164,-117922,1430,76622,-117720,
+1428,77073,-117502,1426,77515,-117268,1424,77947,-117017,1422,78367,-116749,1421,78776,-116464,1424,79172,-116160,1429,79556,-115839,1415,79925,-115498,1397,80265,-115131,1377,80558,-114730,1324,80805,
+-114296,1380,81026,-113848,1382,81236,-113394,1385,81436,-112937,1387,81627,-112476,1389,81811,-112011,1389,81988,-111544,1387,82160,-111074,1386,82326,-110603,1389,82490,-110130,1393,82650,-109657,1398,
+82809,-109182,1404,82967,-108707,1406,83122,-108232,1402,83276,-107756,1397,83427,-107279,1393,83577,-106802,1389,83724,-106324,1388,83869,-105846,1399,84013,-105367,1410,84153,-104887,1421,84292,-104406,
+1432,84428,-103925,1437,84562,-103444,1424,84694,-102961,1412,84823,-102479,1399,84949,-101995,1387,85073,-101511,1374,85194,-101026,1362,85312,-100540,1363,85427,-100054,1365,85540,-99566,1367,85650,
+-99079,1370,85757,-98591,1374,85862,-98102,1377,85963,-97612,1381,86062,-97122,1385,86158,-96631,1383,86251,-96140,1379,86341,-95648,1376,86429,-95156,1372,86514,-94663,1369,86595,-94170,1370,
+86674,-93676,1370,86750,-93181,1372,86823,-92687,1373,86893,-92192,1374,86960,-91696,1375,87024,-91200,1377,87085,-90704,1379,87144,-90208,1381,87200,-89711,1385,87254,-89214,1388,87306,-88716,
+1391,87355,-88219,1394,87403,-87721,1398,87449,-87223,1402,87493,-86725,1407,87535,-86227,1411,87577,-85728,1415,87617,-85230,1411,87656,-84731,1398,87694,-84233,1386,87731,-83734,1374,87768,
+-83235,1361,87804,-82737,1349,87839,-82238,1343,87874,-81740,1344,87909,-81241,1345,87944,-80743,1346,87978,-80244,1347,88013,-79746,1348,88046,-79247,1348,88080,-78748,1349,88114,-78250,1350,
+88147,-77751,1351,88180,-77252,1352,88214,-76753,1353,88247,-76254,1354,88280,-75755,1355,88313,-75256,1356,88346,-74756,1357,88379,-74256,1358,88412,-73757,1359,88446,-73257,1360,88480,-72757,
+1362,88518,-72257,1364,88561,-71759,1367,88610,-71261,1362,88669,-70766,1355,88737,-70272,1348,88818,-69781,1341,88914,-69292,1335,89025,-68807,1346,89153,-68325,1356,89296,-67847,1355,89454,
+-67372,1354,89627,-66903,1357,89812,-66437,1364,90010,-65977,1369,90219,-65521,1374,90438,-65071,1381,90667,-64626,1372,90905,-64187,1359,91153,-63755,1373,91412,-63328,1374,91681,-62909,1376,
+91963,-62496,1386,92251,-62088,1403,92537,-61678,1419,92807,-61259,1416,93053,-60824,1392,93264,-60370,1391,93437,-59899,1400,93569,-59416,1392,93658,-58923,1384,93701,-58427,1392,93699,-57929,
+1384,93656,-57433,1385,93578,-56939,1360,93470,-56451,1368,93338,-55968,1388,93188,-55491,1401,93028,-55017,1407,92864,-54544,1407,92703,-54071,1407,92550,-53595,1406,92403,-53118,1406,92257,
+-52641,1405,92108,-52164,1405,91952,-51688,1405,91789,-51214,1404,91624,-50740,1404,91460,-50266,1405,91301,-49792,1414,91151,-49318,1412,91010,-48841,1411,90878,-48362,1408,90757,-47879,1411,
+90645,-47391,1432,90545,-46900,1451,90459,-46404,1442,90387,-45907,1434,90333,-45407,1423,90299,-44907,1410,90286,-44408,1407,90296,-43909,1419,90332,-43413,1432,90396,-42920,1438,90488,-42431,
+1442,90609,-41948,1444,90756,-41471,1440,90928,-41003,1436,91126,-40543,1442,91348,-40094,1450,91592,-39657,1458,91858,-39232,1442,92145,-38821,1425,92450,-38425,1419,92770,-38040,1424,93099,
+-37662,1429,93432,-37288,1416,93764,-36914,1404,94089,-36536,1393,94402,-36149,1384,94699,-35752,1378,94973,-35338,1361,95221,-34906,1358,95440,-34457,1362,95629,-33993,1358,95787,-33516,1360,
+95913,-33030,1367,96006,-32537,1359,96064,-32040,1371,96087,-31540,1392,96074,-31042,1344,96023,-30547,1358,95935,-30058,1361,95812,-29576,1365,95655,-29103,1378,95467,-28641,1388,95248,-28192,
+1395,95000,-27757,1388,94725,-27339,1383,94424,-26939,1382,94099,-26558,1390,93753,-26197,1380,93390,-25854,1374,93012,-25526,1377,92624,-25210,1409,92228,-24906,1416,91828,-24610,1431,91422,
+-24322,1435,91011,-24041,1434,90596,-23765,1430,90176,-23493,1427,89753,-23226,1426,89327,-22964,1429,88897,-22707,1432,88465,-22454,1433,88031,-22205,1423,87599,-21954,1413,87171,-21699,1414,
+86749,-21436,1422,86336,-21160,1406,85936,-20866,1413,85548,-20551,1418,85161,-20233,1412,84776,-19912,1419,84414,-19569,1435,84076,-19205,1438,83761,-18821,1436,83468,-18419,1434,83197,-18002,
+1424,82942,-17571,1414,82702,-17132,1397,82470,-16686,1359,82243,-16239,1331,82016,-15792,1320,81791,-15346,1318,81565,-14900,1318,81339,-14455,1319,81113,-14009,1319,80887,-13564,1320,80660,
+-13119,1320,80433,-12673,1320,80206,-12228,1321,79978,-11783,1321,79751,-11337,1322,79524,-10892,1322,79297,-10446,1323,79070,-10001,1323,78843,-9555,1323,78616,-9109,1324,78390,-8663,1324,
+78164,-8217,1325,77938,-7771,1325,77712,-7325,1326,77487,-6879,1326,77261,-6432,1326,77036,-5986,1327,76810,-5539,1327,76585,-5093,1328,76360,-4646,1328,76135,-4200,1328,75911,-3753,
+1329,75686,-3306,1329,75461,-2860,1330,75237,-2413,1329,75012,-1966,1328,74787,-1520,1327,74563,-1073,1326,74338,-626,1326,74114,-179,1325,73889,267,1324,73665,714,1323,73440,
+1161,1322,73215,1608,1322,72991,2054,1321,72766,2501,1320,72541,2947,1319,72316,3394,1318,72091,3840,1317,71866,4287,1316,71641,4733,1316,71415,5180,1315,71190,5626,1314,
+70964,6072,1313,70739,6518,1312,70513,6964,1311,70286,7410,1311,70060,7856,1310,69834,8302,1309,69607,8748,1309,69381,9194,1308,69154,9639,1308,68928,10085,1307,68701,10531,
+1307,68474,10976,1307,68247,11422,1306,68020,11867,1306,67793,12313,1305,67566,12758,1305,67339,13204,1304,67112,13649,1304,66885,14095,1304,66658,14540,1303,66431,14986,1303,66204,
+15431,1302,65977,15877,1302,65750,16323,1301,65523,16768,1301,65296,17214,1301,65070,17660,1300,64843,18105,1300,64617,18551,1299,64390,18997,1299,64164,19443,1298,63938,19889,1298,
+63712,20335,1298,63486,20781,1297,63261,21227,1297,63035,21674,1296,62810,22120,1296,62585,22566,1296,62360,23013,1298,62135,23460,1308,61911,23906,1319,61687,24353,1329,61463,24800,
+1340,61240,25248,1350,61017,25695,1360,60794,26143,1370,60572,26591,1381,60350,27039,1391,60129,27488,1401,59908,27936,1412,59688,28385,1422,59469,28835,1432,59250,29284,1443,59032,
+29734,1451,58815,30185,1452,58598,30636,1452,58383,31087,1453,58167,31538,1453,57949,31988,1454,57728,32436,1455,57501,32882,1455,57268,33324,1446,57030,33762,1437,56786,34199,1427,
+56541,34634,1418,56294,35069,1408,56048,35505,1399,55801,35940,1389,55554,36375,1387,55307,36810,1386,55058,37244,1385,54807,37677,1385,54555,38109,1384,54301,38539,1383,54044,38968,
+1383,53784,39395,1383,53521,39820,1383,53257,40244,1383,52990,40666,1383,52721,41088,1383,52451,41508,1383,52180,41928,1382,51908,42347,1380,51635,42766,1379,51361,43184,1378,51088,
+43602,1376,50814,44021,1375,50541,44440,1374,50269,44860,1375,49997,45280,1375,49727,45701,1376,49458,46123,1377,49191,46547,1377,48926,46972,1378,48661,47397,1379,48394,47821,1379,
+48124,48242,1380,47847,48657,1379,47561,49066,1370,47265,49466,1364,46956,49856,1367,46632,50234,1367,46290,50598,1349,45930,50946,1375,45552,51273,1329,45154,51576,1356,44738,51851,
+1378,44302,52094,1379,43850,52307,1362,43385,52492,1352,42911,52652,1359,42430,52791,1369,41945,52909,1378,41456,53007,1380,40964,53084,1388,40469,53139,1380,39969,53171,1374,39468,
+53179,1379,38968,53159,1365,38471,53108,1361,37980,53024,1367,37498,52904,1368,37025,52751,1366,36563,52566,1368,36113,52351,1371,35675,52109,1377,35251,51841,1372,34841,51551,1371,
+34448,51239,1376,34070,50909,1382,33711,50562,1390,33371,50198,1389,33052,49817,1365,32756,49419,1359,32486,49003,1360,32240,48570,1371,32013,48124,1379,31797,47671,1378,31585,47216,
+1365,31371,46762,1369,31153,46311,1376,30931,45864,1384,30705,45419,1386,30474,44976,1388,30240,44536,1388,30002,44097,1386,29761,43661,1379,29516,43225,1373,29268,42791,1370,29016,
+42359,1369,28761,41928,1372,28501,41500,1375,28236,41076,1378,27966,40655,1380,27692,40238,1378,27412,39825,1377,27127,39415,1366,26838,39009,1355,26543,38605,1350,26244,38205,1359,
+25941,37807,1368,25633,37413,1377,25322,37021,1383,25006,36633,1388,24686,36248,1393,24363,35866,1391,24036,35488,1386,23706,35112,1384,23373,34740,1389,23037,34370,1394,22698,34002,
+1403,22357,33637,1420,22014,33274,1438,21669,32912,1457,21322,32552,1476,20974,32193,1495,20625,31836,1515,20275,31479,1526,19924,31123,1519,19573,30767,1512,19221,30411,1505,18870,
+30055,1498,18519,29699,1491,18168,29342,1484,17819,28984,1478,17470,28626,1471,17122,28266,1464,16776,27905,1457,16431,27543,1450,16088,27179,1443,15746,26814,1436,15406,26448,1431,
+15068,26080,1425,14732,25710,1420,14398,25339,1415,14065,24967,1409,13735,24592,1404,13405,24217,1398,13077,23840,1393,12749,23462,1388,12422,23083,1382,12095,22703,1377,11768,22322,
+1372,11441,21941,1366,11110,21563,1361,10769,21199,1356,10405,20870,1350,9986,20649,1370,9507,20560,1384,8995,20586,1428,8490,20694,1481,8022,20860,1515,7594,21091,1522,7205,
+21385,1535,6842,21724,1509,6490,22085,1481,6135,22447,1453,5763,22786,1424,5367,23091,1376,4948,23358,1360,4507,23589,1358,4046,23781,1377,3568,23931,1411,3079,24012,1422,
+2584,23993,1419,2096,23876,1407,1633,23681,1400,1206,23428,1410,810,23130,1416,438,22797,1414,84,22442,1409,-260,22075,1401,-597,21703,1393,-926,21326,1386,-1249,20944,
+1380,-1563,20556,1375,-1869,20162,1378,-2167,19762,1381,-2456,19356,1384,-2736,18943,1389,-3005,18523,1392,-3265,18096,1386,-3515,17662,1381,-3754,17222,1375,-3983,16776,1370,-4200,
+16325,1367,-4407,15869,1364,-4601,15408,1362,-4785,14943,1360,-4956,14474,1360,-5115,14002,1367,-5263,13526,1374,-5401,13047,1376,-5530,12564,1376,-5651,12078,1372,-5762,11589,1362,
+-5854,11096,1353,-5918,10601,1345,-5944,10102,1340,-5923,9602,1326,-5840,9110,1309,-5683,8641,1316,-5456,8198,1328,-5190,7771,1325,-4911,7354,1301,-4628,6941,1240,-4340,6533,
+1294,-4049,6127,1310,-3758,5721,1310,-3466,5316,1310,-3174,4911,1310,-2881,4506,1310,-2588,4101,1310,-2295,3695,1310,-2002,3290,1310,-1709,2885,1310,-1416,2480,1310,-1122,
+2075,1309,-829,1670,1309,-536,1265,1309,-242,860,1309,51,455,1309
+]},
+{name:"Suzuka",line:[
+-663,-665,-667,-668,-669,-669,-669,-669,-669,-669,-669,-669,-669,-669,-669,-669,-669,-669,-669,-668,-667,-667,-666,-665,-664,-662,-661,-660,-658,-657,-655,-653,
+-652,-650,-648,-646,-644,-642,-641,-639,-637,-635,-633,-631,-629,-627,-624,-622,-620,-618,-616,-614,-612,-610,-607,-605,-603,-601,-599,-597,-594,-592,-590,-588,
+-586,-583,-581,-579,-577,-575,-573,-571,-568,-566,-564,-562,-560,-558,-556,-554,-552,-550,-548,-547,-545,-543,-541,-539,-538,-536,-534,-533,-531,-529,-528,-526,
+-525,-524,-522,-521,-520,-518,-517,-516,-515,-514,-513,-512,-511,-510,-509,-508,-506,-504,-502,-500,-496,-492,-487,-478,-466,-448,-424,-395,-359,-315,-264,-207,
+-146,-82,-17,47,108,166,217,262,300,328,347,356,353,337,308,262,201,128,47,-38,-121,-199,-263,-308,-327,-319,-286,-233,-164,-83,3,90,
+172,242,297,337,365,383,393,398,400,401,403,404,406,407,407,405,398,387,363,322,263,187,102,13,-73,-153,-224,-282,-327,-355,-368,-368,
+-356,-336,-307,-272,-232,-189,-143,-98,-52,-8,32,69,101,126,144,154,154,145,128,103,70,31,-15,-66,-123,-182,-239,-290,-332,-363,-382,-392,
+-393,-385,-367,-340,-304,-261,-211,-154,-92,-24,48,122,193,257,307,341,361,369,368,361,352,345,337,328,315,296,267,227,172,105,35,-30,
+-81,-111,-125,-130,-133,-142,-158,-181,-209,-239,-271,-300,-326,-345,-356,-357,-354,-348,-343,-342,-346,-353,-361,-368,-371,-370,-365,-358,-347,-330,-308,-279,
+-241,-195,-142,-85,-27,29,84,138,193,249,306,352,377,383,380,376,373,372,371,371,370,368,367,365,363,361,358,357,355,354,356,359,
+363,365,361,349,325,287,238,182,127,76,35,2,-24,-46,-64,-81,-99,-123,-154,-194,-241,-287,-328,-359,-377,-386,-388,-387,-384,-382,-381,-381,
+-379,-375,-367,-355,-336,-311,-277,-234,-182,-119,-47,29,103,171,227,272,307,334,355,370,377,374,360,333,296,256,216,182,156,136,122,111,
+101,91,80,66,47,23,-6,-38,-73,-109,-146,-182,-217,-250,-279,-301,-312,-311,-294,-266,-234,-206,-190,-188,-199,-218,-242,-267,-291,-314,-333,-348,
+-358,-362,-363,-360,-355,-348,-339,-328,-317,-306,-294,-283,-272,-263,-255,-249,-245,-244,-246,-251,-257,-265,-275,-285,-295,-305,-315,-323,-330,-335,-338,-337,
+-329,-312,-285,-246,-196,-134,-60,26,122,227,322,384,399,351,243,106,-26,-141,-232,-303,-357,-397,-425,-443,-451,-452,-450,-447,-443,-439,-437,-435,
+-434,-427,-409,-372,-312,-227,-121,4,145,285,391,440,436,370,232,68,-78,-193,-275,-328,-357,-368,-369,-366,-363,-359,-356,-352,-349,-347,-344,-342,
+-340,-338,-336,-335,-333,-332,-331,-330,-330,-329,-328,-328,-327,-327,-327,-326,-326,-325,-325,-325,-324,-324,-323,-322,-321,-320,-318,-312,-303,-290,-270,-245,
+-215,-180,-140,-96,-48,3,57,114,172,226,272,307,325,328,323,315,309,307,310,315,321,328,334,341,351,364,383,402,416,418,397,347,
+269,164,37,-107,-251,-375,-473,-530,-561,-561,-511,-425,-324,-204,-73,58,177,280,364,429,472,494,495,482,460,431,395,354,310,265,221,179,
+140,107,79,58,45,40,46,63,89,118,148,172,189,199,205,212,222,236,254,272,290,306,319,328,334,336,335,332,329,327,328,329,
+323,305,276,238,185,114,32,-40,-97,-142,-179,-211,-240,-266,-290,-311,-331,-349,-366,-382,-396,-409,-421,-432,-441,-448,-454,-458,-460,-460,-458,-455,
+-451,-448,-445,-444,-443,-442,-441,-439,-434,-423,-404,-376,-339,-297,-252,-209,-169,-133,-99,-69,-40,-12,14,40,65,91,117,142,167,191,214,236,
+256,274,290,305,317,328,337,345,351,356,361,364,367,369,370,371,372,372,370,368,362,356,347,339,330,322,315,310,307,307,310,315,
+323,331,340,350,359,368,375,381,385,385,380,369,350,323,285,237,176,104,23,-69,-166,-254,-315,-349,-366,-372,-368,-355,-333,-303,-265,-217,
+-160,-93,-18,62,141,214,276,325,361,384,392,387,368,336,291,234,166,87,-2,-101,-205,-300,-367,-403,-415,-413,-412,-422,-434,-438,-437,-432,
+-424,-412,-397,-379,-358,-332,-303,-269,-232,-193,-151,-107,-63,-18,27,72,116,158,199,236,269,297,320,337,347,351,351,349,346,342,338,334,
+331,331,331,332,334,337,339,341,343,344,343,342,339,335,329,323,316,308,298,288,277,265,252,240,226,213,199,185,172,158,145,133,
+121,110,100,90,82,75,69,65,61,57,54,52,49,47,44,41,38,34,29,23,16,7,-2,-14,-26,-37,-45,-47,-41,-27,-9,13,
+36,57,78,97,116,133,150,166,182,196,210,224,236,248,260,271,281,290,299,307,315,322,328,333,338,341,344,347,348,349,350,350,
+349,348,347,345,343,341,339,337,335,334,332,331,330,329,329,330,330,331,333,335,336,339,341,343,346,348,351,353,355,358,360,362,
+363,365,366,368,369,371,372,373,375,376,378,379,381,382,384,385,386,386,383,376,365,348,324,294,255,208,152,86,13,-63,-136,-202,
+-256,-299,-327,-340,-335,-315,-283,-241,-194,-145,-99,-58,-26,-8,-1,-3,-8,-12,-13,-12,-13,-21,-37,-60,-86,-109,-123,-126,-119,-110,-103,-105,
+-117,-136,-156,-173,-183,-186,-183,-178,-173,-169,-166,-165,-165,-166,-169,-173,-178,-184,-192,-200,-209,-220,-231,-243,-256,-269,-284,-299,-314,-329,-343,-356,
+-368,-378,-386,-391,-394,-394,-392,-389,-385,-382,-379,-377,-378,-380,-378,-363,-325,-253,-140,5,163,295,358,356,315,254,179,87,-14,-114,-209,-295,
+-362,-384,-355,-283,-173,-38,98,215,297,347,372,380,376,369,363,363,366,371,375,378,378,373,364,347,323,289,244,192,137,87,47,21,
+6,2,6,15,28,40,47,45,32,11,-15,-44,-70,-95,-118,-140,-161,-181,-201,-222,-243,-265,-289,-314,-340,-368,-398,-428,-458,-488,-515,-539,
+-561,-581,-598,-613,-626,-637,-646,-653,-659
+],axis:[
+311,-14,1462,639,363,1458,967,740,1458,1295,1118,1458,1622,1497,1458,1948,1875,1458,2274,2255,1459,2600,2634,1459,2926,3014,1459,3251,3394,1459,3575,3774,
+1460,3900,4154,1460,4225,4535,1460,4549,4915,1460,4874,5296,1461,5198,5676,1461,5522,6057,1461,5847,6437,1461,6172,6818,1462,6496,7198,1462,6821,7578,1462,7146,
+7959,1462,7471,8339,1462,7796,8719,1463,8121,9099,1463,8446,9479,1463,8771,9859,1463,9096,10239,1464,9421,10619,1464,9746,10999,1464,10071,11379,1464,10396,11759,1465,
+10721,12139,1465,11047,12519,1465,11372,12899,1465,11697,13279,1466,12022,13659,1466,12347,14039,1466,12672,14419,1466,12997,14799,1466,13322,15179,1467,13647,15560,1467,13972,15940,
+1467,14297,16320,1467,14622,16700,1468,14947,17080,1468,15272,17460,1468,15597,17841,1468,15921,18221,1469,16246,18601,1469,16571,18981,1469,16896,19362,1469,17220,19742,1470,17545,
+20123,1470,17870,20503,1470,18194,20883,1470,18519,21264,1470,18843,21644,1471,19168,22025,1471,19492,22406,1471,19817,22786,1471,20141,23167,1472,20466,23547,1472,20790,23928,1472,
+21114,24309,1472,21438,24690,1472,21762,25071,1473,22087,25451,1473,22411,25832,1473,22735,26213,1474,23059,26594,1474,23383,26975,1470,23707,27356,1463,24030,27737,1457,24354,28118,
+1450,24678,28500,1444,25002,28881,1437,25325,29262,1431,25649,29643,1424,25972,30025,1418,26296,30406,1411,26619,30788,1404,26943,31169,1398,27266,31551,1391,27589,31932,1385,27912,
+32314,1378,28235,32696,1372,28558,33077,1365,28881,33459,1358,29204,33841,1352,29527,34223,1346,29850,34605,1339,30173,34987,1332,30495,35369,1326,30818,35751,1319,31141,36133,1313,
+31463,36515,1306,31786,36898,1300,32108,37280,1293,32430,37662,1286,32752,38045,1280,33074,38427,1273,33396,38810,1267,33718,39193,1260,34040,39575,1254,34362,39958,1247,34684,40341,
+1241,35005,40724,1234,35327,41107,1228,35649,41490,1221,35970,41873,1214,36292,42255,1208,36614,42638,1201,36937,43020,1195,37259,43403,1188,37582,43784,1182,37905,44166,1175,38229,
+44547,1169,38554,44928,1162,38878,45308,1156,39204,45688,1149,39530,46067,1142,39857,46446,1136,40185,46824,1129,40514,47201,1121,40843,47578,1110,41173,47954,1100,41501,48332,1089,
+41826,48712,1079,42145,49096,1068,42456,49486,1041,42758,49882,1015,43049,50287,988,43326,50701,969,43589,51127,951,43834,51564,933,44059,52013,927,44263,52471,925,44443,52939,
+922,44596,53415,917,44720,53897,918,44814,54385,920,44874,54878,923,44899,55375,936,44888,55874,935,44846,56374,932,44774,56871,922,44679,57365,910,44562,57852,924,44430,
+58335,935,44288,58813,935,44142,59290,935,43998,59768,935,43860,60247,933,43721,60726,930,43578,61205,928,43424,61681,925,43254,62154,923,43063,62619,920,42847,63072,917,
+42602,63507,914,42324,63919,932,42011,64302,958,41664,64655,971,41287,64976,981,40883,65265,988,40455,65520,994,40006,65741,990,39539,65925,980,39059,66072,983,38567,66181,
+993,38068,66251,997,37565,66280,994,37063,66269,990,36564,66217,984,36074,66123,982,35596,65987,985,35135,65808,987,34695,65587,988,34279,65322,981,33891,65014,962,33529,
+64670,952,33191,64297,958,32874,63903,961,32577,63496,950,32295,63081,939,32024,62663,928,31759,62241,918,31496,61819,907,31231,61397,901,30961,60977,902,30689,60558,903,
+30414,60140,904,30136,59723,905,29857,59307,906,29577,58891,907,29296,58476,908,29015,58061,909,28735,57647,911,28455,57233,912,28176,56818,913,27898,56404,914,27620,55989,
+915,27344,55573,916,27068,55157,917,26792,54740,918,26518,54322,919,26244,53903,920,25970,53483,921,25696,53063,923,25420,52645,924,25140,52229,925,24856,51817,926,24566,
+51409,927,24270,51008,929,23965,50613,931,23651,50226,933,23326,49849,931,22986,49488,925,22626,49145,922,22245,48824,927,21839,48529,933,21410,48263,932,20963,48027,931,
+20501,47823,929,20030,47653,928,19552,47517,929,19068,47410,933,18579,47329,935,18086,47270,933,17589,47230,930,17089,47204,928,16588,47189,925,16086,47181,923,15583,47177,
+921,15082,47169,919,14582,47150,924,14085,47112,931,13593,47046,930,13105,46945,925,12626,46808,925,12157,46635,929,11701,46428,926,11263,46187,921,10843,45913,912,10445,
+45610,902,10070,45278,899,9721,44920,900,9400,44537,893,9109,44132,883,8850,43706,876,8625,43262,870,8436,42801,873,8277,42327,877,8139,41845,891,8011,41359,906,
+7882,40874,909,7744,40394,911,7598,39919,913,7447,39445,915,7298,38971,917,7156,38492,919,7020,38008,921,6888,37523,923,6755,37037,925,6617,36553,927,6469,36074,
+929,6307,35601,933,6128,35137,938,5926,34684,938,5698,34244,933,5441,33819,927,5159,33410,918,4852,33015,914,4525,32635,924,4180,32269,935,3818,31921,926,3439,
+31591,918,3043,31285,905,2630,31005,891,2201,30754,913,1756,30532,918,1298,30337,914,828,30170,912,349,30029,911,-138,29914,916,-630,29824,921,-1126,29757,924,
+-1625,29713,926,-2124,29690,924,-2623,29683,921,-3123,29685,918,-3623,29692,915,-4124,29698,912,-4625,29700,909,-5126,29696,906,-5626,29685,904,-6125,29666,912,-6621,29635,
+921,-7114,29578,928,-7602,29481,931,-8083,29343,934,-8556,29176,934,-9020,28986,932,-9473,28773,931,-9914,28538,930,-10341,28280,929,-10753,27997,930,-11148,27692,933,-11525,
+27365,936,-11883,27017,934,-12220,26649,931,-12536,26263,929,-12829,25858,924,-13097,25437,919,-13340,25000,915,-13557,24548,911,-13745,24083,908,-13903,23607,908,-14031,23123,909,
+-14127,22632,912,-14188,22138,918,-14215,21641,924,-14205,21144,917,-14158,20649,907,-14072,20159,899,-13954,19674,901,-13812,19192,904,-13654,18714,908,-13488,18239,915,-13321,17767,
+920,-13154,17297,921,-12987,16828,922,-12822,16358,923,-12658,15887,924,-12495,15415,925,-12332,14941,926,-12169,14467,927,-12005,13993,928,-11840,13519,930,-11681,13044,929,-11536,
+12567,928,-11412,12085,926,-11318,11598,936,-11257,11104,947,-11230,10606,947,-11235,10106,939,-11271,9606,932,-11338,9109,930,-11436,8617,928,-11563,8131,933,-11718,7654,939,
+-11901,7187,941,-12111,6734,936,-12348,6295,931,-12610,5871,934,-12896,5465,938,-13207,5077,937,-13541,4708,934,-13897,4361,930,-14274,4036,926,-14672,3735,923,-15088,3456,
+925,-15518,3196,929,-15958,2950,933,-16403,2715,937,-16850,2486,936,-17296,2264,935,-17745,2048,934,-18196,1839,933,-18652,1639,926,-19112,1447,917,-19576,1261,909,-20043,
+1079,904,-20511,898,901,-20979,717,898,-21449,539,893,-21920,371,885,-22395,217,882,-22875,83,900,-23359,-30,916,-23848,-123,915,-24340,-199,912,-24835,-258,909,
+-25333,-304,904,-25833,-338,901,-26333,-361,899,-26835,-376,897,-27337,-385,896,-27838,-388,894,-28339,-384,893,-28839,-374,892,-29339,-355,888,-29837,-328,884,-30335,-291,
+883,-30831,-243,885,-31326,-183,887,-31819,-110,885,-32310,-23,883,-32797,81,880,-33279,207,879,-33755,356,878,-34224,531,877,-34686,728,879,-35143,938,882,-35598,
+1153,886,-36051,1365,890,-36505,1570,893,-36958,1771,897,-37411,1973,901,-37863,2180,904,-38315,2396,905,-38764,2624,905,-39208,2864,906,-39645,3117,906,-40073,3383,906,
+-40490,3661,905,-40896,3952,905,-41292,4255,903,-41678,4569,902,-42055,4893,903,-42424,5227,911,-42785,5569,915,-43139,5919,899,-43486,6277,881,-43827,6641,863,-44163,7011,
+850,-44494,7386,838,-44821,7765,825,-45144,8148,820,-45465,8534,821,-45783,8922,821,-46099,9311,822,-46415,9701,822,-46729,10092,823,-47043,10482,823,-47357,10872,824,-47670,
+11262,824,-47983,11652,825,-48295,12042,825,-48608,12433,825,-48920,12823,826,-49231,13213,826,-49543,13603,827,-49854,13994,827,-50165,14384,828,-50477,14774,828,-50788,15164,829,
+-51099,15555,829,-51411,15945,830,-51722,16335,830,-52034,16726,830,-52346,17116,831,-52659,17506,831,-52975,17896,832,-53294,18284,832,-53618,18672,833,-53950,19056,840,-54298,19419,
+892,-54670,19739,956,-55078,19997,982,-55530,20172,992,-56019,20271,991,-56523,20326,991,-57026,20366,991,-57527,20403,990,-58025,20444,990,-58523,20491,989,-59020,20540,989,-59516,
+20591,989,-60013,20642,988,-60510,20693,988,-61007,20743,987,-61505,20793,987,-62003,20842,987,-62501,20891,986,-62999,20938,986,-63497,20985,985,-63996,21031,985,-64494,21076,985,
+-64993,21121,984,-65491,21168,984,-65988,21217,983,-66484,21270,983,-66979,21328,983,-67475,21386,982,-67971,21434,982,-68472,21463,991,-68977,21466,1043,-69481,21424,1096,-69964,21310,
+1152,-70405,21100,1170,-70780,20795,1084,-71061,20402,1003,-71256,19944,970,-71396,19457,926,-71510,18967,908,-71615,18477,906,-71720,17988,904,-71827,17499,902,-71935,17010,899,-72044,
+16522,897,-72154,16034,895,-72264,15547,893,-72374,15059,891,-72484,14571,889,-72594,14083,887,-72703,13595,885,-72811,13107,895,-72918,12619,884,-73025,12130,873,-73131,11642,863,
+-73236,11153,852,-73341,10664,851,-73446,10175,849,-73550,9686,848,-73654,9197,846,-73757,8708,845,-73860,8218,844,-73963,7729,842,-74065,7239,841,-74167,6750,839,-74269,6260,
+838,-74371,5771,836,-74473,5281,835,-74575,4792,834,-74677,4302,832,-74779,3812,831,-74881,3323,829,-74983,2833,828,-75085,2343,826,-75187,1854,825,-75290,1364,824,-75393,
+875,822,-75496,385,821,-75600,-104,819,-75704,-593,818,-75808,-1082,817,-75913,-1571,815,-76018,-2060,814,-76124,-2549,812,-76231,-3038,811,-76338,-3527,809,-76445,-4015,808,
+-76551,-4504,806,-76655,-4993,801,-76756,-5483,795,-76852,-5973,790,-76942,-6465,784,-77024,-6957,779,-77099,-7452,784,-77164,-7947,794,-77217,-8445,804,-77253,-8943,808,-77266,-9441,
+809,-77250,-9938,810,-77201,-10434,812,-77116,-10927,812,-77004,-11416,815,-76870,-11902,818,-76721,-12382,821,-76563,-12857,824,-76397,-13327,833,-76223,-13793,847,-76040,-14256,861,-75850,
+-14717,875,-75652,-15176,890,-75450,-15635,901,-75247,-16094,912,-75048,-16554,924,-74854,-17015,935,-74664,-17477,946,-74473,-17938,957,-74276,-18397,968,-74071,-18853,979,-73858,-19308,990,
+-73652,-19764,1001,-73466,-20228,1012,-73314,-20703,1034,-73211,-21191,1086,-73182,-21687,1127,-73251,-22181,1161,-73429,-22650,1210,-73714,-23056,1260,-74097,-23368,1307,-74550,-23566,1350,-75044,-23633,
+1368,-75543,-23578,1379,-76013,-23423,1380,-76443,-23183,1368,-76835,-22875,1364,-77188,-22516,1372,-77503,-22122,1400,-77781,-21706,1361,-78030,-21276,1323,-78262,-20836,1284,-78484,-20390,1246,-78707,
+-19942,1208,-78934,-19496,1169,-79167,-19053,1131,-79407,-18612,1092,-79654,-18177,1054,-79910,-17747,1016,-80172,-17322,989,-80440,-16900,972,-80712,-16482,955,-80986,-16064,938,-81261,-15647,921,
+-81537,-15230,904,-81812,-14813,887,-82086,-14394,870,-82359,-13975,854,-82629,-13554,857,-82895,-13130,861,-83157,-12704,865,-83415,-12275,869,-83671,-11845,872,-83929,-11417,876,-84193,-10993,
+880,-84468,-10576,880,-84758,-10170,879,-85061,-9773,878,-85375,-9383,876,-85696,-8999,874,-86023,-8619,871,-86353,-8242,872,-86688,-7871,877,-87031,-7506,882,-87381,-7150,888,-87741,
+-6804,887,-88111,-6470,876,-88492,-6148,865,-88883,-5838,858,-89285,-5541,854,-89698,-5258,863,-90120,-4987,873,-90549,-4729,883,-90984,-4482,892,-91422,-4245,902,-91866,-4021,914,
+-92320,-3816,930,-92786,-3635,945,-93261,-3476,961,-93742,-3341,977,-94229,-3235,988,-94721,-3160,994,-95217,-3107,1001,-95714,-3055,1007,-96211,-2999,1013,-96709,-2941,1019,-97206,-2885,
+1030,-97704,-2835,1042,-98203,-2793,1054,-98701,-2758,1060,-99201,-2732,1046,-99700,-2714,1032,-100200,-2705,1018,-100699,-2704,1012,-101199,-2711,1013,-101698,-2727,1014,-102197,-2752,1020,-102696,
+-2785,1028,-103195,-2827,1035,-103692,-2877,1038,-104189,-2935,1034,-104685,-3000,1030,-105181,-3071,1026,-105675,-3150,1022,-106168,-3235,1018,-106659,-3325,1014,-107149,-3422,1010,-107638,-3524,1006,
+-108125,-3634,1002,-108611,-3750,998,-109095,-3875,994,-109578,-4007,991,-110058,-4146,994,-110537,-4291,997,-111014,-4443,1000,-111488,-4600,1003,-111961,-4759,1006,-112435,-4920,1009,-112909,-5079,
+1000,-113384,-5235,987,-113861,-5388,974,-114337,-5543,960,-114812,-5702,946,-115283,-5870,933,-115750,-6048,920,-116213,-6236,911,-116671,-6434,901,-117126,-6641,891,-117576,-6857,881,-118023,
+-7081,872,-118465,-7313,866,-118904,-7553,859,-119340,-7799,852,-119771,-8052,846,-120199,-8311,846,-120623,-8578,855,-121042,-8851,863,-121456,-9131,872,-121865,-9419,881,-122268,-9714,888,
+-122665,-10017,895,-123056,-10328,902,-123441,-10647,909,-123819,-10974,916,-124190,-11308,920,-124554,-11651,924,-124911,-12000,928,-125261,-12357,926,-125604,-12721,920,-125939,-13092,914,-126267,-13469,
+912,-126588,-13853,916,-126900,-14244,921,-127205,-14641,922,-127501,-15044,923,-127789,-15452,924,-128068,-15867,924,-128339,-16287,925,-128601,-16713,926,-128853,-17144,927,-129096,-17581,923,-129331,
+-18022,918,-129558,-18467,912,-129779,-18915,907,-129994,-19367,904,-130205,-19820,904,-130414,-20276,905,-130619,-20732,906,-130824,-21189,906,-131029,-21645,907,-131234,-22102,908,-131439,-22558,909,
+-131644,-23014,909,-131850,-23469,910,-132056,-23924,910,-132263,-24380,911,-132470,-24835,912,-132677,-25289,912,-132885,-25744,913,-133093,-26199,912,-133301,-26654,910,-133509,-27109,907,-133717,-27564,
+905,-133925,-28019,903,-134132,-28474,900,-134338,-28930,898,-134544,-29386,895,-134749,-29842,893,-134953,-30299,890,-135159,-30754,888,-135368,-31209,885,-135583,-31660,883,-135806,-32108,880,-136053,
+-32541,882,-136338,-32948,890,-136664,-33325,903,-137020,-33676,910,-137399,-34002,909,-137800,-34301,904,-138220,-34573,898,-138657,-34817,897,-139109,-35031,893,-139574,-35215,887,-140050,-35367,897,
+-140534,-35487,901,-141025,-35572,900,-141520,-35625,898,-142019,-35650,897,-142519,-35651,896,-143020,-35633,894,-143519,-35602,893,-144017,-35560,893,-144513,-35506,897,-145008,-35440,901,-145501,-35362,
+904,-145993,-35273,908,-146482,-35170,912,-146969,-35054,911,-147451,-34924,909,-147930,-34779,907,-148403,-34618,905,-148871,-34441,897,-149332,-34247,890,-149786,-34035,899,-150231,-33802,910,-150654,
+-33538,937,-151042,-33230,967,-151387,-32874,987,-151688,-32479,993,-151951,-32053,1008,-152187,-31608,1026,-152403,-31152,1048,-152588,-30685,1067,-152732,-30206,1066,-152835,-29720,1064,-152900,-29227,1053,
+-152926,-28730,1039,-152916,-28231,1026,-152871,-27734,1015,-152792,-27240,1003,-152682,-26752,993,-152541,-26273,982,-152371,-25804,981,-152173,-25346,981,-151951,-24899,965,-151705,-24464,947,-151438,-24041,
+931,-151152,-23629,929,-150849,-23230,937,-150530,-22843,950,-150198,-22468,944,-149854,-22105,939,-149500,-21753,934,-149137,-21411,928,-148767,-21077,911,-148391,-20750,894,-148009,-20428,877,-147624,
+-20109,860,-147236,-19793,856,-146848,-19478,852,-146459,-19163,848,-146071,-18847,844,-145682,-18533,843,-145292,-18219,842,-144901,-17907,842,-144508,-17596,841,-144114,-17289,841,-143717,-16985,840,
+-143317,-16684,840,-142915,-16387,840,-142510,-16095,838,-142102,-15805,837,-141692,-15519,835,-141280,-15236,833,-140866,-14956,832,-140451,-14677,847,-140034,-14401,872,-139617,-14126,897,-139198,-13852,
+922,-138779,-13580,940,-138358,-13309,932,-137937,-13039,924,-137515,-12771,915,-137093,-12504,907,-136669,-12238,899,-136245,-11973,891,-135820,-11710,883,-135394,-11448,875,-134967,-11187,867,-134539,
+-10928,859,-134110,-10671,857,-133681,-10415,855,-133250,-10160,854,-132818,-9908,852,-132385,-9657,851,-131951,-9409,849,-131516,-9162,847,-131079,-8918,846,-130642,-8677,844,-130203,-8437,844,
+-129763,-8200,845,-129321,-7966,845,-128878,-7735,845,-128433,-7506,846,-127987,-7280,846,-127540,-7057,847,-127091,-6837,847,-126641,-6620,851,-126189,-6406,862,-125737,-6193,872,-125283,-5983,
+883,-124828,-5775,894,-124373,-5568,905,-123916,-5363,916,-123460,-5159,902,-123002,-4957,884,-122544,-4755,876,-122086,-4554,869,-121627,-4354,862,-121169,-4155,856,-120710,-3955,849,-120251,
+-3755,847,-119793,-3556,852,-119335,-3355,858,-118876,-3156,864,-118417,-2959,869,-117956,-2766,875,-117492,-2581,881,-117024,-2406,885,-116553,-2239,880,-116080,-2079,875,-115604,-1923,870,
+-115128,-1769,865,-114652,-1615,860,-114177,-1461,855,-113701,-1306,850,-113225,-1152,845,-112750,-998,840,-112274,-843,835,-111798,-688,834,-111323,-534,837,-110847,-379,839,-110372,-225,
+841,-109896,-70,844,-109420,84,846,-108945,239,849,-108469,394,851,-107994,548,853,-107518,703,856,-107043,859,858,-106568,1014,860,-106092,1170,863,-105617,1327,865,-105142,
+1483,868,-104668,1641,870,-104193,1798,873,-103719,1957,875,-103245,2115,876,-102771,2275,875,-102297,2435,873,-101823,2596,871,-101350,2757,869,-100877,2919,867,-100404,3082,865,
+-99931,3245,863,-99459,3409,861,-98986,3572,860,-98514,3737,858,-98041,3901,856,-97569,4065,854,-97097,4230,852,-96624,4394,850,-96152,4559,848,-95680,4723,846,-95207,4887,
+845,-94735,5051,843,-94262,5215,841,-93790,5378,839,-93317,5541,837,-92844,5704,835,-92371,5866,833,-91898,6028,834,-91424,6189,836,-90951,6351,837,-90478,6512,839,-90004,
+6673,840,-89531,6834,842,-89058,6996,843,-88584,7157,845,-88111,7318,846,-87638,7480,848,-87164,7641,850,-86691,7803,851,-86218,7966,853,-85745,8128,854,-85272,8291,856,
+-84800,8455,857,-84327,8618,859,-83855,8782,860,-83382,8947,862,-82910,9111,864,-82437,9275,865,-81965,9438,867,-81492,9602,868,-81019,9765,870,-80546,9927,871,-80073,10089,
+873,-79599,10250,875,-79126,10410,876,-78651,10569,878,-78177,10727,879,-77702,10884,881,-77227,11039,882,-76751,11193,884,-76275,11345,879,-75799,11496,874,-75322,11647,869,-74845,
+11796,864,-74368,11946,859,-73890,12095,854,-73413,12245,849,-72936,12396,844,-72459,12548,839,-71983,12701,834,-71505,12851,829,-71026,12993,824,-70543,13122,831,-70055,13232,842,
+-69562,13319,865,-69065,13380,874,-68567,13412,878,-68069,13413,884,-67574,13381,892,-67082,13318,900,-66593,13227,902,-66108,13113,901,-65624,12980,900,-65144,12833,903,-64665,12676,
+907,-64188,12513,910,-63713,12349,913,-63239,12187,915,-62766,12029,918,-62296,11869,918,-61828,11703,915,-61363,11525,912,-60902,11334,909,-60444,11131,912,-59988,10921,916,-59533,
+10708,920,-59078,10496,922,-58626,10283,924,-58177,10065,922,-57734,9838,916,-57300,9595,909,-56876,9333,909,-56460,9055,909,-56049,8768,909,-55640,8478,910,-55229,8189,910,
+-54816,7906,910,-54404,7622,910,-53995,7336,910,-53591,7043,909,-53195,6739,909,-52807,6424,910,-52426,6101,914,-52050,5771,916,-51677,5438,920,-51305,5103,923,-50935,4766,
+923,-50567,4427,923,-50201,4087,923,-49835,3745,923,-49471,3403,923,-49107,3059,922,-48744,2715,922,-48383,2369,922,-48021,2024,922,-47660,1677,922,-47300,1331,921,-46940,
+984,919,-46579,637,917,-46219,291,914,-45858,-56,912,-45497,-402,910,-45136,-747,909,-44774,-1092,909,-44412,-1436,909,-44049,-1780,908,-43686,-2124,908,-43323,-2468,907,
+-42961,-2812,907,-42598,-3157,907,-42236,-3502,906,-41874,-3848,906,-41513,-4195,905,-41152,-4542,905,-40790,-4888,904,-40427,-5232,904,-40062,-5574,904,-39694,-5913,903,-39323,-6247,
+903,-38948,-6577,912,-38569,-6900,919,-38185,-7217,911,-37797,-7530,903,-37406,-7841,895,-37015,-8154,887,-36625,-8470,888,-36234,-8790,889,-35832,-9098,886,-35405,-9374,880,-34954,
+-9580,863,-34485,-9667,869,-34009,-9626,869,-33539,-9480,881,-33090,-9252,927,-32675,-8965,926,-32295,-8638,925,-31933,-8294,924,-31568,-7949,923,-31184,-7623,922,-30768,-7335,921,
+-30319,-7117,916,-29841,-7007,906,-29350,-7017,922,-28875,-7138,924,-28437,-7352,899,-28031,-7637,918,-27648,-7969,924,-27278,-8322,924,-26912,-8674,923,-26544,-9015,922,-26171,-9344,
+921,-25791,-9662,921,-25401,-9968,928,-25000,-10262,934,-24586,-10540,941,-24161,-10802,939,-23723,-11045,935,-23274,-11266,933,-22814,-11465,952,-22344,-11641,970,-21866,-11792,1006,-21382,
+-11918,1071,-20892,-12017,1135,-20398,-12089,1194,-19901,-12132,1206,-19404,-12146,1216,-18906,-12129,1211,-18409,-12087,1201,-17912,-12025,1192,-17417,-11951,1182,-16922,-11871,1173,-16429,-11791,1157,
+-15937,-11707,1084,-15446,-11620,992,-14955,-11527,958,-14465,-11425,951,-13977,-11313,950,-13493,-11187,949,-13015,-11043,952,-12544,-10877,972,-12083,-10689,991,-11629,-10480,1021,-11182,-10254,
+1052,-10742,-10017,1084,-10306,-9770,1116,-9875,-9517,1147,-9449,-9256,1182,-9028,-8988,1228,-8611,-8712,1274,-8200,-8429,1319,-7794,-8139,1365,-7394,-7840,1406,-6999,-7534,1427,-6609,
+-7220,1449,-6226,-6898,1472,-5848,-6569,1492,-5477,-6234,1502,-5112,-5891,1512,-4753,-5543,1523,-4400,-5190,1533,-4052,-4832,1531,-3707,-4470,1526,-3365,-4106,1520,-3025,-3741,1515,
+-2686,-3373,1509,-2348,-3005,1504,-2012,-2634,1499,-1678,-2263,1493,-1344,-1890,1488,-1011,-1516,1483,-680,-1142,1478,-349,-767,1472,-19,-391,1467
+]},
+{name:"Nuerburgring",line:[
+-622,-624,-625,-627,-628,-630,-632,-633,-635,-638,-640,-642,-645,-647,-650,-653,-655,-658,-661,-663,-666,-669,-671,-673,-675,-677,-678,-678,-677,-676,-674,-671,
+-667,-663,-659,-654,-649,-645,-640,-636,-633,-630,-627,-626,-626,-627,-629,-632,-636,-641,-646,-652,-659,-665,-672,-678,-684,-690,-695,-699,-703,-705,-706,-706,
+-706,-704,-702,-700,-697,-690,-675,-640,-574,-462,-285,-38,239,488,673,796,866,875,825,669,395,55,-235,-444,-591,-691,-752,-781,-784,-767,-736,-695,
+-646,-595,-543,-494,-451,-417,-396,-388,-393,-411,-442,-482,-525,-563,-588,-600,-602,-599,-593,-585,-577,-570,-567,-568,-572,-578,-584,-586,-580,-564,-533,-488,
+-431,-362,-283,-194,-97,5,107,205,297,377,442,493,530,557,575,586,592,594,595,594,592,589,585,580,574,565,551,531,502,463,411,345,
+265,175,75,-33,-142,-248,-345,-429,-496,-539,-557,-560,-548,-534,-525,-520,-519,-522,-532,-530,-470,-322,-135,40,198,338,461,572,679,784,878,943,
+964,914,816,658,454,231,22,-149,-283,-387,-465,-521,-559,-580,-590,-593,-591,-587,-581,-573,-563,-552,-539,-525,-509,-491,-472,-452,-431,-408,-384,-359,
+-333,-306,-278,-248,-217,-185,-151,-115,-79,-40,0,42,86,132,180,229,275,315,344,359,364,361,354,346,338,331,324,318,313,309,307,306,
+307,309,313,317,322,327,332,337,342,346,350,354,356,358,359,358,356,349,338,321,297,265,224,172,111,44,-27,-97,-163,-223,-272,-308,
+-333,-349,-359,-363,-365,-365,-363,-358,-349,-339,-330,-322,-317,-314,-315,-318,-325,-333,-342,-352,-362,-370,-377,-381,-377,-360,-324,-265,-183,-86,18,121,
+217,300,360,400,415,415,409,398,381,354,315,260,189,107,17,-77,-170,-257,-332,-390,-430,-455,-469,-477,-480,-482,-483,-483,-483,-483,-481,-479,
+-477,-473,-470,-466,-462,-458,-454,-451,-448,-446,-444,-443,-442,-441,-440,-439,-437,-435,-434,-432,-430,-428,-426,-425,-424,-423,-423,-423,-424,-425,-427,-430,
+-434,-438,-443,-448,-453,-458,-462,-466,-470,-472,-473,-473,-472,-468,-463,-456,-447,-436,-424,-413,-403,-395,-390,-388,-391,-398,-407,-418,-430,-442,-452,-461,
+-467,-470,-472,-472,-470,-468,-466,-465,-464,-463,-464,-462,-454,-439,-411,-369,-310,-234,-142,-38,77,192,294,371,417,436,434,413,378,355,368,395,
+408,403,391,381,380,387,395,396,379,348,306,256,203,140,46,-69,-170,-245,-298,-334,-355,-365,-367,-364,-356,-345,-330,-312,-291,-268,-243,-216,
+-188,-158,-128,-98,-67,-35,-4,28,59,90,121,150,179,207,233,258,282,303,323,341,356,369,379,386,390,391,387,377,361,338,308,269,
+222,165,99,23,-64,-158,-247,-319,-363,-377,-372,-357,-344,-341,-344,-351,-358,-364,-368,-370,-367,-357,-337,-307,-264,-209,-143,-71,5,81,153,218,
+273,317,350,374,390,400,404,402,394,380,357,321,272,207,133,55,-19,-87,-147,-201,-248,-289,-325,-355,-380,-400,-416,-427,-435,-439,-440,-439,
+-436,-431,-424,-415,-404,-391,-377,-361,-344,-326,-306,-285,-263,-240,-216,-192,-166,-140,-114,-87,-59,-32,-4,24,51,79,107,134,161,187,213,238,
+262,286,309,330,351,370,388,405,421,435,448,459,468,475,481,484,484,476,459,428,380,314,229,131,22,-91,-201,-298,-376,-433,-468,-480,
+-462,-402,-304,-180,-45,84,197,292,366,418,450,463,461,446,421,388,349,307,264,222,183,148,119,98,88,90,105,134,180,243,315,384,
+436,459,456,441,426,422,432,446,458,461,458,446,427,401,368,326,276,214,142,62,-21,-105,-185,-258,-321,-370,-407,-433,-450,-460,-466,-469,
+-471,-472,-472,-473,-473,-473,-472,-472,-471,-470,-469,-468,-467,-466,-465,-463,-462,-461,-460,-459,-459,-458,-458,-458,-458,-458,-459,-460,-461,-462,-463,-464,
+-466,-467,-468,-469,-470,-471,-470,-468,-463,-456,-445,-432,-415,-394,-369,-341,-308,-271,-230,-184,-135,-83,-28,30,89,150,211,268,320,363,397,420,
+432,431,417,392,358,316,267,214,157,100,42,-16,-72,-125,-177,-224,-268,-307,-341,-370,-395,-415,-431,-444,-453,-458,-461,-462,-460,-457,-452,-445,
+-437,-428,-417,-405,-392,-378,-363,-346,-329,-311,-292,-273,-252,-231,-210,-187,-165,-142,-118,-95,-71,-47,-22,2,26,50,75,98,122,146,169,191,
+214,235,257,277,297,316,334,351,367,382,396,409,421,431,440,447,453,457,459,458,451,433,404,362,305,231,139,31,-91,-222,-351,-448,
+-495,-498,-461,-386,-282,-149,-1,146,272,361,407,418,402,365,316,257,193,127,62,-1,-62,-118,-170,-216,-254,-284,-304,-316,-322,-323,-323,-322,
+-322,-323,-327,-333,-341,-350,-359,-367,-370,-364,-347,-316,-271,-212,-137,-46,61,184,321,436,494,497,458,406,394,423,459,490,515,535,552,563,
+565,555,529,488,433,361,269,160,43,-73,-179,-272,-353,-421,-478,-525,-562,-590,-609,-621,-628,-632,-635,-637,-638,-639,-639,-639,-638,-637,-636,-634,
+-633,-631,-630,-629,-628,-626,-625,-625,-624,-623,-622,-622,-621,-621,-620,-620,-619,-619,-619,-619,-618,-618,-618,-618,-618,-618,-618,-618,-618,-618,-618,-617,
+-617,-617,-617,-617,-617,-616,-616,-616,-616,-616,-615,-615,-615,-615,-614,-614,-614,-614,-614,-614,-614,-614,-614,-614,-614,-614,-615,-615,-615,-616,-616,-617,
+-618,-618,-619,-620,-621
+],axis:[
+124,129,1478,-237,475,1478,-598,822,1477,-959,1168,1476,-1320,1514,1475,-1681,1860,1474,-2042,2207,1474,-2403,2553,1473,-2763,2899,1472,-3124,3246,1471,-3485,3592,
+1472,-3845,3939,1474,-4206,4286,1475,-4566,4633,1477,-4927,4979,1478,-5287,5326,1480,-5647,5673,1481,-6007,6020,1482,-6368,6368,1484,-6728,6715,1485,-7088,7062,1487,-7447,
+7410,1488,-7807,7757,1490,-8167,8105,1491,-8526,8453,1492,-8886,8800,1494,-9245,9148,1495,-9605,9496,1497,-9964,9845,1498,-10323,10193,1500,-10682,10541,1501,-11041,10890,1502,
+-11400,11238,1504,-11760,11585,1505,-12120,11932,1507,-12481,12278,1508,-12843,12624,1510,-13206,12968,1511,-13570,13310,1512,-13936,13651,1499,-14303,13991,1484,-14672,14328,1468,-15042,14664,
+1453,-15415,14997,1438,-15790,15328,1423,-16168,15656,1430,-16547,15981,1451,-16930,16303,1472,-17315,16623,1492,-17702,16939,1513,-18092,17253,1534,-18484,17564,1555,-18878,17872,1562,-19275,
+18178,1556,-19673,18480,1551,-20074,18780,1546,-20477,19076,1541,-20882,19370,1536,-21289,19661,1531,-21698,19949,1526,-22109,20235,1520,-22522,20517,1515,-22936,20797,1516,-23353,21073,1519,
+-23772,21346,1521,-24193,21615,1524,-24616,21880,1527,-25042,22140,1530,-25471,22396,1532,-25902,22647,1535,-26337,22892,1568,-26773,23136,1614,-27207,23386,1659,-27637,23647,1705,-28060,23926,
+1750,-28482,24205,1796,-28915,24450,1841,-29372,24626,1834,-29862,24700,1856,-30365,24657,1962,-30835,24494,1899,-31228,24210,1853,-31499,23807,1827,-31631,23324,1802,-31628,22824,1848,-31531,
+22333,1864,-31401,21846,1844,-31267,21363,1824,-31128,20882,1804,-30982,20404,1784,-30828,19929,1758,-30666,19458,1732,-30494,18990,1706,-30311,18526,1684,-30116,18066,1663,-29909,17610,1640,
+-29691,17158,1616,-29462,16712,1596,-29225,16270,1583,-28978,15834,1570,-28724,15403,1552,-28463,14978,1530,-28196,14559,1507,-27924,14145,1483,-27650,13730,1460,-27375,13313,1436,-27102,12889,
+1420,-26839,12456,1408,-26596,12012,1390,-26387,11557,1363,-26221,11087,1350,-26103,10606,1365,-26031,10117,1368,-26004,9622,1368,-26020,9125,1356,-26078,8630,1346,-26177,8140,1340,-26315,
+7658,1336,-26492,7188,1336,-26704,6733,1334,-26952,6297,1333,-27233,5883,1336,-27547,5494,1330,-27892,5134,1314,-28266,4806,1306,-28669,4514,1307,-29098,4261,1299,-29550,4047,1289,
+-30020,3872,1285,-30503,3736,1285,-30993,3639,1288,-31488,3577,1289,-31986,3547,1289,-32486,3545,1299,-32985,3566,1309,-33485,3604,1311,-33984,3656,1309,-34481,3715,1306,-34978,3777,
+1304,-35473,3838,1302,-35968,3899,1300,-36462,3962,1300,-36956,4027,1300,-37451,4095,1300,-37947,4167,1300,-38442,4245,1300,-38936,4327,1300,-39430,4415,1301,-39922,4510,1302,-40413,
+4613,1304,-40902,4723,1305,-41388,4842,1306,-41871,4970,1302,-42351,5108,1299,-42828,5256,1296,-43301,5416,1295,-43769,5587,1295,-44232,5771,1295,-44691,5968,1299,-45143,6179,1302,
+-45585,6410,1291,-46015,6664,1289,-46430,6946,1307,-46823,7259,1298,-47187,7606,1283,-47511,7988,1266,-47785,8408,1247,-48001,8862,1228,-48146,9340,1207,-48211,9829,1193,-48184,10318,
+1251,-48064,10796,1263,-47864,11254,1262,-47598,11684,1268,-47279,12076,1291,-46920,12427,1292,-46528,12737,1290,-46108,13009,1288,-45668,13242,1240,-45211,13420,1280,-44732,13496,1386,-44234,
+13462,1481,-43731,13383,1576,-43232,13304,1671,-42736,13237,1766,-42241,13191,1861,-41745,13175,1930,-41247,13194,1998,-40749,13247,2096,-40255,13336,2127,-39770,13470,2135,-39311,13663,2091,
+-38906,13942,2032,-38583,14324,1952,-38351,14775,1895,-38215,15253,1756,-38155,15743,1580,-38150,16241,1432,-38176,16742,1320,-38215,17242,1277,-38261,17742,1268,-38314,18240,1272,-38372,18737,
+1276,-38435,19233,1280,-38502,19728,1285,-38572,20223,1289,-38645,20717,1293,-38720,21212,1297,-38796,21706,1302,-38874,22200,1306,-38954,22693,1310,-39035,23187,1314,-39117,23680,1310,-39201,
+24173,1305,-39287,24666,1301,-39374,25159,1297,-39463,25651,1292,-39553,26143,1291,-39645,26635,1291,-39738,27126,1291,-39832,27618,1291,-39928,28109,1292,-40025,28599,1292,-40123,29090,1292,
+-40223,29580,1292,-40324,30070,1292,-40425,30559,1293,-40528,31049,1293,-40631,31538,1293,-40734,32028,1293,-40838,32517,1292,-40942,33006,1290,-41046,33495,1287,-41150,33985,1258,-41254,34474,
+1213,-41358,34964,1168,-41460,35453,1124,-41563,35943,1079,-41664,36433,1035,-41765,36923,990,-41870,37413,951,-41982,37900,948,-42107,38383,946,-42248,38863,942,-42401,39338,941,-42564,
+39812,939,-42731,40283,938,-42900,40754,937,-43069,41225,936,-43239,41696,934,-43408,42167,933,-43577,42637,932,-43746,43108,931,-43913,43579,930,-44080,44051,929,-44245,44523,924,
+-44408,44996,919,-44571,45469,914,-44733,45942,910,-44894,46415,905,-45055,46889,900,-45216,47363,895,-45377,47836,891,-45539,48310,886,-45701,48783,881,-45863,49256,877,-46026,49729,
+876,-46190,50202,874,-46355,50674,872,-46521,51146,870,-46687,51617,869,-46855,52088,867,-47024,52559,865,-47193,53029,863,-47362,53500,862,-47532,53971,860,-47701,54442,858,-47869,
+54914,856,-48037,55386,855,-48203,55860,853,-48364,56335,851,-48516,56812,851,-48654,57291,854,-48772,57773,855,-48866,58258,868,-48931,58747,892,-48962,59240,880,-48954,59738,871,
+-48906,60237,869,-48819,60735,864,-48695,61227,865,-48535,61709,874,-48340,62177,879,-48111,62628,874,-47850,63056,892,-47559,63459,896,-47239,63835,899,-46893,64187,885,-46525,64517,
+880,-46137,64827,880,-45733,65118,884,-45315,65392,889,-44888,65653,889,-44452,65900,888,-44011,66138,887,-43566,66367,886,-43118,66590,885,-42668,66810,884,-42217,67029,883,-41767,
+67248,882,-41318,67471,881,-40873,67699,880,-40430,67932,878,-39989,68168,877,-39549,68403,876,-39108,68637,875,-38672,68876,874,-38244,69129,876,-37832,69408,903,-37440,69723,911,
+-37081,70077,898,-36767,70468,934,-36513,70893,931,-36332,71351,954,-36230,71835,978,-36202,72335,979,-36239,72839,989,-36335,73334,989,-36484,73812,996,-36683,74267,1016,-36931,74696,
+1036,-37225,75094,1057,-37561,75460,1067,-37933,75794,1063,-38332,76098,1088,-38750,76374,1112,-39180,76626,1109,-39620,76860,1104,-40064,77086,1101,-40510,77311,1098,-40955,77539,1098,-41399,
+77770,1100,-41843,78002,1103,-42287,78233,1105,-42732,78463,1108,-43177,78691,1110,-43623,78919,1112,-44068,79146,1115,-44513,79373,1117,-44959,79600,1120,-45404,79829,1122,-45848,80058,1125,
+-46291,80289,1124,-46734,80522,1124,-47176,80756,1122,-47617,80993,1122,-48057,81231,1118,-48496,81472,1114,-48933,81715,1109,-49369,81960,1105,-49803,82208,1106,-50236,82458,1111,-50668,82712,
+1117,-51097,82968,1122,-51525,83227,1118,-51950,83489,1114,-52374,83755,1110,-52795,84024,1108,-53214,84296,1115,-53631,84572,1121,-54046,84851,1125,-54459,85134,1125,-54869,85419,1126,-55278,
+85708,1127,-55684,85999,1128,-56088,86294,1129,-56490,86591,1130,-56891,86891,1130,-57289,87194,1133,-57685,87500,1136,-58079,87808,1138,-58472,88119,1140,-58862,88431,1140,-59251,88747,1139,
+-59638,89064,1138,-60023,89385,1137,-60405,89707,1137,-60785,90033,1138,-61162,90361,1138,-61537,90692,1139,-61909,91027,1139,-62277,91365,1138,-62643,91706,1135,-63004,92051,1131,-63363,92399,
+1127,-63717,92751,1123,-64067,93108,1119,-64413,93468,1121,-64755,93833,1132,-65092,94202,1142,-65424,94575,1147,-65753,94952,1151,-66078,95333,1155,-66400,95716,1160,-66721,96101,1164,-67040,
+96487,1165,-67359,96873,1160,-67677,97260,1154,-67996,97645,1149,-68316,98031,1143,-68634,98416,1138,-68951,98803,1132,-69265,99192,1127,-69576,99583,1122,-69883,99977,1118,-70185,100374,1117,
+-70482,100776,1117,-70773,101183,1116,-71059,101592,1116,-71341,102006,1109,-71618,102422,1103,-71892,102841,1096,-72162,103262,1090,-72429,103686,1090,-72694,104111,1090,-72957,104537,1091,-73218,104965,
+1091,-73477,105393,1092,-73736,105821,1092,-73994,106249,1093,-74253,106677,1094,-74511,107104,1094,-74771,107530,1095,-75038,107951,1099,-75316,108366,1104,-75612,108770,1111,-75932,109159,1123,-76280,
+109519,1083,-76661,109836,1063,-77080,110093,1074,-77539,110278,1051,-78026,110386,1044,-78524,110416,1021,-79017,110367,1027,-79495,110242,1033,-79964,110068,1037,-80428,109870,1039,-80867,109630,1000,
+-81257,109330,981,-81596,108973,976,-81888,108572,960,-82136,108136,977,-82344,107677,966,-82508,107201,957,-82618,106714,947,-82666,106221,948,-82644,105726,960,-82554,105236,936,-82405,104757,
+911,-82207,104295,885,-81972,103852,901,-81695,103440,880,-81367,103069,887,-80999,102732,912,-80622,102403,913,-80246,102073,914,-79872,101740,915,-79500,101406,916,-79129,101070,916,-78760,
+100732,917,-78392,100393,916,-78026,100053,916,-77660,99711,916,-77296,99369,916,-76932,99026,916,-76569,98682,916,-76206,98338,916,-75844,97993,916,-75481,97648,916,-75119,97303,916,
+-74757,96958,915,-74395,96613,915,-74032,96269,915,-73670,95924,915,-73307,95579,915,-72944,95235,915,-72581,94891,915,-72218,94547,914,-71855,94203,914,-71492,93858,914,-71129,93515,
+914,-70765,93171,914,-70402,92827,914,-70038,92483,914,-69675,92139,914,-69312,91795,914,-68948,91452,914,-68585,91108,913,-68221,90764,913,-67858,90421,913,-67494,90077,913,-67131,
+89733,913,-66767,89390,913,-66404,89046,913,-66041,88702,912,-65678,88358,912,-65315,88015,912,-64952,87671,912,-64589,87327,912,-64226,86983,912,-63863,86639,912,-63501,86295,912,
+-63138,85951,912,-62776,85606,912,-62413,85261,911,-62051,84914,911,-61689,84566,912,-61330,84214,924,-60985,83851,932,-60665,83470,904,-60383,83063,907,-60141,82629,905,-59932,82175,
+895,-59746,81707,884,-59574,81234,875,-59411,80759,878,-59260,80283,885,-59125,79803,896,-59011,79317,889,-58920,78826,888,-58853,78331,908,-58811,77832,917,-58792,77332,912,-58798,
+76832,908,-58829,76332,904,-58884,75836,900,-58965,75344,916,-59068,74856,929,-59190,74372,927,-59326,73891,924,-59469,73411,922,-59616,72932,919,-59760,72452,916,-59897,71970,940,
+-60021,71485,949,-60130,70997,951,-60222,70505,949,-60297,70011,944,-60355,69515,959,-60395,69017,958,-60418,68517,960,-60422,68017,972,-60408,67517,993,-60375,67017,1021,-60320,66519,
+1027,-60241,66025,1022,-60136,65538,1110,-60004,65057,1212,-59854,64580,1210,-59692,64107,1209,-59524,63636,1207,-59355,63165,1206,-59185,62694,1204,-59016,62223,1203,-58845,61752,1201,-58675,
+61282,1189,-58504,60812,1172,-58333,60342,1154,-58162,59872,1137,-57991,59401,1119,-57820,58931,1102,-57649,58461,1084,-57478,57991,1066,-57307,57521,1060,-57137,57051,1060,-56967,56581,1059,
+-56797,56110,1059,-56628,55640,1059,-56459,55169,1059,-56290,54698,1059,-56122,54227,1059,-55955,53756,1059,-55787,53284,1059,-55620,52813,1058,-55454,52341,1058,-55287,51870,1058,-55121,51398,
+1058,-54955,50926,1058,-54790,50454,1058,-54624,49982,1058,-54459,49510,1058,-54294,49037,1057,-54130,48565,1057,-53965,48093,1057,-53801,47620,1057,-53637,47148,1057,-53473,46675,1057,-53309,
+46203,1058,-53145,45730,1061,-52981,45258,1065,-52817,44785,1068,-52653,44312,1071,-52490,43839,1074,-52326,43367,1077,-52162,42894,1080,-51999,42421,1083,-51835,41949,1086,-51671,41476,1089,
+-51507,41003,1090,-51344,40531,1092,-51180,40058,1093,-51015,39585,1095,-50851,39113,1096,-50687,38640,1098,-50523,38168,1099,-50358,37695,1101,-50194,37223,1102,-50029,36751,1104,-49864,36279,
+1105,-49699,35807,1107,-49535,35335,1108,-49370,34863,1110,-49204,34391,1111,-49039,33919,1112,-48874,33448,1114,-48708,32976,1110,-48542,32505,1105,-48374,32033,1101,-48204,31561,1096,-48033,
+31088,1091,-47865,30614,1085,-47706,30139,1079,-47564,29660,1073,-47446,29179,1065,-47361,28693,1056,-47320,28202,1040,-47334,27704,1035,-47411,27202,1018,-47553,26710,1054,-47758,26244,1068,
+-48025,25822,1076,-48351,25457,1088,-48725,25143,1098,-49137,24869,1066,-49572,24624,1079,-50019,24397,1080,-50472,24182,1080,-50928,23974,1080,-51385,23769,1081,-51842,23563,1081,-52297,23355,
+1082,-52750,23145,1082,-53203,22934,1083,-53655,22721,1083,-54107,22508,1084,-54559,22294,1084,-55011,22081,1084,-55464,21868,1085,-55918,21656,1085,-56372,21444,1086,-56826,21233,1086,-57280,
+21022,1087,-57734,20812,1087,-58188,20602,1088,-58641,20392,1088,-59094,20183,1088,-59545,19974,1089,-59997,19762,1089,-60450,19547,1090,-60904,19327,1090,-61352,19094,1090,-61782,18839,1079,
+-62183,18549,1078,-62544,18215,1065,-62863,17837,1066,-63150,17428,1072,-63412,16996,1074,-63656,16554,1072,-63881,16104,1079,-64078,15645,1090,-64239,15175,1092,-64356,14693,1088,-64425,14200,
+1096,-64450,13701,1099,-64431,13200,1086,-64369,12701,1075,-64267,12208,1068,-64127,11726,1061,-63949,11259,1038,-63737,10810,1039,-63492,10380,1064,-63220,9966,1084,-62925,9566,1081,-62613,
+9177,1078,-62287,8796,1081,-61953,8420,1082,-61615,8048,1084,-61277,7675,1086,-60941,7302,1087,-60607,6928,1089,-60275,6553,1091,-59944,6178,1092,-59614,5803,1094,-59285,5427,1096,
+-58956,5051,1097,-58627,4675,1099,-58297,4300,1101,-57968,3924,1102,-57638,3548,1101,-57308,3173,1100,-56978,2797,1099,-56648,2422,1098,-56318,2046,1097,-55988,1671,1096,-55658,1295,
+1095,-55328,920,1094,-54997,544,1093,-54667,168,1092,-54336,-207,1092,-54006,-583,1091,-53676,-959,1090,-53345,-1334,1089,-53015,-1710,1088,-52685,-2086,1087,-52355,-2462,1086,-52025,
+-2838,1085,-51695,-3214,1084,-51365,-3590,1083,-51035,-3967,1082,-50705,-4343,1083,-50376,-4720,1085,-50046,-5096,1086,-49717,-5473,1087,-49388,-5850,1088,-49059,-6227,1090,-48731,-6604,1091,
+-48403,-6982,1092,-48075,-7359,1093,-47747,-7737,1095,-47419,-8115,1096,-47092,-8493,1097,-46764,-8871,1099,-46437,-9249,1100,-46110,-9627,1101,-45783,-10005,1102,-45456,-10384,1104,-45129,-10762,
+1105,-44802,-11140,1106,-44475,-11519,1108,-44148,-11897,1109,-43821,-12275,1109,-43493,-12654,1107,-43166,-13032,1104,-42838,-13410,1102,-42510,-13788,1099,-42181,-14164,1096,-41851,-14540,1096,-41518,
+-14913,1096,-41183,-15284,1100,-40845,-15652,1105,-40504,-16017,1109,-40158,-16378,1107,-39807,-16733,1106,-39448,-17080,1102,-39079,-17417,1097,-38699,-17741,1091,-38306,-18051,1089,-37900,-18343,1089,
+-37483,-18617,1090,-37054,-18870,1090,-36614,-19103,1091,-36165,-19318,1095,-35707,-19515,1097,-35242,-19698,1091,-34772,-19866,1086,-34296,-20024,1086,-33817,-20171,1088,-33335,-20309,1093,-32852,-20441,
+1091,-32368,-20567,1087,-31883,-20687,1086,-31397,-20804,1086,-30910,-20918,1086,-30423,-21030,1086,-29935,-21141,1086,-29448,-21251,1086,-28960,-21363,1086,-28473,-21475,1086,-27986,-21587,1086,-27499,
+-21700,1086,-27011,-21813,1086,-26524,-21927,1086,-26037,-22042,1086,-25550,-22156,1086,-25063,-22271,1086,-24577,-22386,1086,-24090,-22501,1086,-23603,-22616,1086,-23116,-22732,1086,-22629,-22847,1086,
+-22142,-22962,1086,-21656,-23078,1086,-21169,-23193,1086,-20682,-23308,1085,-20195,-23423,1085,-19708,-23538,1085,-19221,-23653,1085,-18735,-23768,1085,-18248,-23882,1085,-17761,-23997,1085,-17274,-24112,
+1085,-16787,-24226,1085,-16300,-24341,1085,-15813,-24455,1085,-15327,-24570,1085,-14840,-24684,1085,-14353,-24799,1085,-13866,-24913,1085,-13379,-25028,1085,-12892,-25142,1081,-12405,-25256,1077,-11918,
+-25371,1073,-11431,-25485,1069,-10944,-25599,1065,-10457,-25713,1061,-9970,-25828,1062,-9483,-25942,1063,-8997,-26057,1063,-8510,-26171,1064,-8023,-26285,1065,-7536,-26400,1065,-7049,-26514,1066,
+-6562,-26629,1067,-6075,-26743,1067,-5588,-26858,1068,-5101,-26973,1069,-4614,-27087,1069,-4127,-27202,1070,-3640,-27317,1071,-3153,-27431,1072,-2666,-27546,1072,-2179,-27661,1073,-1692,-27775,
+1074,-1205,-27890,1074,-719,-28005,1075,-232,-28119,1076,255,-28234,1076,742,-28348,1077,1229,-28463,1078,1715,-28577,1078,2202,-28691,1079,2689,-28805,1080,3176,-28919,1080,3663,
+-29033,1081,4150,-29146,1082,4638,-29258,1082,5126,-29370,1089,5615,-29481,1107,6104,-29592,1105,6591,-29706,1102,7075,-29828,1100,7553,-29960,1097,8023,-30113,1091,8476,-30318,1078,
+8900,-30601,1091,9275,-30949,1093,9582,-31336,1084,9830,-31754,1062,10032,-32200,1059,10200,-32667,1076,10351,-33152,1073,10501,-33640,1069,10668,-34118,1068,10872,-34573,1072,11128,-34992,
+1043,11432,-35374,988,11778,-35722,936,12161,-36037,1009,12574,-36322,1067,13011,-36577,1152,13464,-36805,1126,13929,-37008,1080,14399,-37188,1041,14873,-37347,1047,15350,-37489,1055,15831,
+-37617,1044,16314,-37734,998,16799,-37842,952,17287,-37944,906,17775,-38045,859,18265,-38146,813,18755,-38247,766,19245,-38348,762,19736,-38450,773,20228,-38550,785,20719,-38651,796,
+21211,-38750,808,21702,-38848,819,22193,-38944,833,22683,-39040,850,23174,-39135,866,23664,-39230,883,24154,-39327,899,24643,-39425,916,25133,-39526,932,25622,-39629,949,26111,-39736,
+965,26600,-39844,982,27090,-39953,998,27580,-40059,1015,28070,-40159,1033,28562,-40251,1061,29054,-40333,1088,29548,-40402,1110,30043,-40454,1123,30538,-40457,1127,31028,-40365,1128,31495,
+-40171,1121,31913,-39900,1140,32296,-39586,1163,32682,-39269,1182,33070,-38948,1206,33433,-38600,1241,33756,-38219,1257,34038,-37807,1275,34276,-37370,1293,34466,-36912,1295,34607,-36436,1299,
+34696,-35948,1312,34730,-35452,1337,34708,-34952,1352,34629,-34455,1407,34497,-33968,1442,34315,-33500,1466,34086,-33057,1459,33818,-32640,1445,33519,-32242,1427,33199,-31859,1408,32868,-31486,
+1420,32529,-31119,1428,32183,-30759,1420,31832,-30403,1412,31477,-30051,1404,31119,-29702,1396,30759,-29355,1388,30397,-29008,1389,30037,-28661,1395,29676,-28314,1401,29317,-27966,1408,28958,
+-27617,1414,28599,-27268,1420,28241,-26919,1426,27883,-26570,1433,27525,-26220,1439,27168,-25870,1445,26810,-25520,1451,26453,-25170,1458,26096,-24819,1464,25739,-24469,1470,25382,-24119,1476,
+25025,-23769,1483,24667,-23419,1489,24310,-23070,1495,23952,-22720,1502,23594,-22371,1508,23235,-22022,1514,22877,-21673,1520,22518,-21325,1527,22159,-20977,1533,21800,-20629,1539,21440,-20281,
+1545,21081,-19933,1552,20721,-19585,1558,20361,-19238,1564,20001,-18891,1570,19641,-18544,1577,19281,-18197,1583,18920,-17850,1589,18560,-17503,1596,18199,-17157,1602,17838,-16811,1608,17477,
+-16464,1605,17116,-16118,1585,16755,-15772,1565,16394,-15426,1545,16032,-15080,1525,15671,-14734,1505,15310,-14388,1485,14948,-14043,1465,14586,-13697,1445,14225,-13351,1425,13863,-13006,1426,
+13502,-12660,1427,13140,-12315,1428,12778,-11969,1430,12417,-11624,1431,12055,-11278,1432,11693,-10932,1434,11332,-10587,1435,10970,-10241,1437,10608,-9896,1438,10246,-9550,1439,9885,-9205,
+1441,9523,-8859,1442,9161,-8514,1443,8800,-8168,1445,8438,-7823,1446,8076,-7477,1447,7715,-7132,1449,7353,-6786,1450,6991,-6441,1452,6630,-6095,1453,6268,-5749,1454,5907,
+-5404,1456,5545,-5058,1457,5183,-4712,1458,4822,-4367,1460,4460,-4021,1461,4099,-3675,1462,3737,-3330,1464,3376,-2984,1465,3015,-2638,1466,2653,-2292,1468,2292,-1946,1469,
+1930,-1601,1471,1569,-1255,1472,1208,-909,1473,847,-563,1475,485,-217,1476
+]},
+]
+
+GNU LESSER GENERAL PUBLIC LICENSE
+           Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+
+  This version of the GNU Lesser General Public License incorporates
+the terms and conditions of version 3 of the GNU General Public
+License, supplemented by the additional permissions listed below.
+
+  0. Additional Definitions.
+
+  As used herein, "this License" refers to version 3 of the GNU Lesser
+General Public License, and the "GNU GPL" refers to version 3 of the GNU
+General Public License.
+
+  "The Library" refers to a covered work governed by this License,
+other than an Application or a Combined Work as defined below.
+
+  An "Application" is any work that makes use of an interface provided
+by the Library, but which is not otherwise based on the Library.
+Defining a subclass of a class defined by the Library is deemed a mode
+of using an interface provided by the Library.
+
+  A "Combined Work" is a work produced by combining or linking an
+Application with the Library.  The particular version of the Library
+with which the Combined Work was made is also called the "Linked
+Version".
+
+  The "Minimal Corresponding Source" for a Combined Work means the
+Corresponding Source for the Combined Work, excluding any source code
+for portions of the Combined Work that, considered in isolation, are
+based on the Application, and not on the Linked Version.
+
+  The "Corresponding Application Code" for a Combined Work means the
+object code and/or source code for the Application, including any data
+and utility programs needed for reproducing the Combined Work from the
+Application, but excluding the System Libraries of the Combined Work.
+
+  1. Exception to Section 3 of the GNU GPL.
+
+  You may convey a covered work under sections 3 and 4 of this License
+without being bound by section 3 of the GNU GPL.
+
+  2. Conveying Modified Versions.
+
+  If you modify a copy of the Library, and, in your modifications, a
+facility refers to a function or data to be supplied by an Application
+that uses the facility (other than as an argument passed when the
+facility is invoked), then you may convey a copy of the modified
+version:
+
+   a) under this License, provided that you make a good faith effort to
+   ensure that, in the event an Application does not supply the
+   function or data, the facility still operates, and performs
+   whatever part of its purpose remains meaningful, or
+
+   b) under the GNU GPL, with none of the additional permissions of
+   this License applicable to that copy.
+
+  3. Object Code Incorporating Material from Library Header Files.
+
+  The object code form of an Application may incorporate material from
+a header file that is part of the Library.  You may convey such object
+code under terms of your choice, provided that, if the incorporated
+material is not limited to numerical parameters, data structure
+layouts and accessors, or small macros, inline functions and templates
+(ten or fewer lines in length), you do both of the following:
+
+   a) Give prominent notice with each copy of the object code that the
+   Library is used in it and that the Library and its use are
+   covered by this License.
+
+   b) Accompany the object code with a copy of the GNU GPL and this license
+   document.
+
+  4. Combined Works.
+
+  You may convey a Combined Work under terms of your choice that,
+taken together, effectively do not restrict modification of the
+portions of the Library contained in the Combined Work and reverse
+engineering for debugging such modifications, if you also do each of
+the following:
+
+   a) Give prominent notice with each copy of the Combined Work that
+   the Library is used in it and that the Library and its use are
+   covered by this License.
+
+   b) Accompany the Combined Work with a copy of the GNU GPL and this license
+   document.
+
+   c) For a Combined Work that displays copyright notices during
+   execution, include the copyright notice for the Library among
+   these notices, as well as a reference directing the user to the
+   copies of the GNU GPL and this license document.
+
+   d) Do one of the following:
+
+       0) Convey the Minimal Corresponding Source under the terms of this
+       License, and the Corresponding Application Code in a form
+       suitable for, and under terms that permit, the user to
+       recombine or relink the Application with a modified version of
+       the Linked Version to produce a modified Combined Work, in the
+       manner specified by section 6 of the GNU GPL for conveying
+       Corresponding Source.
+
+       1) Use a suitable shared library mechanism for linking with the
+       Library.  A suitable mechanism is one that (a) uses at run time
+       a copy of the Library already present on the user's computer
+       system, and (b) will operate properly with a modified version
+       of the Library that is interface-compatible with the Linked
+       Version.
+
+   e) Provide Installation Information, but only if you would otherwise
+   be required to provide such information under section 6 of the
+   GNU GPL, and only to the extent that such information is
+   necessary to install and execute a modified version of the
+   Combined Work produced by recombining or relinking the
+   Application with a modified version of the Linked Version. (If
+   you use option 4d0, the Installation Information must accompany
+   the Minimal Corresponding Source and Corresponding Application
+   Code. If you use option 4d1, you must provide the Installation
+   Information in the manner specified by section 6 of the GNU GPL
+   for conveying Corresponding Source.)
+
+  5. Combined Libraries.
+
+  You may place library facilities that are a work based on the
+Library side by side in a single library together with other library
+facilities that are not Applications and are not covered by this
+License, and convey such a combined library under terms of your
+choice, if you do both of the following:
+
+   a) Accompany the combined library with a copy of the same work based
+   on the Library, uncombined with any other library facilities,
+   conveyed under the terms of this License.
+
+   b) Give prominent notice with the combined library that part of it
+   is a work based on the Library, and explaining where to find the
+   accompanying uncombined form of the same work.
+
+  6. Revised Versions of the GNU Lesser General Public License.
+
+  The Free Software Foundation may publish revised and/or new versions
+of the GNU Lesser General Public License from time to time. Such new
+versions will be similar in spirit to the present version, but may
+differ in detail to address new problems or concerns.
+
+  Each version is given a distinguishing version number. If the
+Library as you received it specifies that a certain numbered version
+of the GNU Lesser General Public License "or any later version"
+applies to it, you have the option of following the terms and
+conditions either of that published version or of any later version
+published by the Free Software Foundation. If the Library as you
+received it does not specify a version number of the GNU Lesser
+General Public License, you may choose any version of the GNU Lesser
+General Public License ever published by the Free Software Foundation.
+
+  If the Library as you received it specifies that a proxy can decide
+whether future versions of the GNU Lesser General Public License shall
+apply, that proxy's public statement of acceptance of any version is
+permanent authorization for you to choose that version for the
+Library.
+
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  "This License" refers to version 3 of the GNU General Public License.
+
+  "Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  "The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+  To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+  A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+  To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+  A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    "keep intact all notices".
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  "Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  "Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+  A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others' Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+    <one line to give the program's name and a brief idea of what it does.>
+    Copyright (C) <year>  <name of author>
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Also add information on how to contact you by electronic and paper mail.
+
+  If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+    <program>  Copyright (C) <year>  <name of author>
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, your program's commands
+might be different; for a GUI interface, you would use an "about box".
+
+  You should also get your employer (if you work as a programmer) or school,
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+<https://www.gnu.org/licenses/>.
+
+  The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+<https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+-->
+<script defer src="./game-adf8f67c4390.js" id="apexBundle"></script></html>
