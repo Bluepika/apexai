@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>APEX GT 0.15.1 — Raceline</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>APEX GT 0.16.0 — Raceline</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#172434;color:white;font:600 15px Arial,sans-serif;overflow:hidden;--y:#edff39}canvas,#shade{position:fixed;inset:0}#shade{background:linear-gradient(90deg,#06101ee6,transparent 62%),linear-gradient(#09182977,transparent 24%,transparent 65%,#060c18dc);pointer-events:none}
 header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer,main,#race{position:fixed;left:5%;right:5%}header{top:5%}b,h1,strong{font-weight:1000;font-style:italic;letter-spacing:-.055em}b{font-size:32px}b i{display:inline-block;background:var(--y);height:23px;width:8px;transform:skew(-24deg);box-shadow:11px 0 var(--y),22px 0 var(--y);margin-right:31px}small,label{font:bold 11px Arial;letter-spacing:.16em}header small{border-left:1px solid #fff6;padding:6px 18px;margin-left:16px}button{cursor:pointer;border:1px solid #fff4;color:white;background:#0c1523a8;font:bold 14px Arial;border-radius:9px;padding:12px 16px}button:hover,button:active{color:var(--y);border-color:var(--y)}main{top:21%;pointer-events:none}label{color:var(--y)}h1{font-size:min(5.1vw,9vh);line-height:.94;margin:16px 0;text-transform:uppercase;letter-spacing:-.06em}#meta{font-size:14px;color:#dae6ef}svg{width:min(23vw,31vh);height:17vh;margin-top:3vh;overflow:visible;filter:drop-shadow(0 3px 5px #0007)}footer{bottom:6%;gap:14px}.pick,#go{height:94px;border-radius:14px}.pick{background:#0b1421ed;border:1px solid #ffffff40;flex:1;display:flex;align-items:center;justify-content:space-between;padding:8px;min-width:0}.pick button{background:none;border:none;font-size:28px;padding:12px}.pick div{flex:1;min-width:0;padding:0 8px}.pick small{color:#acbac9}.pick p{margin:7px 0 0;font-size:clamp(13px,1.5vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#go{background:var(--y);color:#101516;width:23%;font-size:20px;border:none}#go:hover{background:white}#go span{margin-left:12%;font-size:26px}#race{top:5%;align-items:flex-start;text-shadow:0 2px 6px #000}strong{font-size:38px}#nav{position:fixed;bottom:7%;left:5%}#notice{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-size:22px;color:var(--y)}dialog{color:white;background:#111b28;border:1px solid #ffffff35;border-radius:18px;width:400px;padding:30px;line-height:2}dialog::backdrop{background:#041020a8}dialog button{margin-top:15px;width:100%}#touch{display:none} [hidden]{display:none!important}
@@ -43,10 +43,11 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
 #physicsChoice:disabled label{cursor:default}
 #physicsLock{display:block;margin-top:6px}
 #tuning label{font-size:14px;color:white;letter-spacing:0}
-#percent{color:var(--y);font:italic 900 19px Arial}
-#sensitivity{width:100%;margin:6px 0;accent-color:var(--y);height:24px;touch-action:none}
+#dragTuning{display:none}
+#percent,#dragPercent{color:var(--y);font:italic 900 19px Arial}
+#sensitivity,#dragSensitivity{width:100%;margin:6px 0;accent-color:var(--y);height:24px;touch-action:none}
 #tuning small{font-size:11px;letter-spacing:0;color:#abbccc}
-#tuning #neutral{padding:4px 9px;font-size:12px;width:auto;margin:0}
+#tuning #neutral,#tuning #dragNeutral{padding:4px 9px;font-size:12px;width:auto;margin:0}
 #panel{max-height:92vh;overflow:auto;line-height:1.6;touch-action:pan-y}
 #panel p{font-size:14px;touch-action:pan-y}
 #spin{position:fixed;bottom:calc(6% + 110px);right:5%;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.035em;text-shadow:0 1px 3px #000;pointer-events:none}
@@ -195,7 +196,7 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
     --controlBottom:max(14px,env(safe-area-inset-bottom,0px),3vh);
     --controlSide:max(3.6vw,env(safe-area-inset-left,0px),12px);
     --pedalHeight:clamp(98px,17vh,148px);
-    --wheelSize:clamp(44px,7.7vh,62px);
+    --wheelSize:clamp(72px,min(24vw,12vh),112px);
     --railWidth:clamp(128px,42vw,300px);
   }
   #touch{display:block;position:fixed;inset:0;pointer-events:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -206,16 +207,19 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
   #steerRail{
     position:absolute;left:var(--controlSide);bottom:var(--controlBottom);
     width:min(var(--railWidth),calc(100% - var(--controlSide) - 4px));
-    height:calc(var(--wheelSize) + 16px);
-    background:linear-gradient(180deg,#132438c9,#06101ed9);
-    border:1px solid #d3e6ff59;border-radius:80px;box-shadow:0 5px 15px #04091250;
+    height:var(--wheelSize);
+  }
+  #steerRail:before{
+    content:'';position:absolute;inset:20% 0;border-radius:80px;
+    background:linear-gradient(180deg,#132438bb,#06101ece);
+    border:1px solid #d3e6ff59;box-shadow:0 4px 12px #04091250;
   }
   #steerLabel{
     position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
     font:750 12px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums;
     text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;letter-spacing:.04em
   }
-  #steerRail[data-held=true]{border-color:#edff39a8}
+  #steerRail[data-held=true]:before{border-color:#edff39a8}
   #steerRail[data-held=true] #steerLabel{color:var(--y);font-size:14px}
   .travel{position:absolute;inset:0 calc(var(--wheelSize)/2 + 7px)}
   .ticks,.ticks:before,.ticks:after,#steerFill{position:absolute;left:0;right:0;top:50%}
@@ -223,9 +227,9 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
   .ticks:before,.ticks:after{content:'';height:12px;margin-top:-6px;background:repeating-linear-gradient(90deg,#d9eaff8a 0 1.5px,transparent 1.5px 10%)}
   .ticks:after{width:2px;height:22px;margin-top:-11px;left:50%;background:white}
   #steerFill{margin-top:-2px;height:4px;border-radius:3px;left:50%;background:var(--y);transform-origin:left center;transform:scaleX(0)}
-  #steerWheel{position:absolute;inset:0;display:grid;place-items:center}
+  #steerWheel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
   #touch svg{position:static;display:block;margin:0;overflow:visible;filter:drop-shadow(0 3px 3px #0007)}
-  #touch #wheelFace{width:var(--wheelSize);height:var(--wheelSize);transform-origin:50% 50%}
+  #touch #wheelFace{flex:none;width:var(--wheelSize);height:var(--wheelSize);transform-origin:50% 50%}
   #steerRail[data-held=false] :is(#steerFill,#steerWheel,#wheelFace){transition:transform .13s ease-out}
   #pedals{right:max(3vw,env(safe-area-inset-right,0px),10px);bottom:var(--controlBottom);display:flex;gap:clamp(6px,1.3vw,14px);height:var(--pedalHeight)}
   /* Zero padding and inset outlines keep the visual split aligned with
@@ -265,23 +269,28 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
     padding:3px 6px;border-radius:6px;white-space:nowrap;pointer-events:none;
   }
   #speed{bottom:calc(var(--controlBottom) + var(--pedalHeight) + 14px)}
-  #nav{bottom:calc(var(--controlBottom) + var(--wheelSize) + 52px);left:var(--controlSide)}
+  #nav{bottom:calc(var(--controlBottom) + var(--wheelSize) + 42px);left:var(--controlSide)}
   #nav svg{margin-top:0}
+  #keyTuning{display:none}
+  #dragTuning{display:block}
+  #dragSensitivity{height:32px;margin:3px 0}
+  #tuning #dragNeutral{min-height:34px;padding:5px 13px}
+  #tuning #dragHint{display:block;margin-top:7px;font-size:12px;line-height:1.45}
   #panel .mobileHelp{display:block;margin:12px 0;color:#e8f2fc;font-size:13px;line-height:1.55}
   #panel .mobileHelp em{color:var(--y);font-style:normal}
   #panel .keyboardHelp{display:none}
 @media (orientation:landscape){
-  #race{--pedalHeight:clamp(90px,27vh,145px);--wheelSize:clamp(43px,12vh,60px);--railWidth:clamp(164px,32vw,290px)}
+  #race{--pedalHeight:clamp(90px,27vh,145px);--wheelSize:clamp(60px,22vh,108px);--railWidth:clamp(174px,34vw,322px)}
   #pedals button{width:clamp(76px,12vw,114px)}
   #pedals #gasPedal{width:clamp(64px,10vw,92px)}
-  #steerRail{bottom:calc(var(--controlBottom) + 5px)}
+  #steerRail{bottom:calc(var(--controlBottom) + 7px)}
 }
 @media (max-height:530px){
   #race{--controlBottom:max(9px,env(safe-area-inset-bottom,0px))}
   #km{font-size:3.3em}#speed{width:16.4em}#gear{font-size:2.45em}
   #pedals button{border-radius:13px}
   #pedals button span{font-size:11px;line-height:12px}
-  #nav{bottom:calc(var(--controlBottom) + var(--wheelSize) + 48px)}
+  #nav{bottom:calc(var(--controlBottom) + var(--wheelSize) + 37px)}
 }
 @media (max-height:370px){
   #speed .gauge:not(.revs),#climb .flex{display:none}
@@ -289,7 +298,7 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
   #speed{bottom:calc(var(--controlBottom) + var(--pedalHeight) + 9px)}
 }
 @media (max-height:300px){
-  #race{--pedalHeight:77px;--wheelSize:37px}
+  #race{--pedalHeight:77px;--wheelSize:54px}
   #race #nav,#race #best,#speed .gauge.revs{display:none}
 }
 </style>
@@ -313,7 +322,7 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
 <output id="screenMessage" hidden role="status"></output>
 <dialog id="chooser" aria-labelledby="circuitHeading"><div class="flex"><h2 id="circuitHeading">서킷 선택</h2><button hidden id="visit" aria-pressed="false" disabled>명소 주행</button><button id="closeChooser" aria-label="서킷 목록 닫기">×</button></div><div id="circuits"></div></dialog>
 <output id="diagnostic" hidden></output>
-<div id="menu"><div id="shade"></div><header><div id="brand"><b><i></i>APEX</b><span id="release">v0.15.1</span><small>TIME ATTACK</small></div><div class="flex"><button id="garageGuide" aria-pressed="true" aria-label="추천 주행선" aria-keyshortcuts="L" title="추천 주행선 전환 (L)">주행선 <span id="lineState">ON</span><kbd>L</kbd></button><button title="핸들링 모델 전환 · 신규 / 클래식(v0.13)" id="physics" aria-pressed="false">물리 · 신규</button><button title="노면 상태 변경" id="weather" aria-pressed="false">건조 노면</button><button id="sound" aria-haspopup="dialog" title="사운드 설정 및 미리 듣기">사운드 ON</button><button id="help">조작 설정</button><button class="screenToggle" hidden type="button" aria-label="전체화면" aria-keyshortcuts="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/><path d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/></svg></button></div></header>
+<div id="menu"><div id="shade"></div><header><div id="brand"><b><i></i>APEX</b><span id="release">v0.16.0</span><small>TIME ATTACK</small></div><div class="flex"><button id="garageGuide" aria-pressed="true" aria-label="추천 주행선" aria-keyshortcuts="L" title="추천 주행선 전환 (L)">주행선 <span id="lineState">ON</span><kbd>L</kbd></button><button title="핸들링 모델 전환 · 신규 / 클래식(v0.13)" id="physics" aria-pressed="false">물리 · 신규</button><button title="노면 상태 변경" id="weather" aria-pressed="false">건조 노면</button><button id="sound" aria-haspopup="dialog" title="사운드 설정 및 미리 듣기">사운드 ON</button><button id="help">조작 설정</button><button class="screenToggle" hidden type="button" aria-label="전체화면" aria-keyshortcuts="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/><path d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/></svg></button></div></header>
 <main><label id="country"></label><h1 id="title"></h1><div id="meta"></div><div id="circuitView"><div id="route"></div><div id="courseTools"><small>ELEVATION</small><div id="relief"></div><button id="straight" title="T13 뒤에서 140 km/h로 출발합니다. 기록은 저장되지 않습니다" hidden disabled>직선 시험 · 140 ↗</button><button id="practice" title="610 m 지점에서 시작합니다. 기록은 저장되지 않습니다" disabled>오 루주 연습　↗</button></div></div><div class="modelActions"><button id="specs" aria-label="차량 성능표 보기"></button><button id="aiLap" hidden disabled title="상하이 · 296 GTB · 건조 노면 · 코너링 보조 ON">▶ AI 랩 보기</button><button id="aiDrive" hidden disabled>AI 직접 주행</button></div></main>
 <div id="spin"><span>↔　드래그해서 차량 회전</span>
 <div id="paints" role="group" aria-label="차량 색상">
@@ -352,13 +361,29 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
       <div class="travel">
         <div class="ticks"></div><div id="steerFill"></div>
         <div id="steerWheel">
-          <svg id="wheelFace" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="30" fill="#101a26" stroke="#99a8ba" stroke-width="1"/>
-            <circle cx="32" cy="32" r="24" stroke="#e6edf2" stroke-width="4.5"/>
-            <path fill="#b6c1ce" d="M7 26 25 28 Q32 25 39 28 L57 26 56 34 43 36 Q37 38 36 47 L35 56 H29 L28 47 Q27 38 21 36 L8 34Z"/>
-            <circle cx="32" cy="33" r="9" fill="#23303c" stroke="#fff" stroke-width="1.2"/>
-            <path d="m27 36 3-6m1 6 3-6m1 6 3-6" stroke="#edff39" stroke-width="2.3"/>
-            <path d="M29 8Q32 7.5 35 8" stroke="#edff39" stroke-width="7"/>
+          <svg id="wheelFace" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="rimLight" x1="0" y1="0" x2=".28" y2="1">
+                <stop stop-color="#596878"/><stop offset=".33" stop-color="#29333f"/>
+                <stop offset=".72" stop-color="#121a24"/><stop offset="1" stop-color="#354150"/>
+              </linearGradient>
+              <linearGradient id="spokeLight" x1="0" y1="0" x2=".14" y2="1">
+                <stop stop-color="#fff"/><stop offset=".22" stop-color="#a4b3c2"/>
+                <stop offset=".52" stop-color="#667787"/><stop offset="1" stop-color="#d2dce6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48" fill="#081320" stroke="#bbccdb" stroke-width="1.6"/>
+            <circle cx="50" cy="50" r="40" fill="#09101a" stroke="#020810" stroke-width="5"/>
+            <path d="M8 40 35 43Q50 37 65 43L92 40 90 54 70 57Q59 61 57 75L55 92H45L43 75Q41 61 30 57L10 54Z" fill="url(#spokeLight)" stroke="#050b13" stroke-width="2"/>
+            <path d="M15 46 35 48M85 46 65 48M50 69V85" stroke="#253444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="42" stroke="url(#rimLight)" stroke-width="11"/>
+            <circle cx="50" cy="50" r="37" stroke="#c5d4e2" stroke-dasharray="1.7 2.1" stroke-opacity=".68"/>
+            <path d="M15 31Q8 43 12 60M85 31Q92 43 88 60" stroke="#202c39" stroke-width="11" stroke-linecap="round"/>
+            <path d="M8 34Q3 48 8 63M92 34Q97 48 92 63" stroke="#d8e8f4" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="50" cy="51" r="16" fill="#111c29" stroke="#050b11" stroke-width="2.5"/>
+            <circle cx="50" cy="51" r="14" stroke="#9bafc0" stroke-width="1.2"/>
+            <path d="m41 56 5-10m1 10 5-10m1 10 5-10" stroke="#edff39" stroke-width="3.8"/>
+            <path d="M45 8Q50 7.4 55 8" stroke="#edff39" stroke-width="12"/>
           </svg>
         </div>
       </div>
@@ -428,8 +453,8 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
 </div><div id="mixStatus" role="status"></div>
 <button id="closeMix">완료</button>
 </dialog>
-<dialog id="sheet"><label>VEHICLE DATA</label><h2 id="model"></h2><table><tbody id="rows"></tbody></table><small>건조 노면에서 가속·제동을 조정할 때 사용한 참고값입니다. 실제 시험 조건은 기록마다 다를 수 있습니다.</small><br><a id="source" target="_blank" rel="noopener noreferrer">FastestLaps에서 원문 보기 ↗</a><div id="credits" style="font-size:11px;line-height:1.5;margin-top:10px;color:#aec1cf"></div><button id="closeSheet">닫기</button></dialog>
-<dialog id="panel"><b>APEX</b>　<small>v0.15.1</small><div id="tuning">
+<dialog id="sheet"><label>VEHICLE DATA</label><h2 id="model"></h2><table><tbody id="rows"></tbody></table><small id="dataNote">건조 노면에서 가속·제동을 조정할 때 사용한 참고값입니다. 실제 시험 조건은 기록마다 다를 수 있습니다.</small><br><a id="source" target="_blank" rel="noopener noreferrer">FastestLaps에서 원문 보기 ↗</a><div id="credits" style="font-size:11px;line-height:1.5;margin-top:10px;color:#aec1cf"></div><button id="closeSheet">닫기</button></dialog>
+<dialog id="panel"><b>APEX</b>　<small>v0.16.0</small><div id="tuning">
 <fieldset id="physicsChoice">
   <legend>물리 엔진</legend>
   <div class="choices">
@@ -438,7 +463,13 @@ header,footer,.flex,#race{display:flex;align-items:center;justify-content:space-
   </div>
   <small id="physicsLock" hidden>물리 엔진은 차고에서 변경할 수 있어요.</small>
 </fieldset>
-<div class="flex"><label for="sensitivity">조향 감도</label><output id="percent" for="sensitivity">100%</output></div><input id="sensitivity" type="range" min="70" max="130" value="100" step="5"><div class="flex"><small>정밀</small><button id="neutral">기본값</button><small>민첩</small></div>
+<div id="keyTuning"><div class="flex"><label for="sensitivity">조향 감도</label><output id="percent" for="sensitivity">100%</output></div><input id="sensitivity" type="range" min="70" max="130" value="100" step="5"><div class="flex"><small>정밀</small><button id="neutral">기본값</button><small>민첩</small></div></div>
+<div id="dragTuning">
+  <div class="flex"><label for="dragSensitivity">드래그 감도</label><output id="dragPercent" for="dragSensitivity">100%</output></div>
+  <input id="dragSensitivity" type="range" min="70" max="130" value="100" step="5" autocomplete="off" aria-describedby="dragHint">
+  <div class="flex"><small>정밀</small><button type="button" id="dragNeutral">기본값</button><small>민첩</small></div>
+  <small id="dragHint">낮출수록 작은 움직임에 덜 반응해요. 130%는 기존 감도예요.</small>
+</div>
 <div id="assistRow"><label class="option" id="assistLabel">코너링 보조<input type="checkbox" id="assisted" checked autocomplete="off"></label>
 <small id="assistNote">세 차량 모두 후륜구동입니다. 코너에서 가속하거나 제동할 때 뒤가 흐르면 짧게 역조향해 보세요. 보조를 끄면 기본 그립으로 주행합니다.</small></div>
 <label class="option">추천 주행선　L<input type="checkbox" id="guideToggle" checked autocomplete="off" aria-describedby="guideNote"></label>
@@ -3052,4 +3083,4 @@ Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
 
 -->
-<script defer src="./game-7b774a6d88b1.js" id="apexBundle"></script></html>
+<script defer src="./game-81da17b103a6.js" id="apexBundle"></script></html>
