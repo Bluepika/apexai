@@ -1,3 +1,14 @@
+# APEX GT v0.19.0 · 10개 서킷 스프린트
+
+2026년 12월 15일 · [차고 열기](https://bluepika.github.io/apexai/) · [서킷별 바로 가기](https://bluepika.github.io/apexai/releases/0.19.0.html)
+
+- **레이스**　2랩 예선, 6대 3랩 스프린트, 출발 신호와 결승 판정을 지원합니다. 직접 운전하거나 AI 드라이버를 골라 관전할 수 있습니다.
+- **주행**　맑음·흐림·비와 기온을 선택합니다. 차종별 앞뒤 다운포스, TC와 런치 컨트롤을 적용했습니다. AI는 추월과 방어, 미끄러짐에 따른 자세 회복을 시도합니다.
+- **그래픽**　PC에서 Modern 렌더러를 사용할 수 있습니다. 나무, 방호벽, 조명과 제동 표지를 개선했습니다. [크레딧과 사용 조건](LICENSE.txt)
+- **모바일**　터치 기기는 기본적으로 Classic을 사용합니다. 차고에서 서킷을 불러오는 동안 차량을 살펴볼 수 있습니다. 설정에서 성능 표시를 켜면 FPS와 P95 프레임 시간이 표시됩니다.
+
+---
+
 # APEX GT v0.16.0 · Porsche 911 GT3 (992.2)
 
 2026년 12월 14일 · [GT3로 상하이 열기](https://bluepika.github.io/apexai/?car=porsche-911-gt3-992-2&track=shanghai) · [차고 열기](https://bluepika.github.io/apexai/)
