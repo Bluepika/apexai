@@ -1,3 +1,13 @@
+# APEX GT v0.19.1 · 차고와 스프린트 로딩
+
+2026년 12월 15일 · [차고 열기](https://bluepika.github.io/apexai/) · [몬자 스프린트](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=manual) · [변경 이력](https://bluepika.github.io/apexai/releases/0.19.1.html)
+
+- **첫 접속**　게임을 여는 순간부터 준비 중인 항목을 표시합니다. 모바일 기본 그래픽인 Classic은 게임과 기본 차량, 나무, 서킷 시설물을 동시에 불러옵니다.
+- **스프린트**　스프린트를 선택하면 필요한 차량을 미리 받습니다. 브라우저가 데이터 절약 모드를 알려 오면 추가 차량은 출발할 때 받습니다. 차량 모델 4종과 그리드 6대가 준비되는 과정을 확인할 수 있습니다.
+- **재시도와 취소**　연결 문제로 진행이 멈추면 다시 시도할 수 있습니다. 스프린트 준비 중에는 차고로 돌아갈 수 있습니다.
+
+---
+
 # APEX GT v0.19.0 · 10개 서킷 스프린트
 
 2026년 12월 15일 · [차고 열기](https://bluepika.github.io/apexai/) · [서킷별 바로 가기](https://bluepika.github.io/apexai/releases/0.19.0.html)
