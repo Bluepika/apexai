@@ -1,3 +1,15 @@
+# APEX GT v0.20.1 · 스프린트 출발과 코너 경합
+
+2026년 12월 16일 · [차고 열기](https://bluepika.github.io/apexai/) · [몬자에서 출발 관전](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=NOR) · [변경 이력](https://bluepika.github.io/apexai/releases/0.20.1.html)
+
+- **스타트**　10개 서킷에서 AI가 출발 차로를 따라 가속합니다. 선수의 반응 시간과 차종별 가속 성능이 초반 순위에 영향을 줍니다.
+- **직선과 코너**　앞이 열린 직선에서 가속 페달을 끝까지 밟고, 코너에 진입하면서 브레이크 압력을 줄입니다. 옆 차와의 간격을 살피며 추월과 방어에 유리한 주행선을 선택합니다.
+- **슬립스트림과 더티에어**　앞차를 바짝 따라가면 항력과 다운포스가 함께 줄어듭니다. T 키로 변화를 확인할 수 있습니다.
+- **출전 차량**　LEC·HAM·REF는 296 GTB, NOR는 720S, ANT는 Huracán STO, VER는 911 GT3로 출전합니다.
+- **그래픽과 모바일**　여섯 서킷의 배경을 보강하고 차량과 시설물의 렌더링을 최적화했습니다. 출발 직후 차량 반사를 갱신할 때 발생하던 화면 정지를 줄였습니다. 모바일 관전 화면에서는 미니맵과 계기판이 아래로 내려갑니다.
+
+---
+
 # APEX GT v0.19.1 · 차고와 스프린트 로딩
 
 2026년 12월 15일 · [차고 열기](https://bluepika.github.io/apexai/) · [몬자 스프린트](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=manual) · [변경 이력](https://bluepika.github.io/apexai/releases/0.19.1.html)
