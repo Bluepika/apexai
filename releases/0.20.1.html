@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.20.1 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#1b2530}td:last-child,th:last-child{text-align:right}
+td:first-child{font-weight:750}td:last-child{white-space:nowrap}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table{font-size:13px}td,th{padding:8px 4px}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}.results td:nth-child(3),.results th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>APEX <b>GT</b></span><time datetime="2026-12-16">2026. 12. 16</time></header>
+<p class="version">v0.20.1　 /　 APEX GT</p>
+<h1>출발부터 첫 코너까지, 6대의 승부</h1>
+<p>몬자에서 다섯 개의 불이 꺼지면 차마다 출발하는 순간과 가속이 달라집니다. 상하이에서는 긴 직선 끝 14번 코너에서 펼쳐지는 제동 승부를 지켜보세요.</p>
+<nav><a href="../?track=monza&amp;session=sprint&amp;pilot=NOR">몬자 NOR 관전　→</a><a href="../?track=shanghai&amp;session=sprint&amp;pilot=ANT">상하이 ANT 관전</a><a href="../?track=monza&amp;session=sprint&amp;pilot=manual">몬자 직접 운전</a><a href="../?track=singapore&amp;session=sprint&amp;pilot=LEC&amp;weather=rain">싱가포르 우천 관전</a></nav>
+<h2><span>01</span>10개 서킷의 스프린트 출발</h2>
+<p>AI는 출발한 차로에서 가속합니다. 앞차와의 속도 차이와 옆 차로의 빈 공간을 살펴 추월을 시도하고, 첫 코너에서 제동할 위치를 정합니다.</p>
+<h2><span>02</span>슬립스트림과 더티에어</h2>
+<p>스프린트에서 앞차 뒤를 따라가면 공기 저항이 줄어 직선에서 속도를 내기 쉬워집니다. 다운포스도 줄어들어 코너에서는 앞바퀴가 바깥으로 밀릴 수 있습니다. 키보드의 T를 누르면 항력과 앞뒤 다운포스가 얼마나 줄었는지 확인할 수 있습니다.</p>
+<h2><span>03</span>AI 드라이버의 코너 공략</h2>
+<p>앞이 열린 직선에서는 모든 AI가 제동 지점까지 가속 페달을 끝까지 밟습니다. 코너에선 상대의 위치와 속도를 살펴 안쪽과 바깥쪽을 선택하고, 두 차가 나란히 달리거나 탈출 때 다시 추월을 노립니다. 차종과 노면, 경사에 맞춰 제동을 시작하고 코너로 방향을 틀면서 브레이크 압력을 서서히 줄입니다. 판단과 실수, 자세를 회복하는 과정에 선수별 특성이 반영됩니다.</p>
+<h2><span>04</span>새 스프린트 라인업</h2>
+<p>LEC와 HAM은 Ferrari 296 GTB, NOR는 McLaren 720S, ANT는 Lamborghini Huracán STO, VER는 Porsche 911 GT3로 출전합니다. 직접 운전을 선택하면 기준 차량인 REF 대신 원하는 차로 참가할 수 있습니다.</p>
+<h2><span>05</span>서킷과 차량 표현</h2>
+<p>스파의 관중석, 야스 마리나의 호텔, 싱가포르 야경 등 서킷별 풍경을 다듬었습니다. Modern 렌더러에서는 정적 시설물과 차량 부품을 묶어 그리는 작업을 줄였습니다. 출발 직후 가속할 때 차량의 반사를 갱신하면서 화면이 순간적으로 멈추던 문제도 개선했습니다.</p>
+<h2><span>06</span>모바일 관전 화면</h2>
+<p>AI 주행과 리플레이에서는 미니맵과 계기판이 화면 아래로 내려갑니다. 직접 운전할 때는 핸들과 페달 위에 표시됩니다.</p>
+<h2><span>07</span>서킷 선택</h2>
+<p>서킷 이름을 누르면 직접 운전 차고가 열립니다. 두 선 사이는 계측선에서 출발선까지 주행 방향으로 잰 거리입니다.</p>
+<table aria-label="서킷별 계측선과 출발선 거리">
+<thead><tr><th>서킷</th><th>한 바퀴</th><th>두 선 사이</th></tr></thead>
+<tbody>
+<tr><td><a href="../?track=spa&amp;session=sprint&amp;pilot=manual">스파 프랑코르샹</a></td><td>7,004 m</td><td>122 m</td></tr>
+<tr><td><a href="../?track=silverstone&amp;session=sprint&amp;pilot=manual">실버스톤</a></td><td>5,891 m</td><td>134.36 m</td></tr>
+<tr><td><a href="../?track=suzuka&amp;session=sprint&amp;pilot=manual">스즈카</a></td><td>5,807 m</td><td>300 m</td></tr>
+<tr><td><a href="../?track=nurburgring&amp;session=sprint&amp;pilot=manual">뉘르부르크링 GP</a></td><td>5,148 m</td><td>257 m</td></tr>
+<tr><td><a href="../?track=monza&amp;session=sprint&amp;pilot=manual">몬자</a></td><td>5,793 m</td><td>309 m</td></tr>
+<tr><td><a href="../?track=sepang&amp;session=sprint&amp;pilot=manual">세팡</a></td><td>5,543 m</td><td>0 m</td></tr>
+<tr><td><a href="../?track=shanghai&amp;session=sprint&amp;pilot=manual">상하이</a></td><td>5,451 m</td><td>190 m</td></tr>
+<tr><td><a href="../?track=red-bull-ring&amp;session=sprint&amp;pilot=manual">레드불 링</a></td><td>4,318 m</td><td>119.7 m</td></tr>
+<tr><td><a href="../?track=yas-marina&amp;session=sprint&amp;pilot=manual">야스 마리나</a></td><td>5,281 m</td><td>110 m</td></tr>
+<tr><td><a href="../?track=singapore&amp;session=sprint&amp;pilot=manual">싱가포르</a></td><td>4,927 m</td><td>137 m</td></tr>
+</tbody></table>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="../LICENSE.txt">에셋 출처와 라이선스</a></footer>
+</main>
+</body>
+</html>

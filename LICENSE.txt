@@ -309,3 +309,29 @@ Race Track Assets Pack by Cherk (https://sketchfab.com/alex20010804)
 https://sketchfab.com/3d-models/race-track-assets-pack-4a863e7005d647adb2f72775cf41e808
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Selected unbranded components, changed scale and placement, adapted marker reflectivity and painted concrete in circuit colours.
+
+Marina Bay Street Circuit — Dave Bored SketchFab (https://sketchfab.com/Tyler_Dave)
+https://sketchfab.com/3d-models/marina-bay-street-circuit-e665d831c57546609d4c15287a6107b7
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Selected building outlines and heights extracted, reprojected, extruded and relit for the night race. Original road and textures excluded.
+
+Circuit architecture references (selected source meshes and parametric geometry, adapted dimensions, lighting and placement, no original textures):
+Sepang International Circuit 2025 layout — Dave Bored SketchFab
+https://sketchfab.com/3d-models/sepang-international-circuit-2025-layout-590bf243480e43f18e588a3908daa4df
+Yas Marina Circuit Abu Dhabi 2021 layout — Dave Love SketchFab
+https://sketchfab.com/3d-models/yas-marina-circuit-abu-dhabi-2021-layout-c41b4e19912b4d79886bcd8d7d2536af
+Shanghai International Circuit 2018 layout — Dave Love SketchFab
+https://sketchfab.com/3d-models/shanghai-international-circuit-2018-layout-4d3365f4de6442a5ae56e8807c518c4f
+Author profile https://sketchfab.com/Tyler_Dave
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Circuit de Spa-Francorchamps 2022 layout — Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)
+https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Gold 1 seating and roof and Raidillon grandstand geometry extracted, welded, quantized, recoloured from atlas samples and aligned to the APEX GT terrain. Added crowds, railings and supporting architecture.
+
+Nürburgring GP 2016 layout — Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)
+https://sketchfab.com/3d-models/nurburgring-gp-2016-layout-5993aa0140764b4ea23bb285d23aa57e
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Selected meshes from this model and the Sepang, Shanghai, Yas Marina and Marina Bay exports credited above are included in the respective circuit packs.
+Adaptations include extraction, welding, projection into local track frames, centimetre quantization, per-face texture colour sampling, relighting and added supports.
