@@ -1,3 +1,13 @@
+# APEX GT v0.20.2 · 관전 카메라와 경기 신호
+
+2026년 12월 16일 · [차고 열기](https://bluepika.github.io/apexai/) · [세팡에서 VER 관전](https://bluepika.github.io/apexai/?track=sepang&session=sprint&pilot=VER) · [변경 이력](https://bluepika.github.io/apexai/releases/0.20.2.html)
+
+- **관전 카메라**　외부 시점에서 좌우로 드래그하면 차량 주위를 돌고, 위아래로 드래그하면 높이를 조절합니다. 마우스 휠이나 두 손가락으로 거리를 바꿀 수 있습니다. 차량을 바꿔도 구도는 유지됩니다. 시점 버튼이나 C로 기본 구도에 돌아옵니다.
+- **마지막 랩과 피니시**　선두가 마지막 랩에 들어설 때 메인 포스트에서 LAST 보드를 들고, 결승선에 다가오면 체커기를 흔듭니다.
+- **출발등**　관전과 직접 운전 모두 출발 전 안내 문구를 없앴습니다. 적색등이 꺼지면 GO가 잠시 나타납니다.
+
+---
+
 # APEX GT v0.20.1 · 스프린트 출발과 코너 경합
 
 2026년 12월 16일 · [차고 열기](https://bluepika.github.io/apexai/) · [몬자에서 출발 관전](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=NOR) · [변경 이력](https://bluepika.github.io/apexai/releases/0.20.1.html)
