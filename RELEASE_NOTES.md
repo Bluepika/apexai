@@ -1,3 +1,13 @@
+# APEX GT v0.21.0 · AI 레이싱 라인과 엔진 브레이크
+
+2026년 12월 18일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이에서 ANT 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=ANT) · [변경 이력](https://bluepika.github.io/apexai/releases/0.21.0.html)
+
+- **레이싱 라인**　10개 서킷에서 AI가 예선과 단독 주행 중 코너 바깥에서 진입해 안쪽 정점을 찍고 다시 넓게 가속합니다. 경합할 때는 옆차의 위치와 추월 공간을 살핍니다.
+- **제동과 변속**　새 물리 모드에서는 강하게 브레이크를 밟을 때도 엔진 제동이 이어집니다. 기어를 내릴 때 회전수를 맞추고 차종에 따라 뒷바퀴의 회전 차이를 제어합니다.
+- **키보드**　시속 7.2km 이상으로 전진할 때 S 또는 ↓를 누르면 약 0.1초에 브레이크 입력이 100%가 됩니다. Shift 부분 제동과 터치 페달 조작은 그대로입니다.
+
+---
+
 # APEX GT v0.20.2 · 관전 카메라와 경기 신호
 
 2026년 12월 16일 · [차고 열기](https://bluepika.github.io/apexai/) · [세팡에서 VER 관전](https://bluepika.github.io/apexai/?track=sepang&session=sprint&pilot=VER) · [변경 이력](https://bluepika.github.io/apexai/releases/0.20.2.html)

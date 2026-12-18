@@ -1,8 +1,8 @@
 # apexai
 APEX GT · 10개 서킷에서 2랩 예선과 6대 3랩 스프린트를 즐길 수 있는 웹 레이싱 게임입니다.
 
-[APEX GT 플레이](https://bluepika.github.io/apexai/) · [v0.20.2 릴리즈 노트](RELEASE_NOTES.md) · [Porsche 911 GT3 직접 선택](https://bluepika.github.io/apexai/?car=porsche-911-gt3-992-2&track=shanghai)
+[APEX GT 플레이](https://bluepika.github.io/apexai/) · [v0.21.0 릴리즈 노트](RELEASE_NOTES.md) · [Porsche 911 GT3 직접 선택](https://bluepika.github.io/apexai/?car=porsche-911-gt3-992-2&track=shanghai)
 
-[몬자에서 출발 관전](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=NOR) · [몬자 스프린트](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=manual) · [싱가포르 야간 우천 관전](https://bluepika.github.io/apexai/?track=singapore&session=sprint&pilot=LEC&weather=rain) · [변경 이력](https://bluepika.github.io/apexai/releases/0.20.2.html)
+[몬자에서 출발 관전](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=NOR) · [몬자 스프린트](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=manual) · [싱가포르 야간 우천 관전](https://bluepika.github.io/apexai/?track=singapore&session=sprint&pilot=LEC&weather=rain) · [변경 이력](https://bluepika.github.io/apexai/releases/0.21.0.html)
 
 차량 모델에는 제작자가 지정한 별도 라이선스가 적용됩니다. GT3 원본과 변환 모델은 Ddiaz Design의 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 조건을 따릅니다. [크레딧](LICENSE.txt)
