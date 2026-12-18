@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.21.0 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#1b2530}td:last-child,th:last-child{text-align:right}
+td:first-child{font-weight:750}td:last-child{white-space:nowrap}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table{font-size:13px}td,th{padding:8px 4px}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}.results td:nth-child(3),.results th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>APEX <b>GT</b></span><time datetime="2026-12-18">2026. 12. 18</time></header>
+<p class="version">v0.21.0　 /　 APEX GT</p>
+<h1>코너를 넓게 쓰는 AI와 달라진 제동 감각</h1>
+<p>상하이에서 ANT를 따라가 보세요. 긴 직선 끝 14번 코너에서 바깥으로 차를 붙인 뒤 안쪽을 찍고, 가속하면서 다시 트랙을 넓게 씁니다.</p>
+<h2><span>01</span>예선과 경합에서 달라지는 라인</h2>
+<p>10개 서킷에서 AI가 예선과 혼자 달리는 구간에 트랙 폭을 더 넓게 씁니다. 출발할 때는 그리드 차로를 따라 가속하고, 옆에 차가 있으면 상대의 위치와 빈 공간을 살펴 추월하거나 방어합니다. 출발 직선에서 멈춘 차를 피할 때 옆차와의 간격도 고려합니다.</p>
+<h2><span>02</span>브레이크를 밟는 동안에도 이어지는 엔진 제동</h2>
+<p>새 물리 모드에서 가속 페달을 놓고 기어가 내려갈 때 엔진 회전수를 맞추며 감속합니다. 강하게 제동할 때도 엔진 브레이크가 작동합니다. 뒷바퀴가 미끄러지거나 코너에서 접지력을 많이 쓰면 저항이 줄어듭니다. 좌우 뒷바퀴의 회전 차이를 제어하는 방식도 차종에 따라 달라집니다.</p>
+<h2><span>03</span>더 빠른 키보드 제동</h2>
+<p>시속 7.2km 이상으로 전진할 때 <kbd>S</kbd> 또는 <kbd>↓</kbd>를 누르면 약 0.1초 만에 브레이크 입력이 100%에 도달합니다. <kbd>Shift</kbd>를 함께 눌러 약하게 제동하거나 터치 페달로 압력을 조절하는 방식은 그대로입니다.</p>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="0.20.2.html">이전 업데이트</a>　·　<a href="../LICENSE.txt">에셋 출처와 라이선스</a></footer>
+</main>
+</body>
+</html>
