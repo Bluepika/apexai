@@ -1,3 +1,13 @@
+# APEX GT v0.25.0 · 상하이 시설과 타이어 설정
+
+2026년 12월 20일 · [차고 열기](https://bluepika.github.io/apexai/) · [우천 스프린트 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=LEC&physics=new&tyres=on&compound=wet&frontPsi=27&rearPsi=27&tc=ON&weather=rain&air=20) · [변경 이력](https://bluepika.github.io/apexai/releases/0.25.0.html)
+
+- 상하이의 개러지 33개, 관중석과 스카이브리지를 개선했습니다. 10개 서킷에 피트 장비와 랩 표시, 노면과 연석 디테일을 더했습니다.
+- 차고의 신규 물리 설정에서 타이어 모델을 켜면 래디얼·소프트·미디엄·하드·레인과 앞뒤 냉간 공기압을 선택할 수 있습니다. 기본값은 래디얼과 앞뒤 27 psi입니다.
+- 바퀴별로 제동 시 발열과 주행풍에 의한 냉각을 계산합니다. 최신 렌더러에서는 디스크 온도에 맞춰 붉은빛이 변하고 고속 주행 시 휠이 거꾸로 보이는 현상도 줄었습니다.
+
+---
+
 # APEX GT v0.24.0 · AI 코너 주행과 키보드 조향 보조
 
 2026년 12월 19일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 AI 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=LEC&physics=new&tyres=on&tc=ON&weather=clear&air=20) · [변경 이력](https://bluepika.github.io/apexai/releases/0.24.0.html)
