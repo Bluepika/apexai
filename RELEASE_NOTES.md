@@ -1,3 +1,14 @@
+# APEX GT v0.23.1 · 타이어 온도와 마모, 타임어택 정지 출발
+
+2026년 12월 19일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 타이어 모델 체험](https://bluepika.github.io/apexai/?track=shanghai&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&tyres=on&tc=ON) · [변경 이력](https://bluepika.github.io/apexai/releases/0.23.1.html)
+
+- 타임어택은 정지 상태에서 가속합니다. 계측선을 통과하면 시간이 시작됩니다. 예선은 140 km/h 롤링 출발을 유지합니다.
+- 신규 물리에서 **타이어 온도·마모**를 켜면 각 바퀴의 미끄러짐, 주행풍과 노면 접촉에 따라 온도와 접지력이 변합니다. 초기값은 미적용입니다.
+- 계기판에 네 바퀴의 표면 온도를 표시합니다. 일시정지하면 내부 온도와 마모율도 확인할 수 있습니다. 관전 중에는 선택한 차량의 상태를 표시합니다.
+- Modern 렌더러에서 가벼운 슬립으로 인한 연기와 스키드 마크를 줄였습니다.
+
+---
+
 # APEX GT v0.22.0 · 차종별 서스펜션과 충돌 감지 최적화
 
 2026년 12월 19일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 직접 운전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=manual&physics=new) · [변경 이력](https://bluepika.github.io/apexai/releases/0.22.0.html)

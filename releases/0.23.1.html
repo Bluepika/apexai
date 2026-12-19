@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.23.1 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#1b2530}td:last-child,th:last-child{text-align:right}
+td:first-child{font-weight:750}td:last-child{white-space:nowrap}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table{font-size:13px}td,th{padding:8px 4px}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}.results td:nth-child(3),.results th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>APEX <b>GT</b></span><time datetime="2026-12-19">2026. 12. 19</time></header>
+<p class="version">v0.23.1　 /　 APEX GT</p>
+<h1>정지 상태에서 출발해<br>타이어 온도를 살펴보세요</h1>
+<p>상하이 13번 코너를 빠져나와 긴 직선에 들어서면 뒷바퀴 온도를 확인해 보세요. 미끄러질 때 생기는 열과 주행풍에 의한 냉각이 함께 반영됩니다.</p>
+<nav><a href="../?track=shanghai&amp;session=attack&amp;pilot=manual&amp;car=ferrari-296-gtb&amp;physics=new&amp;tyres=on&amp;tc=ON">296 GTB 타임어택</a><a href="../?track=shanghai&amp;session=sprint&amp;pilot=LEC&amp;physics=new&amp;tyres=on&amp;tc=ON">스프린트 관전</a></nav>
+<h2><span>01</span>타임어택은 정지 상태에서 출발합니다</h2>
+<p>가속 페달을 밟으면 0 km/h부터 속도가 올라갑니다. 체커 무늬 계측선을 지날 때 기록 측정이 시작됩니다. 예선은 기존처럼 140 km/h에서 롤링 출발합니다.</p>
+<h2><span>02</span>타이어의 온도와 마모가 접지력에 영향을 줍니다</h2>
+<p>차고의 <strong>설정 → 물리 엔진 → 신규</strong>에서 <strong>타이어 온도·마모</strong>를 적용하세요. 처음에는 꺼져 있습니다. 적용한 주행과 미적용 주행의 기록은 따로 저장됩니다.</p>
+<p>앞뒤 타이어 규격과 바퀴별 하중에 따라 열이 쌓이고 식는 속도가 달라집니다. 정차 중에도 노면과 열을 주고받습니다. 트랙으로 복귀해도 온도와 마모는 유지되고 새 세션을 시작하면 새 타이어를 받습니다.</p>
+<h2><span>03</span>네 바퀴의 상태를 한눈에 확인하세요</h2>
+<p>속도계 위쪽의 첫 줄은 앞바퀴, 두 번째 줄은 뒷바퀴입니다. 파란색은 저온, 초록색은 적정 온도(56~86°C), 주황색은 고온입니다. 110°C부터 빨간색으로 표시합니다. 일시정지하면 표면 온도, 내부 온도와 마모율을 자세히 볼 수 있습니다.</p>
+<h2><span>04</span>스프린트와 타이어 자국</h2>
+<p>스프린트에서는 여섯 대의 타이어 상태를 각각 계산합니다. 관전 대상을 바꾸면 선택한 차의 수치가 표시됩니다. Modern 렌더러에서는 가볍게 미끄러질 때의 연기와 자국을 줄이고 긴 슬라이드와 바퀴 잠김이 더 뚜렷이 보이도록 조정했습니다.</p>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="0.22.0.html">이전 업데이트</a>　·　<a href="../LICENSE.txt">에셋 출처와 라이선스</a></footer>
+</main>
+</body>
+</html>
