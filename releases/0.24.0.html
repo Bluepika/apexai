@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.24.0 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#1b2530}td:last-child,th:last-child{text-align:right}
+td:first-child{font-weight:750}td:last-child{white-space:nowrap}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table{font-size:13px}td,th{padding:8px 4px}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}.results td:nth-child(3),.results th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>APEX <b>GT</b></span><time datetime="2026-12-19">2026. 12. 19</time></header>
+<p class="version">v0.24.0　 /　 APEX GT</p>
+<h1>코너에서 속도를 더 유지하는 AI와<br>직접 조절하는 키보드 조향</h1>
+<p>상하이에서 296 GTB를 따라가 보세요. 긴 7번 코너에서 속도를 얼마나 유지하는지, 14번 헤어핀을 앞두고 어디서 브레이크를 밟는지 살펴보면 달라진 주행을 비교할 수 있습니다.</p>
+<nav><a href="../?track=shanghai&amp;session=sprint&amp;pilot=LEC&amp;physics=new&amp;tyres=on&amp;tc=ON&amp;weather=clear&amp;air=20">LEC 스프린트 관전</a><a href="../?track=shanghai&amp;session=attack&amp;pilot=manual&amp;car=ferrari-296-gtb&amp;physics=new&amp;tyres=on&amp;tc=ON&amp;keyboardAssist=on">296 GTB 직접 운전</a></nav>
+<h2><span>01</span>코너 속도와 제동</h2>
+<p>예선과 스프린트에서 AI가 건조한 코너를 더 빠르게 통과하도록 조정했습니다. 긴 제동 구간에서는 타이어가 코너를 도는 데 쓰는 접지력을 고려해 제동 시점과 페달을 밟는 강도를 정합니다. 타이어 모델을 켜면 앞뒤 차축의 접지력 변화도 반영합니다.</p>
+<h2><span>02</span>키보드 스티어링 보조</h2>
+<p>신규 물리에서 <strong>차고 설정 또는 일시정지 → 스티어링 보조 · 키보드</strong>를 열어 보세요. A·D 또는 방향키를 길게 눌러 앞바퀴가 밀리기 시작하면 조향각이 늘어나는 속도를 낮춰 줍니다. 키를 놓거나 반대쪽으로 돌리는 동작은 그대로입니다.</p>
+<table><thead><tr><th>설정</th><th>기본값</th><th>조절 범위</th></tr></thead>
+<tbody><tr><td>스티어링 보조</td><td>ON</td><td>ON / OFF</td></tr>
+<tr><td>조향 감도</td><td>100%</td><td>70~130%</td></tr>
+<tr><td>전륜 슬립각 여유</td><td>+12% (약 8.34°)</td><td>+0~25%</td></tr></tbody></table>
+<p>감도는 키를 눌렀을 때 바퀴가 돌아가는 빠르기를 정합니다. 슬립각 여유를 높이면 보조가 가장 강해지기 전에 앞바퀴가 조금 더 미끄러질 수 있습니다. 보조를 꺼도 감도는 조절할 수 있습니다.</p>
+<h2><span>03</span>주행 화면</h2>
+<p>기본 계기판에서 노란색 전륜 조향 수치를 뺐습니다. 키보드 보조 설정은 터치 조작과 AI 차량에 영향을 주지 않습니다.</p>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="0.23.1.html">이전 업데이트</a>　·　<a href="../LICENSE.txt">에셋 출처와 라이선스</a></footer>
+</main>
+</body>
+</html>

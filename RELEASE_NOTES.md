@@ -1,3 +1,13 @@
+# APEX GT v0.24.0 · AI 코너 주행과 키보드 조향 보조
+
+2026년 12월 19일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 AI 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=LEC&physics=new&tyres=on&tc=ON&weather=clear&air=20) · [변경 이력](https://bluepika.github.io/apexai/releases/0.24.0.html)
+
+- AI가 예선과 스프린트에서 마른 노면의 코너 속도를 더 유지합니다. 긴 제동 구간에서 코너링에 쓰는 접지력을 고려해 제동 시점과 강도를 정합니다.
+- 신규 물리의 키보드 조향 보조를 켜면 앞바퀴가 밀릴 때 조향각이 늘어나는 속도가 느려집니다. 차고 설정과 일시정지 화면에서 보조를 켜거나 끄고 감도와 슬립각 여유를 조절할 수 있습니다.
+- 기본값은 보조 ON, 조향 감도 100%, 슬립각 여유 +12%입니다. 일반 계기판의 노란색 전륜 조향 수치를 제거했습니다.
+
+---
+
 # APEX GT v0.23.1 · 타이어 온도와 마모, 타임어택 정지 출발
 
 2026년 12월 19일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 타이어 모델 체험](https://bluepika.github.io/apexai/?track=shanghai&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&tyres=on&tc=ON) · [변경 이력](https://bluepika.github.io/apexai/releases/0.23.1.html)
