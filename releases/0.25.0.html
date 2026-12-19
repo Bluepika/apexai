@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.25.0 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#1b2530}td:last-child,th:last-child{text-align:right}
+td:first-child{font-weight:750}td:last-child{white-space:nowrap}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table{font-size:13px}td,th{padding:8px 4px}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}.results td:nth-child(3),.results th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>APEX <b>GT</b></span><time datetime="2026-12-20">2026. 12. 20</time></header>
+<p class="version">v0.25.0　 /　 APEX GT</p>
+<h1>새로워진 상하이 피트와<br>내 차에 맞춘 타이어 설정</h1>
+<p>상하이 홈 스트레이트를 달리며 관중석과 스카이브리지, 33개 개러지를 살펴보세요. 마른 노면에서는 296 GTB를 직접 몰고, 비가 오면 레인 타이어를 장착한 6대의 경기를 관전할 수 있습니다.</p>
+<nav><a href="../?track=shanghai&amp;session=attack&amp;pilot=manual&amp;car=ferrari-296-gtb&amp;physics=new&amp;tyres=on&amp;compound=radial&amp;frontPsi=27&amp;rearPsi=27&amp;tc=ON&amp;weather=clear&amp;air=20">296 GTB 직접 운전</a><a href="../?track=shanghai&amp;session=sprint&amp;pilot=LEC&amp;physics=new&amp;tyres=on&amp;compound=wet&amp;frontPsi=27&amp;rearPsi=27&amp;tc=ON&amp;weather=rain&amp;air=20">우천 스프린트 관전</a></nav>
+<h2><span>01</span>타이어와 냉간 공기압</h2>
+<p>차고에서 <strong>설정 → 신규 물리 → 타이어 온도·마모·공기압 → 적용</strong>을 선택하세요. 첫 실행 시에는 꺼져 있습니다. 스프린트에서는 6대가 같은 설정으로 출발합니다.</p>
+<table><thead><tr><th>타이어</th><th>적정 표면 온도</th><th>열간 목표</th></tr></thead>
+<tbody>
+<tr><td>래디얼</td><td>56–86°C</td><td>34 psi</td></tr>
+<tr><td>소프트</td><td>48–82°C</td><td>33 psi</td></tr>
+<tr><td>미디엄</td><td>62–94°C</td><td>33 psi</td></tr>
+<tr><td>하드</td><td>72–106°C</td><td>33 psi</td></tr>
+<tr><td>레인</td><td>35–65°C</td><td>31 psi</td></tr>
+</tbody></table>
+<p>앞뒤 냉간 공기압은 각각 22~36 psi 안에서 0.5 psi씩 바꿀 수 있습니다. 기본값을 누르면 래디얼과 앞뒤 27 psi로 돌아갑니다. 위 수치는 게임 속 타이어에 적용됩니다.</p>
+<h2><span>02</span>바퀴와 브레이크</h2>
+<p>고속에서 휠이 거꾸로 도는 듯한 현상을 줄였습니다. 신규 물리에서는 브레이크를 밟으면 디스크가 바퀴별로 달아오르고 주행풍에 식습니다. 최신 렌더러에서는 각 디스크의 온도에 따라 붉은빛이 달라집니다.</p>
+<h2><span>03</span>10개 서킷의 변화</h2>
+<p>피트 크루와 장비를 배치하고 랩 표시판, 조명, 거리 표지를 손봤습니다. 노면과 연석에는 마모 흔적을 더하고 트랙 가장자리에 배수구를 설치했습니다.</p>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="0.24.0.html">이전 업데이트</a>　·　<a href="../LICENSE.txt">에셋 출처와 라이선스</a></footer>
+</main>
+</body>
+</html>
