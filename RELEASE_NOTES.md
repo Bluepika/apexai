@@ -1,3 +1,14 @@
+# APEX GT v0.22.0 · 차종별 서스펜션과 충돌 감지 최적화
+
+2026년 12월 19일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 직접 운전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=manual&physics=new) · [변경 이력](https://bluepika.github.io/apexai/releases/0.22.0.html)
+
+- **서스펜션**　새 물리 모드에서 296 GTB, 720S, 우라칸 STO, 911 GT3의 앞뒤 스프링과 댐퍼를 각각 조정했습니다. 연석을 넘거나 코너를 돌 때 바퀴별 하중이 달라집니다.
+- **충돌 감지**　초당 120회 물리 계산을 유지하면서 다음 순간 차체가 움직일 범위에 따라 연속 충돌 감지를 켭니다.
+- **스프린트**　평탄한 그리드에서 출발 신호 후에도 차량이 멈춰 있을 수 있는 문제를 해결했습니다.
+- **빗길 주행**　일부 코너에서 차 뒤쪽이 더 쉽게 미끄러질 수 있습니다. TC와 ABS 설정은 그대로입니다.
+
+---
+
 # APEX GT v0.21.0 · AI 레이싱 라인과 엔진 브레이크
 
 2026년 12월 18일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이에서 ANT 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=ANT) · [변경 이력](https://bluepika.github.io/apexai/releases/0.21.0.html)
