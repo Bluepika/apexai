@@ -1,3 +1,13 @@
+# APEX GT v0.26.0 · 9개 서킷의 풍경과 버전 선택
+
+2026년 12월 20일 · [차고 열기](https://bluepika.github.io/apexai/) · [스즈카 타임어택](https://bluepika.github.io/apexai/?track=suzuka&session=attack&pilot=manual) · [뉘르부르크링 GP 관전](https://bluepika.github.io/apexai/?track=nurburgring&session=sprint&pilot=ANT) · [변경 이력](https://bluepika.github.io/apexai/releases/0.26.0.html)
+
+- 스즈카 교량은 코스 경사에 맞춰 다듬었고 뉘르부르크링 GP 관중석은 지면에 맞게 배치했습니다.
+- 야스 마리나·싱가포르·세팡·스파·실버스톤·몬자·레드불 링의 배경과 주요 시설을 개선했습니다.
+- 차고의 버전 번호를 누르면 첫 공개판부터 최신판까지 18개 버전을 선택할 수 있습니다. 스파에서 296 GTB로 두 버전의 주행감을 비교해 보세요. 이전 버전은 설정과 기록을 따로 저장합니다.
+
+---
+
 # APEX GT v0.25.0 · 상하이 시설과 타이어 설정
 
 2026년 12월 20일 · [차고 열기](https://bluepika.github.io/apexai/) · [우천 스프린트 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=LEC&physics=new&tyres=on&compound=wet&frontPsi=27&rearPsi=27&tc=ON&weather=rain&air=20) · [변경 이력](https://bluepika.github.io/apexai/releases/0.25.0.html)
