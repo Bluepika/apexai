@@ -1,12 +1,12 @@
 # apexai
 APEX GT · 10개 서킷에서 2랩 예선과 6대 3랩 스프린트를 즐길 수 있는 웹 레이싱 게임입니다.
 
-[APEX GT 플레이](https://bluepika.github.io/apexai/) · [v0.26.0 릴리즈 노트](RELEASE_NOTES.md) · [Porsche 911 GT3 직접 선택](https://bluepika.github.io/apexai/?car=porsche-911-gt3-992-2&track=shanghai)
+[APEX GT 플레이](https://bluepika.github.io/apexai/) · [v0.27.0 릴리즈 노트](RELEASE_NOTES.md) · [Porsche 911 GT3 직접 선택](https://bluepika.github.io/apexai/?car=porsche-911-gt3-992-2&track=shanghai)
 
 [스즈카 직접 운전](https://bluepika.github.io/apexai/?track=suzuka&session=attack&pilot=manual) · [첫 공개판으로 스파 주행](https://bluepika.github.io/apexai/v0.10.2.html?track=spa)
 
-차고 왼쪽 위 버전 번호를 누르면 과거 공개 버전을 선택할 수 있습니다.
+10개 서킷마다 노면의 질감과 빛의 반사가 달라집니다. [상하이 High](https://bluepika.github.io/apexai/?track=shanghai&quality=high&session=sprint&pilot=HAM)와 [싱가포르 야간 우천](https://bluepika.github.io/apexai/?track=singapore&quality=high&session=sprint&pilot=LEC&weather=rain)에서 확인해 보세요. 차고 왼쪽 위의 버전 번호를 누르면 19개 공개 버전을 선택할 수 있습니다.
 
-[296 GTB 래디얼 타임어택](https://bluepika.github.io/apexai/?track=shanghai&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&tyres=on&compound=radial&frontPsi=27&rearPsi=27&tc=ON&weather=clear&air=20) · [상하이 레인 타이어 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=LEC&physics=new&tyres=on&compound=wet&frontPsi=27&rearPsi=27&tc=ON&weather=rain&air=20) · [몬자 스프린트](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=manual) · [싱가포르 야간 우천 관전](https://bluepika.github.io/apexai/?track=singapore&session=sprint&pilot=LEC&weather=rain) · [변경 이력](https://bluepika.github.io/apexai/releases/0.26.0.html)
+[296 GTB 래디얼 타임어택](https://bluepika.github.io/apexai/?track=shanghai&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&tyres=on&compound=radial&frontPsi=27&rearPsi=27&tc=ON&weather=clear&air=20) · [상하이 레인 타이어 관전](https://bluepika.github.io/apexai/?track=shanghai&session=sprint&pilot=LEC&physics=new&tyres=on&compound=wet&frontPsi=27&rearPsi=27&tc=ON&weather=rain&air=20) · [몬자 스프린트](https://bluepika.github.io/apexai/?track=monza&session=sprint&pilot=manual) · [싱가포르 야간 우천 관전](https://bluepika.github.io/apexai/?track=singapore&session=sprint&pilot=LEC&weather=rain) · [변경 이력](https://bluepika.github.io/apexai/releases/0.27.0.html)
 
 차량 모델에는 제작자가 지정한 별도 라이선스가 적용됩니다. GT3 원본과 변환 모델은 Ddiaz Design의 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 조건을 따릅니다. [크레딧](LICENSE.txt)
