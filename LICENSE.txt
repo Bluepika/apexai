@@ -27,11 +27,12 @@ paint, lighting, wheel and glass changes. Original authors do not endorse this g
 
 Poly Haven · CC0 1.0
 https://polyhaven.com/license
-https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/asphalt_01
+https://polyhaven.com/a/asphalt_02 (archived versions through v0.26.0)
 https://polyhaven.com/a/kloppenheim_05
 https://polyhaven.com/a/industrial_sunset_puresky
 https://polyhaven.com/a/shanghai_bund
-Asphalt 02 maps are also distributed as UASTC KTX2 with mipmaps.
+Asphalt 01 maps are also distributed as UASTC KTX2 with mipmaps.
 Environment maps are graded at runtime.
 
 The music is retained from APEX GT. The model and environment terms above
@@ -335,3 +336,10 @@ https://sketchfab.com/3d-models/nurburgring-gp-2016-layout-5993aa0140764b4ea23bb
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Selected meshes from this model and the Sepang, Shanghai, Yas Marina and Marina Bay exports credited above are included in the respective circuit packs.
 Adaptations include extraction, welding, projection into local track frames, centimetre quantization, per-face texture colour sampling, relighting and added supports.
+
+Circuit road materials (R3), CC0 1.0, also distributed as UASTC KTX2 with mipmaps
+https://polyhaven.com/a/clean_asphalt
+https://polyhaven.com/a/asphalt_track
+https://ambientcg.com/view?id=Asphalt033
+https://docs.ambientcg.com/license/
+Asphalt Track by Dimitrios Savva, resampled from the 4K Blender pack to 2K.

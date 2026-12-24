@@ -1,3 +1,14 @@
+# APEX GT v0.27.0 · 서킷별 아스팔트와 빛 표현
+
+2026년 12월 24일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 스프린트](https://bluepika.github.io/apexai/?track=shanghai&quality=high&session=sprint&pilot=HAM) · [싱가포르 우천 관전](https://bluepika.github.io/apexai/?track=singapore&quality=high&session=sprint&pilot=LEC&weather=rain) · [변경 이력](https://bluepika.github.io/apexai/releases/0.27.0.html)
+
+- 네 종류의 아스팔트를 바탕으로 10개 서킷의 노면 색과 요철, 마모와 젖은 표면을 다듬었습니다. 타이어 접지력과 주행 물리는 그대로입니다.
+- Modern 렌더러의 조명과 차량 반사, 바퀴 아래 그림자와 원경을 개선했습니다. High와 Ultra에서 모션 블러를 0~100%로 조절할 수 있습니다. 기본값은 45%입니다.
+- 초기 로딩에서 그래픽 장치 준비와 환경 조명 처리를 병렬화했습니다. 차고와 주행 중의 프레임을 구분해 표시합니다.
+- 차고에서 이전 18개 버전도 선택할 수 있습니다.
+
+---
+
 # APEX GT v0.26.0 · 9개 서킷의 풍경과 버전 선택
 
 2026년 12월 20일 · [차고 열기](https://bluepika.github.io/apexai/) · [스즈카 타임어택](https://bluepika.github.io/apexai/?track=suzuka&session=attack&pilot=manual) · [뉘르부르크링 GP 관전](https://bluepika.github.io/apexai/?track=nurburgring&session=sprint&pilot=ANT) · [변경 이력](https://bluepika.github.io/apexai/releases/0.26.0.html)
