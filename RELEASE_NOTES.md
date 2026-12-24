@@ -1,3 +1,14 @@
+# APEX GT v0.28.0 · 가속과 제동 동시 입력
+
+2026년 12월 24일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 296 GTB](https://bluepika.github.io/apexai/?track=shanghai&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&quality=high) · [변경 이력](https://bluepika.github.io/apexai/releases/0.28.0.html)
+
+- 신규 물리에서 전진 중 두 페달을 겹쳐 밟을 수 있습니다. 엔진 구동과 각 바퀴의 제동이 함께 작용합니다.
+- 키보드에서는 W와 S 또는 위·아래 방향키를 함께 누르세요. Shift도 누르면 가속 35%와 제동 25%가 목표입니다. 터치 화면에서는 두 손가락으로 페달을 따로 조절할 수 있습니다.
+- Space는 가속을 끊고 최대 제동을 겁니다. 클래식 물리는 기존처럼 제동을 우선합니다.
+- 차고 왼쪽 위 버전 메뉴에서 직전 v0.27.0을 포함한 이전 19개 버전을 선택할 수 있습니다.
+
+---
+
 # APEX GT v0.27.0 · 서킷별 아스팔트와 빛 표현
 
 2026년 12월 24일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 스프린트](https://bluepika.github.io/apexai/?track=shanghai&quality=high&session=sprint&pilot=HAM) · [싱가포르 우천 관전](https://bluepika.github.io/apexai/?track=singapore&quality=high&session=sprint&pilot=LEC&weather=rain) · [변경 이력](https://bluepika.github.io/apexai/releases/0.27.0.html)
