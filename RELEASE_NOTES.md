@@ -1,3 +1,16 @@
+# APEX GT v0.32.0 · 싱가포르의 밤과 몬자 첫 코너의 탈출로
+
+2026년 12월 27일 · [차고 열기](https://bluepika.github.io/apexai/) · [싱가포르 폭우 관전](https://bluepika.github.io/apexai/?track=singapore&session=sprint&pilot=LEC&car=ferrari-296-gtb&quality=high&physics=new&weather=rain&rain=heavy&camera=cockpit&mirrors=1) · [상세 변경 이력](https://bluepika.github.io/apexai/releases/0.32.0.html)
+
+- Modern에서 네 차종의 콕핏과 실시간 미러를 추가했습니다. 데스크톱 High·Ultra 스프린트 관전에서는 차종을 바꿀 때 생기는 끊김을 줄이기 위해 운전석을 미리 준비합니다.
+- 젖음과 폭우에 따라 와이퍼와 빗줄기가 달라집니다. WebGPU에서 물보라와 싱가포르 야간 조명을 지원합니다. 효과는 기기와 그래픽 설정에 따라 달라집니다.
+- 10개 서킷의 배경을 다듬었습니다. 몬자에서는 Modern의 수동 타임어택·예선 중에 T1 탈출로를 이용할 수 있습니다.
+- 같은 차종의 동일한 차체 부품을 묶어 그려 스프린트의 렌더링 부담을 줄였습니다. 개별 부품 셰이더를 준비한 뒤에도 이 최적화가 유지됩니다.
+- 휴대폰 자이로 조향과 그래픽 설정, 일시정지 메뉴를 개선했습니다. 설정의 시스템 탭에서 게임과 공통 물리 v0.35.0, 렌더러 정보를 확인할 수 있습니다.
+- 차고에서 직전 공개판 v0.28.0을 포함해 총 21개 버전을 선택할 수 있습니다.
+
+---
+
 # APEX GT v0.28.0 · 가속과 제동 동시 입력
 
 2026년 12월 24일 · [차고 열기](https://bluepika.github.io/apexai/) · [상하이 296 GTB](https://bluepika.github.io/apexai/?track=shanghai&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&quality=high) · [변경 이력](https://bluepika.github.io/apexai/releases/0.28.0.html)

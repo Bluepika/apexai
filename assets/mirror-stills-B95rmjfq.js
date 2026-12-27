@@ -1,0 +1,24 @@
+import{Zt as e}from"./main-DFqiDkYN.js";import{createMirrorRig as t}from"./mirror-rig-DbvEvjSJ.js";var n=[[`A`,`기존`],[`B`,`경량 3K`],[`C`,`정밀 8K`]],r=Uint8ClampedArray.from({length:256},(t,n)=>255*new e().setScalar(n/255).convertLinearToSRGB().r);function i(e,t,n,i){let a=e.length/n;if(e.BYTES_PER_ELEMENT!==1||!(a===t*4||i&&a===Math.ceil(t/64)*256))throw Error(`미러 영상 형식을 확인하세요.`);let o=new Uint8ClampedArray(t*n*4);for(let s=0,c=0;s<n;s++){let l=(i?s:n-s-1)*a;for(let n=l+t*4-4;n>=l;n-=4)o[c++]=r[e[n]],o[c++]=r[e[n+1]],o[c++]=r[e[n+2]],o[c++]=e[n+3]}return o}function a(e,t){return e.map(({car:e,color:n,root:r},i)=>{let{position:a,quaternion:o}=t?.[i]??r;return{car:e,color:n,root:{name:r.name,visible:r.visible,userData:{halfBase:r.userData.halfBase},position:a.clone(),quaternion:o.clone()}}})}async function o({renderer:e,terrain:r,climate:a,fleet:o},s){let c={source:s[0].root,style:`296`,visible:!0,aspect:16/9},l=t(e,c,r,{models:s},a,`A`,o);try{let{width:t,height:r}=l.target,a=[];for(let[o]of n){if(l.select(o),!l.frame(a.length*1e3))throw Error(`후방 장면을 그리지 못했습니다.`);let n=await e.readRenderTargetPixelsAsync(l.target,0,0,t,r);a.push(i(n,t,r,e.backend.isWebGPUBackend))}return{images:a,width:t,height:r}}finally{l.dispose()}}var s=`
+#mirrorStills{width:min(96vw, max(540px,99vh),900px);max-width:96vw;max-height:96vh;padding:clamp(10px,2vw,18px);border:1px solid #96abc449;background:#0c141f;color:#eef4ff;font:13px/1.4 system-ui;overflow:auto}
+#mirrorStills::backdrop{background:#020711ce}
+#mirrorStills,#mirrorStills *{touch-action:pan-y}
+#mirrorStills div,#mirrorStills nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#mirrorStills div{justify-content:space-between;margin-bottom:10px}
+#mirrorStills h2{font-size:16px;margin:0;letter-spacing:-.03em}
+#mirrorStills button{font:600 12px system-ui;width:auto;margin:0;background:#25354a;border:1px solid transparent;border-radius:6px;padding:6px 10px}
+#mirrorStills button:is(:hover,:focus-visible){border-color:#e2ff51}
+#mirrorStills [aria-pressed=true]{background:#e2ff51;color:#0c141f}
+#mirrorStills figure{margin:7px 0;position:relative;overflow:hidden;border-radius:7px;background:#152232}
+#mirrorStills figcaption{position:absolute;top:6px;left:6px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;background:#06101eee}
+#mirrorStills b{font:800 13px system-ui;color:#e2ff51;margin-right:6px}
+#mirrorStills canvas{position:static;display:block;width:100%;height:auto}
+#mirrorStills[data-zoom="1"] canvas{transform:scale(1.6)}
+#mirrorStills[data-zoom="2"] canvas{transform:scale(2.5) translateX(-12.5%)}
+#mirrorStills output{display:block;margin-top:10px;color:#a9bed3;font-size:12px}
+@media(max-width:540px){#mirrorStills button{padding:5px 7px}#mirrorStills figcaption{top:3px;left:3px;padding:1px 5px;font-size:10px}}
+`;function c({renderer:e,course:t,climate:r,fleet:i,pool:c,grid:l,root:u}){let d={renderer:e,terrain:t.terrain(),climate:r,fleet:i},f=[a(c,l),a(c)],p=document.createElement(`button`);p.type=`button`,p.textContent=`같은 장면 비교`,p.style.cssText=`margin-right:auto;color:#0c141f;background:#e2ff51`,u.querySelector(`footer`).prepend(p);let m=document.createElement(`dialog`);m.id=`mirrorStills`,m.setAttribute(`aria-labelledby`,`mirrorStillsTitle`),m.innerHTML=`<style>${s}</style>
+   <div><h2 id="mirrorStillsTitle">상하이 · 296 GTB 후방 비교</h2><button>닫기</button></div>
+   <div><nav aria-label="장면"><button>출발 직후</button><button>가속 중</button></nav>
+   <nav aria-label="확대"><button>전체</button><button>중앙 1.6×</button><button>차량 2.5×</button></nav></div>
+   ${n.map(([e,t])=>`<figure><canvas width="512" height="128"></canvas><figcaption><b>${e}</b>${t}</figcaption></figure>`).join(``)}
+   <output></output>`,document.body.append(m);let[h,g]=m.querySelectorAll(`nav`),_=m.querySelector(`output`),v=m.querySelectorAll(`canvas`),y=[],b=0;function x(e,t){Array.from(e.children).forEach((e,n)=>e.setAttribute(`aria-pressed`,String(n===t)))}function S(e){x(g,e),m.dataset.zoom=e}async function C(e){if(!h.firstElementChild.disabled){for(let e of h.children)e.disabled=!0;x(h,e),_.textContent=`후방 장면을 준비하고 있습니다.`;try{let{images:t,width:n,height:r}=y[e]??=await o(d,f[e]);v.forEach((e,i)=>e.getContext(`2d`).putImageData(new ImageData(t[i],n,r),0,0)),b=e,_.textContent=`동일 시점 · 후방 원본 512 × 128 · 거울 유리와 후처리 적용 전`}catch(e){x(h,b),_.textContent=`영상을 불러오지 못했습니다. 장면을 다시 선택하세요.`,console.error(e)}finally{for(let e of h.children)e.disabled=!1}}}Array.from(h.children).forEach((e,t)=>e.onclick=()=>C(t)),Array.from(g.children).forEach((e,t)=>e.onclick=()=>S(t)),S(1),m.querySelector(`button`).onclick=()=>m.close(),p.onclick=()=>{m.showModal(),C(b)}}export{c as addMirrorStills};

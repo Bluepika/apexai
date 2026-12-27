@@ -343,3 +343,83 @@ https://polyhaven.com/a/asphalt_track
 https://ambientcg.com/view?id=Asphalt033
 https://docs.ambientcg.com/license/
 Asphalt Track by Dimitrios Savva, resampled from the 4K Blender pack to 2K.
+
+Red Bull Ring scenery
+env/scenery/common/trees.glb (4,854,376 bytes) — generated using EZ-Tree 1.1.0 by Daniel Greenheck (MIT)
+https://github.com/dgreenheck/ez-tree
+Two broadleaf variants at three LODs, baked with environment/bake-trees.html.
+The three spruces are original models and textures, built with environment/conifers/build.py.
+Adjusted leaf colours, sizes and triangle counts.
+Bark textures from ambientCG via EZ-Tree, CC0 1.0
+https://ambientcg.com/
+https://docs.ambientcg.com/license/
+
+Red Bull Ring surveyed terrain and woodland
+env/scenery/red-bull-ring/range.bin and env/scenery/red-bull-ring/near.bin
+Source: BEV (Bundesamt für Eich- und Vermessungswesen, Austria)
+ALS DTM and ALS DSM, 1 m resolution, 2025-09-15 edition
+https://data.bev.gv.at/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adapted for APEX GT by resampling at 16 m and 4 m and converting to game grids
+with environment/range/build.py. Woodland was derived from DSM minus DTM.
+Alignment used the f1-circuits centreline (MIT), which is not distributed here.
+https://github.com/bacinger/f1-circuits
+The fallback ridgelines and middle ground use procedural geometry generated
+by noise.js and styria.js.
+
+Spa-Francorchamps surveyed terrain and woodland
+env/scenery/spa-francorchamps/range.bin and env/scenery/spa-francorchamps/near.bin
+Service public de Wallonie (SPW), Relief de la Wallonie - Modèle Numérique de
+Terrain (MNT) 2021-2022 (2024-01-23), CC BY 4.0
+https://geodata.wallonie.be/id/a004e570-99d6-4fe5-b83d-49b774409278
+Distant German terrain from Nordrhein-Westfalen DGM1, dl-de/zero-2-0.
+
+Silverstone surveyed terrain and woodland
+env/scenery/silverstone/range.bin and env/scenery/silverstone/near.bin
+Environment Agency, LIDAR Composite DTM 1m
+https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc
+Contains public sector information licensed under the Open Government Licence v3.0.
+© Environment Agency.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Field boundaries and hedgerows are procedurally generated.
+
+Monza surveyed terrain and woodland
+env/scenery/monza/range.bin and env/scenery/monza/near.bin
+Regione Lombardia, DTM 5X5 (ed. 2015), CC BY 4.0.
+Distant elevations up to 60 km may include Regione Piemonte DTM 5 (CC BY 4.0),
+swisstopo swissALTI3D (Open Government Data) and Copernicus GLO-30
+(© DLR e.V., © Airbus Defence and Space GmbH, provided by EU/ESA Copernicus).
+
+Nürburgring GP surveyed terrain and woodland (southern sector)
+env/scenery/nurburgring/range.bin and env/scenery/nurburgring/near.bin
+©GeoBasis-DE / LVermGeoRP 2025, Digitales Geländemodell Gitterweite 1 m
+dl-de/by-2-0 https://www.govdata.de/dl-de/by-2-0
+https://lvermgeo.rlp.de/geodaten-geoshop/open-data
+Modified for APEX GT. Distant terrain may include Nordrhein-Westfalen DGM1
+(dl-de/zero-2-0). The northern landscape retains its procedural geometry.
+
+Suzuka and Sepang surveyed terrain (modified Copernicus DEM GLO-30)
+env/scenery/suzuka/range.bin and env/scenery/suzuka/near.bin
+env/scenery/sepang/range.bin and env/scenery/sepang/near.bin
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+Terrain tiles for Spa-Francorchamps, Silverstone, Monza and Nürburgring GP
+from Mapterhorn, https://mapterhorn.com/
+
+Canopy data for Spa-Francorchamps, Silverstone, Monza, Nürburgring GP, Suzuka and Sepang
+Woodland from Meta and World Resources Institute (WRI), High Resolution Canopy
+Height Maps, 2024, CC BY 4.0. Original satellite imagery © 2016 Maxar.
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adapted for APEX GT by converting elevation and canopy data into game grids
+with environment/range/build.py.
+
+Circuit scenery and ordinary city buildings
+env/scenery/common/palms.glb — original geometry and textures, baked with environment/bake-palms.html.
+env/scenery/singapore/downtown.glb, env/scenery/shanghai/downtown.glb, env/scenery/yas-marina/downtown.glb
+Original geometry modelled in Blender with environment/downtown/build.py. No external models, textures or map data.
+The Singapore towers keep the footprints and heights of the Marina Bay export by Dave Bored (CC BY 4.0) credited above.
+
+Suzuka amusement park, Shanghai canopies and bridges, Sepang canopies and pavilion
+env/scenery/suzuka/park.glb, env/scenery/shanghai/lotus.glb, env/scenery/sepang/leaves.glb
+Modelled in Blender with environment/landmarks/park.py and canopies.py.
+The canopies follow the existing Shanghai and Sepang grandstands credited above.

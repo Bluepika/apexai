@@ -1,0 +1,55 @@
+{
+  "api": 1,
+  "version": "0.35.0",
+  "hz": 120,
+  "engine": {
+    "api": 1,
+    "version": "0.35.0",
+    "hz": 120,
+    "maxVehicleSchema": 7,
+    "id": "d94d2dab72010a38",
+    "entry": "engine/d94d2dab72010a38/engine.mjs",
+    "sha256": "da498a96418c4f9cdd85b451cb6c54536cd1547c5065ffbda034defea9dff2d0"
+  },
+  "vehicles": [
+    {
+      "slot": 0,
+      "slug": "ferrari-296-gtb",
+      "version": "1.6.0",
+      "schema": 7,
+      "id": "4d2ec5539d6e7d92",
+      "entry": "vehicles/ferrari-296-gtb/4d2ec5539d6e7d92/vehicle.mjs",
+      "sha256": "1b2ee132751f07c171d779b3a79b846c3387e2a3fb05785ef8e2f6163d188dce"
+    },
+    {
+      "slot": 1,
+      "slug": "mclaren-720s",
+      "version": "1.5.1",
+      "schema": 7,
+      "id": "42f7c07b21af4826",
+      "entry": "vehicles/mclaren-720s/42f7c07b21af4826/vehicle.mjs",
+      "sha256": "90f6806410db494fd5a297d448197fe8ba008a87b4c2e2d4340b7033f05e03d4"
+    },
+    {
+      "slot": 2,
+      "slug": "lamborghini-huracn-sto-n-a",
+      "version": "1.2.0",
+      "schema": 6,
+      "id": "b1ae5cf1159ff807",
+      "entry": "vehicles/lamborghini-huracn-sto-n-a/b1ae5cf1159ff807/vehicle.mjs",
+      "sha256": "fd04577401f58430d278bebfb3049a3f872128402b455e4617ec1266e4d33d64"
+    },
+    {
+      "slot": 3,
+      "slug": "porsche-911-gt3-992-2",
+      "version": "1.4.0",
+      "schema": 6,
+      "id": "e60f01c71f124693",
+      "entry": "vehicles/porsche-911-gt3-992-2/e60f01c71f124693/vehicle.mjs",
+      "sha256": "852166d80cc23962079c3e82d49837bcbf09333b14c95d074d1b40cf0cd00fe0"
+    }
+  ],
+  "id": "84b1e52bd820538b",
+  "entry": "84b1e52bd820538b/physics.mjs",
+  "sha256": "0ad8bb788cfb21260ce3fa86388e71f85d910e471066f2ed8d1559a8750ecd7e"
+}
