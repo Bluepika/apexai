@@ -1,0 +1,1 @@
+(function(){let e;self.onmessage=({data:t})=>{clearInterval(e);let n=()=>self.postMessage([t.run,performance.timeOrigin+performance.now()]);n(),t.active&&(e=setInterval(n,t.period))}})();

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.32.0 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header a{color:inherit;text-decoration:none}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+caption,h3,summary{font-weight:750;text-align:left}
+caption{padding-bottom:8px}
+td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+th:first-child{text-align:left}
+thead{font-size:14px;color:#c7d4e0;background:#1b2530}
+tbody th{font-weight:500;color:#ced8e3}
+.delta{color:var(--accent);font-weight:750}
+h3{font-size:18px;margin:24px 0 6px;letter-spacing:-.02em}
+details{border:1px solid var(--line);background:#151f2a;border-radius:8px;margin:18px 0;padding:12px 16px}
+summary{cursor:pointer;color:#e5edf7}
+summary::marker{color:var(--accent)}
+details[open] summary{margin-bottom:14px}
+details p,details li,.note{font-size:14px;color:#b9c9d9}
+.links{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:22px;font-size:14px}
+.links a{color:#c7d4e0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table,thead{font-size:13px}td,th{padding:8px 3px;line-height:1.5}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}details{padding:10px}.version{margin-top:32px}tbody th{width:42%}td{white-space:nowrap}h2{padding-top:21px;margin-top:30px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../" aria-label="APEX GT 차고로"><span>APEX <b>GT</b></span></a><time datetime="2026-12-27">2026. 12. 27</time></header>
+<p class="version">v0.32.0　 /　 APEX GT</p>
+<h1>싱가포르의 밤과<br>몬자 첫 코너의 탈출로</h1>
+<p>싱가포르 야간 스프린트에서 296 GTB의 운전석에 앉아 보세요. 와이퍼가 앞유리를 닦아 내면 앞차가 일으킨 물보라 너머로 제동등이 보입니다. 몬자에서는 첫 코너를 지나쳤을 때 블록 사이로 빠져나가 본선으로 돌아올 수 있습니다.</p>
+<p>지난 공개 버전 v0.28.0 이후 네 차종의 콕핏과 실시간 미러, 휴대폰 자이로 조향을 추가했습니다. 10개 서킷의 풍경을 다듬고, 관전 중 시점을 바꿀 때 생기는 끊김을 줄였습니다.</p>
+<nav aria-label="주행 시작">
+<a href="../?track=singapore&amp;session=sprint&amp;pilot=LEC&amp;car=ferrari-296-gtb&amp;quality=high&amp;physics=new&amp;weather=rain&amp;rain=heavy&amp;camera=cockpit&amp;resolution=balanced&amp;aiLine=racing&amp;seed=173&amp;spray=normal&amp;lights=1">싱가포르 폭우 스프린트</a>
+<a href="../?track=monza&amp;session=attack&amp;pilot=manual&amp;car=ferrari-296-gtb&amp;quality=high&amp;physics=new">몬자 직접 운전</a>
+<a href="../?track=spa&amp;session=qualifying&amp;pilot=NOR&amp;car=mclaren-720s&amp;quality=high&amp;physics=new&amp;weather=rain&amp;rain=light&amp;camera=cockpit">스파 젖음 예선</a>
+</nav>
+<div class="links"><a href="#weather">날씨와 서킷</a><a href="#physics">몬자와 물리</a><a href="#controls">설정과 조작</a><a href="#performance">최적화 실측</a><a href="#resolution">해상도와 그림자</a><a href="#version">버전 확인</a></div>
+
+<h2 id="weather"><span>01</span>비가 내리는 싱가포르의 밤</h2>
+<p>WebGPU의 High·Ultra에서는 가까운 가로등 최대 128개와 차량 최대 8대의 전조등·제동등이 주변을 비춥니다. 가까운 구간에서는 노면에 미리 그려 둔 빛을 줄여 빛이 겹쳐 보이지 않도록 했습니다. 이 광원들은 별도 그림자를 만들지 않습니다.</p>
+<p>10개 코스에서 <strong>젖음과 폭우</strong>를 선택할 수 있습니다. Modern 화질을 Medium 이상으로 설정하면 빗줄기와 앞유리의 물방울, 와이퍼의 움직임이 비의 세기에 따라 달라집니다.</p>
+<ul>
+<li><strong>젖음</strong>에서는 폭우에 비해 앞유리의 초기 물방울 수와 새로 맺히는 양이 10%입니다. 와이퍼는 약 8초마다 한 번 왕복합니다.</li>
+<li><strong>폭우</strong>에서는 속도에 따라 와이퍼가 연속으로 움직입니다. WebGPU에서 물보라를 켜면 뒷바퀴가 빠르게 돌수록 물보라가 높게 올라옵니다.</li>
+<li><strong>낮에 비가 오면</strong> 전조등을 야간 광량의 25%로 켭니다. 싱가포르와 야스 마리나는 기존 광량을 유지합니다.</li>
+</ul>
+<h3>일곱 서킷의 실측 지형</h3>
+<p>레드불링, 스파, 실버스톤, 몬자, 스즈카, 세팡과 뉘르부르크링 GP 남쪽의 지형을 실측 자료에 맞췄습니다. 상하이 메인 직선 위로 뻗은 두 날개와 유리 탑, 야스 마리나의 호텔, 싱가포르의 대관람차도 눈여겨보세요.</p>
+<p>10개 서킷의 관중석과 피트에 재질에 따라 빛이 다르게 반사됩니다. 코스 곳곳에는 관중과 마셜, 바람에 펄럭이는 깃발을 추가했습니다.</p>
+
+<h2 id="physics"><span>02</span>몬자 T1에서 제동 지점을 놓쳤다면</h2>
+<p>Modern에서 296 GTB·720S·우라칸 STO·911 GT3로 <strong>타임어택 또는 예선을 직접 운전</strong>하면 T1 탈출로를 지나 본선에 복귀할 수 있습니다. 공통 물리 v0.35.0이 차량과 스티로폼 블록 32개의 충돌을 같은 공간에서 초당 120회 계산합니다. 밀려난 블록은 차량이 충분히 멀어진 뒤 원래 위치로 돌아갑니다.</p>
+<p>탈출로에서도 코스 진행 거리를 이어서 계산합니다. 트랙 한계를 벗어난 랩은 무효이며 다음 정상 랩부터 다시 개인 기록을 세울 수 있습니다. 스프린트·AI 주행·Classic·입력 재생은 기존 본선을 사용합니다. 상하이 T14에서는 연석 도색 간격과 흰선 부근 이탈 판정도 정리했습니다.</p>
+
+<h2 id="controls"><span>03</span>운전석 시점과 휴대폰 조향</h2>
+<p>Modern에서 <kbd>C</kbd>로 콕핏 시점을 선택하세요. 296 GTB, 720S, 우라칸 STO, 911 GT3 모두 신규 물리에서 가속과 제동, 코너와 연석을 지날 때 차의 움직임을 따라 시선이 달라집니다. <kbd>I</kbd>로 실시간 미러를 켜고 끌 수 있습니다.</p>
+<p><strong>휴대폰을 운전대처럼 사용하려면</strong> 직접 운전에서 <strong>설정 → 조작 → 모바일 조향 → 자이로</strong>를 선택하고 동작 센서 접근을 허용하세요. 휴대폰을 가로로 세워 좌우로 돌리면 됩니다. 중심이 어긋나면 휴대폰을 정면으로 들고 화면 아래 핸들의 중앙을 누르세요.</p>
+<h3>설정 미리보기와 단축키</h3>
+<p>PC에서는 가운데 팝업과 왼쪽 메뉴, 모바일에서는 전체 화면과 가로 탭으로 9개 설정 항목을 탐색합니다. 조향 감도·슬립각·자이로 입력을 미리 보고, 일시정지한 장면에서 그래픽 설정의 변경 전후를 비교할 수 있습니다. 각 항목을 기본값으로 복원할 수 있고 주행 중 바꿀 수 없는 설정은 잠깁니다.</p>
+<p>직접 운전 기본값은 <strong>TC SPORT · ABS 2</strong>입니다. 스프린트 AI의 전자장비 설정과 분리했고 신규 물리에서는 타이어 온도·마모·공기압을 기본 적용합니다. 저장한 설정과 주소의 지정값이 우선합니다.</p>
+<p>주행과 관전의 일시정지 메뉴를 나눴습니다. <kbd>Esc</kbd>로 이전 메뉴에 돌아가고 <kbd>F1</kbd>으로 현재 모드의 단축키를 확인하세요. 직접 운전 중 외부·보닛 시점에서 <kbd>I</kbd>를 누르면 조향 보조를 전환합니다. 스프린트 관전에서는 <kbd>1</kbd>~<kbd>6</kbd>으로 해당 순위 차량을 선택합니다.</p>
+<h3>그래픽 → 특수 효과</h3>
+<p>실행 중인 그래픽 백엔드에 따라 사용할 수 있는 항목이 달라집니다. WebGPU에서는 번개를 켜고 끌 수 있습니다. 물보라는 Medium 이상, 싱가포르 야간 조명은 High·Ultra에서 지원합니다. 물보라를 끄면 기본 분사도 사라지고 비와 노면 물리는 유지됩니다.</p>
+<p><strong>Modern WebGL 2 및 Classic WebGL 2</strong>에서는 저장값에 관계없이 세 효과가 모두 꺼지고 스위치가 잠깁니다. Modern WebGL 2의 Medium 이상에서는 빗줄기와 콕핏 와이퍼가 계속 작동합니다. Classic은 외부·보닛 시점을 유지합니다.</p>
+
+<h2 id="performance"><span>04</span>여러 대를 그릴 때와 관전 시점을 바꿀 때</h2>
+<h3>같은 차종의 부품을 한 번에 그립니다</h3>
+<p>Modern 스프린트에서 같은 차종이 여러 대 보이면 모양과 재질이 같은 차체 부품을 묶어 그래픽 장치에 보내는 그리기 명령을 줄입니다. 차마다 다른 도장과 조명, 유리, 바퀴는 따로 그리고, 미러와 반사에는 기존 모델을 그대로 사용합니다.</p>
+<p>출발 전에 차체 일부의 셰이더를 미리 컴파일한 뒤 첫 화면에서 부품을 다시 하나씩 그리던 문제도 고쳤습니다. 이제 경기가 시작된 뒤에도 부품을 묶어서 그립니다.</p>
+<h3>출발 전에 준비하는 그래픽</h3>
+<p>나무·건물·다리의 재질과 모양에 맞춰 필요한 셰이더를 골라 주 화면과 반사용으로 미리 컴파일합니다. 마른 노면에서는 타이어 자국과 연기, 우천에서는 지원되는 물보라와 앞유리를 준비합니다. WebGL 2는 첫 그리기에서 남은 작업이 끝나는 경우가 있어 로딩 화면 뒤에서 한 번 더 그립니다.</p>
+<p><strong>데스크톱 High·Ultra의 AI 스프린트 관전</strong>에서는 출발 차량에 더해 다른 차종의 운전석도 하나씩 준비합니다. 준비한 운전석은 해당 차량을 다시 선택할 때 재사용하고 경기가 끝나면 해제합니다. 같은 차종의 다른 드라이버와 실시간 미러는 처음 선택할 때 만듭니다. 수동 운전·터치 화면·Low·Medium은 기존처럼 출발 차량만 준비합니다.</p>
+<p>이렇게 하면 관전 전환 중 처리할 일이 줄어드는 대신 출발 전 대기 시간과 메모리 사용량이 늘 수 있습니다. 사전 준비만으로 모든 끊김이 사라지지는 않았습니다.</p>
+
+<h3 id="cockpit">296 GTB에서 처음으로 720S를 선택했을 때</h3>
+<p>싱가포르 폭우 스프린트에서 출발 차량의 콕핏만 준비한 경우와 네 차종의 콕핏을 미리 준비한 경우를 비교했습니다. 출발 신호가 꺼진 뒤 가장 긴 프레임 간격은 미러를 끄면 <strong>149.3 → 90.7ms</strong>, 켜면 <strong>145.4 → 84.3ms</strong>로 줄었습니다.</p>
+<table>
+<caption>첫 관전 전환을 포함한 주행 초반의 최대 프레임 간격</caption>
+<thead><tr><th scope="col">미리 준비한 콕핏</th><th scope="col">미러 끔</th><th scope="col">미러 켬</th></tr></thead>
+<tbody>
+<tr><th scope="row">출발 차량만</th><td>149.3ms</td><td>145.4ms</td></tr>
+<tr><th scope="row">네 차종 모두</th><td>90.7ms</td><td>84.3ms</td></tr>
+<tr class="delta"><th scope="row">최대 간격 감소율</th><td>39.2%</td><td>42.0%</td></tr>
+</tbody>
+</table>
+<p class="note">조건별로 한 번씩 측정했습니다. 네 경우 모두 33ms를 넘긴 프레임은 한 번씩 있었습니다. 이 수치는 콕핏 사전 준비 범위를 바꿨을 때의 결과입니다. 차량 부품 합쳐 그리기의 효과와 경기 전체의 평균 프레임률은 이 비교로 알 수 없습니다.</p>
+<details>
+<summary>관전 전환 측정 조건과 CPU·GPU 사용 시간</summary>
+<p>데스크톱 1280×720에서 Modern WebGPU High, 균형 58%, 목표 60fps로 차량 6대가 달렸습니다. 296 GTB의 콕핏에서 출발해 약 5초에 720S로 바꿨고, 약 8초에 측정을 마쳤습니다. 미러를 켠 경우에는 출발 후 약 2초에 처음 켰습니다.</p>
+<table>
+<caption>네 차종의 콕핏을 준비한 경우</caption>
+<thead><tr><th scope="col">측정 항목</th><th scope="col">미러 끔</th><th scope="col">미러 켬</th></tr></thead>
+<tbody>
+<tr><th scope="row">33ms 초과 프레임</th><td>1 / 475</td><td>1 / 473</td></tr>
+<tr><th scope="row">렌더링 CPU 최대</th><td>95.6ms</td><td>81.5ms</td></tr>
+<tr><th scope="row">CPU P95</th><td>6.8ms</td><td>6.6ms</td></tr>
+<tr><th scope="row">GPU P95</th><td>4.2ms</td><td>5.6ms</td></tr>
+<tr><th scope="row">사전 컴파일</th><td>1,112.2ms</td><td>1,374.7ms</td></tr>
+<tr><th scope="row">렌더러 메모리 최대</th><td>276.5MiB</td><td>279.1MiB</td></tr>
+</tbody>
+</table>
+<p>프레임 간격은 화면을 연속해서 그리기 시작한 두 시각의 차이입니다. 60fps에서 목표 간격은 약 16.7ms입니다. 렌더링 CPU 시간은 반사 계산을 포함해 CPU가 그리기 작업을 처리한 시간입니다. 두 값의 측정 구간이 달라 CPU 시간이 더 길게 나올 수 있습니다. P95는 측정값의 95%가 해당 시간 이하라는 뜻입니다. 사전 컴파일 시간은 전체 로딩 중 일부입니다.</p>
+</details>
+
+<h2 id="resolution"><span>05</span>해상도와 그림자에 쓰는 시간</h2>
+<p>자동으로 해상도가 바뀔 때 화면이 한 프레임씩 깜박이던 문제를 수정했습니다. 해상도 조절의 기본값은 <strong>자동</strong>입니다. High·Ultra에서는 내부 화면의 가로·세로를 품질 67%, 균형 58%, 성능 50% 중 하나로 고정할 수 있습니다. 이전 프레임 정보와 현재 화면을 결합하는 TAAU가 출력 크기로 복원합니다. 비율을 낮추면 GPU 부담을 줄일 수 있지만 작은 표지나 멀리 있는 물체의 윤곽이 흐려질 수 있습니다.</p>
+<p>모바일에서 WebGPU를 사용할 수 있고 논리 코어가 6개 이상이면 초기 권장값은 High·30fps입니다. 기기에서 실제로 유지되는 프레임은 주행 장면과 발열 상태에 따라 달라집니다.</p>
+<details>
+<summary>별도 성능 비교 · 싱가포르 20대 고속 장면</summary>
+<p>2560×1440 WebGPU High로 같은 장면을 반복해 측정했습니다. 야간 조명과 폭우, 물보라를 켜고 번개와 동적 해상도를 껐습니다. 20대를 210·246km/h로 번갈아 배치하고 마지막 차를 따라갔습니다. 모드마다 4회, 632프레임 중 GPU 표본 160개를 측정했습니다.</p>
+<table>
+<caption>해상도별 GPU 시간과 프레임 간격</caption>
+<thead><tr><th scope="col">내부 해상도</th><th scope="col">GPU 중앙값</th><th scope="col">간격 P95</th></tr></thead>
+<tbody>
+<tr><th scope="row">원본 100%</th><td>17.50ms</td><td>31.90ms</td></tr>
+<tr><th scope="row">품질 67%</th><td>11.14ms</td><td>22.30ms</td></tr>
+<tr><th scope="row">균형 58%</th><td>9.83ms</td><td>17.20ms</td></tr>
+<tr><th scope="row">성능 50%</th><td>8.78ms</td><td>19.00ms</td></tr>
+</tbody>
+</table>
+<p>균형 모드의 GPU 중앙값은 원본보다 43.8% 낮았습니다. 성능 모드는 GPU 시간이 가장 짧았으나 프레임 간격 P95는 균형 모드가 더 짧았습니다. 이 반복 장면에서는 AI 판단·HUD·60fps 제한을 제외했습니다. 실제 경기와 기기에 따라 결과가 달라집니다.</p>
+</details>
+<p><strong>그림자</strong>는 추적 차량의 원본 형태를 유지하고 주변 차량은 화면에서 보이는 크기와 차량 수에 따라 세부 수준을 조절합니다. 폭우에서는 지면에 닿는 부분의 그림자를 남기고 방향광 그림자 계산을 줄입니다.</p>
+<p><strong>텍스처</strong>는 Modern의 나무 3종과 트랙 시설물에 KTX2 압축을 적용했습니다. 해당 모델 4개의 파일 크기 합계는 37.29MB에서 23.18MB로 줄었습니다. 이 수치는 파일 용량이며 GPU 메모리 절감량은 따로 측정하지 않았습니다. 차량 네 대는 원본 모델을 사용합니다.</p>
+
+<h2 id="version"><span>06</span>실행 중인 버전 확인하기</h2>
+<p><strong>설정 → 시스템</strong>에서 게임과 물리 엔진, 렌더러 버전을 확인하세요. v0.32.0은 공통 물리 v0.35.0을 사용합니다. Modern은 M3.3 · Three.js r187, Classic은 Three.js r179 · WebGL 2입니다.</p>
+<p>차고 왼쪽 위의 버전 번호를 누르면 직전 공개 버전 v0.28.0을 비롯한 이전 버전으로 돌아갈 수 있습니다.</p>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="./0.28.0.html">이전 변경 이력 v0.28.0</a></footer>
+</main></body></html>
