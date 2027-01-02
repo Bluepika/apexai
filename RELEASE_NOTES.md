@@ -1,3 +1,17 @@
+# APEX GT v0.34.0 · 열 개 서킷의 풍경과 햇빛 아래 달라지는 그림자
+
+2027년 1월 2일 · [차고 열기](https://bluepika.github.io/apexai/) · [상세 릴리즈 노트](https://bluepika.github.io/apexai/releases/0.34.0.html)
+
+- 스파의 숲과 라디옹, 세팡의 열대 식생, 싱가포르와 상하이, 야스 마리나의 물가를 다듬었습니다.
+- 건물 59동과 주택 12채, 타이어 방호벽 51곳을 개선하고 타이어벽과 돔의 셰이더를 출발 전에 준비합니다.
+- 데스크톱 WebGPU에서는 고정된 배경 그림자를 재사용합니다. WebGL 2와 터치 기기는 실시간 그림자를 유지합니다.
+- [v0.33.0의 변경 사항](https://bluepika.github.io/apexai/releases/0.33.0.html)도 이번 공개판에 포함했습니다. 젖은 노면과 폭우의 그립을 구분하고 비가 올 때 TC ON과 ABS 5로 시작합니다.
+- 처음 서킷에 들어갈 때 배경 데이터가 추가됩니다. 높은 해상도에서 주행이 끊기면 Medium을 권장합니다.
+
+[스파 주행](https://bluepika.github.io/apexai/?track=spa&session=attack&pilot=manual&car=ferrari-296-gtb&physics=new&quality=high&weather=clear) · [리소스 출처와 이용 조건](LICENSE.txt)
+
+---
+
 # APEX GT v0.32.0 · 싱가포르의 밤과 몬자 첫 코너의 탈출로
 
 2026년 12월 27일 · [차고 열기](https://bluepika.github.io/apexai/) · [싱가포르 폭우 관전](https://bluepika.github.io/apexai/?track=singapore&session=sprint&pilot=LEC&car=ferrari-296-gtb&quality=high&physics=new&weather=rain&rain=heavy&camera=cockpit&mirrors=1) · [상세 변경 이력](https://bluepika.github.io/apexai/releases/0.32.0.html)

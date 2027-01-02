@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX GT v0.33.0 · 변경 이력</title>
+<style>
+:root{color-scheme:dark;--accent:#e8ff38;--line:#35414c;--muted:#a8b7c6}
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#eef2f7;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,52px) 70px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font-weight:800}
+header a{color:inherit;text-decoration:none}
+header span{font:italic 1000 24px Arial;letter-spacing:-1px}
+header span b{color:var(--accent)}
+time,small{color:var(--muted);font-size:14px}
+h1{font-size:clamp(33px,5vw,54px);letter-spacing:-.055em;line-height:1.18;margin:14px 0 18px}
+h2{font-size:clamp(21px,3.5vw,28px);line-height:1.38;letter-spacing:-.04em;border-top:1px solid var(--line);margin:40px 0 14px;padding-top:28px}
+h2 span,.version{font:bold italic 16px Arial;letter-spacing:.025em;color:var(--accent);margin-right:16px}
+.version{margin:48px 0 0}
+p{margin:10px 0;color:#ced8e3}strong{color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:800;margin-top:26px}
+nav a:first-child{color:#0c121a;background:var(--accent);text-decoration:none;padding:9px 17px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+caption,h3,summary{font-weight:750;text-align:left}
+caption{padding-bottom:8px}
+td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+th:first-child{text-align:left}
+thead{font-size:14px;color:#c7d4e0;background:#1b2530}
+tbody th{font-weight:500;color:#ced8e3}
+.delta{color:var(--accent);font-weight:750}
+h3{font-size:18px;margin:24px 0 6px;letter-spacing:-.02em}
+details{border:1px solid var(--line);background:#151f2a;border-radius:8px;margin:18px 0;padding:12px 16px}
+summary{cursor:pointer;color:#e5edf7}
+summary::marker{color:var(--accent)}
+details[open] summary{margin-bottom:14px}
+details p,details li,.note{font-size:14px;color:#b9c9d9}
+.links{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:22px;font-size:14px}
+.links a{color:#c7d4e0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+kbd{font:700 14px ui-monospace,monospace;border:1px solid #536478;border-radius:4px;padding:1px 5px;background:#1b2631;color:white}
+ol{padding-left:1.3rem}li{margin:6px 0;color:#ced8e3}li::marker{color:var(--accent);font-weight:bold}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){table,thead{font-size:13px}td,th{padding:8px 3px;line-height:1.5}header span{font-size:20px}h2 span{margin-right:8px}body{font-size:15px}details{padding:10px}.version{margin-top:32px}tbody th{width:42%}td{white-space:nowrap}h2{padding-top:21px;margin-top:30px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../" aria-label="APEX GT 차고로"><span>APEX <b>GT</b></span></a><time datetime="2026-12-29">2026. 12. 29</time></header>
+<p class="version">v0.33.0　 /　 APEX GT</p>
+<h1>빗속의 시야와<br>젖은 노면의 그립</h1>
+<p>싱가포르에서 같은 차로 젖음과 폭우를 번갈아 달려 보세요. 폭우에서는 노면의 그립이 더 낮아집니다. 평소보다 일찍 브레이크를 밟고, 코너를 빠져나갈 때 가속 페달을 조금씩 열어 보세요.</p>
+<nav aria-label="주행 시작">
+<a href="../?track=singapore&amp;session=attack&amp;pilot=manual&amp;car=ferrari-296-gtb&amp;physics=new&amp;weather=rain&amp;rain=light&amp;air=20&amp;tyres=on&amp;compound=radial&amp;frontPsi=27&amp;rearPsi=27&amp;quality=high&amp;camera=cockpit">296 GTB로 젖은 노면 주행</a>
+<a href="../?track=singapore&amp;session=attack&amp;pilot=manual&amp;car=ferrari-296-gtb&amp;physics=new&amp;weather=rain&amp;rain=heavy&amp;air=20&amp;tyres=on&amp;compound=radial&amp;frontPsi=27&amp;rearPsi=27&amp;quality=high&amp;camera=cockpit">같은 조건에서 폭우 주행 ↗</a>
+</nav>
+<h2><span>01</span>젖음과 폭우의 제동 거리가 달라집니다</h2>
+<table>
+<caption>기온 20°C 기준 노면 그립 배율</caption>
+<thead><tr><th scope="col">날씨</th><th scope="col">v0.32.0</th><th scope="col">v0.33.0</th></tr></thead>
+<tbody>
+<tr><th scope="row">젖음</th><td>0.78</td><td class="delta">0.84</td></tr>
+<tr><th scope="row">폭우</th><td>0.78</td><td class="delta">0.70</td></tr>
+</tbody></table>
+<p>기온에 따른 보정은 유지했습니다. 이전 링크에서 비의 강도를 지정하지 않았다면 기존 배율 0.78과 기존 기록을 사용합니다. 젖음과 폭우의 랩 기록은 각각 저장합니다.</p>
+<p>새 물리 모드에서 비를 선택하면 직접 운전과 AI 모두 <strong>TC ON · ABS 5</strong>로 시작합니다. 빗속에서 보조 장치를 조정해도 건조한 날의 설정은 보존됩니다. 우천 강도를 바꾸면 우천 기본값으로 돌아갑니다.</p>
+<h2><span>02</span>주행 중 잔상과 먼 풍경을 다듬었습니다</h2>
+<p>Modern High와 Ultra에서 화면을 확대할 때 이전 프레임의 다섯 지점을 읽어 현재 화면을 복원합니다. 이 방식(TAAU)은 움직이는 배경의 윤곽을 선명하게 유지하고 빠르게 떨어지는 빗줄기의 잔상을 줄이는 데 쓰입니다.</p>
+<p>10개 서킷의 하늘과 안개색을 시간대와 날씨에 맞췄습니다. 지형과 나무에도 같은 색 보정을 적용하고 안개의 가시거리는 유지했습니다. 젖은 노면의 화면 반사와 콕핏 유리, 그림자 처리도 새 렌더러에 맞췄습니다.</p>
+<h2><span>03</span>출발과 시점 전환 때 필요한 셰이더를 미리 준비합니다</h2>
+<p>휠과 브레이크 캘리퍼를 로딩 중에 미리 그립니다. 여러 대를 한 번에 그리다가 화면에 한 대만 남을 때 필요한 차체 셰이더도 함께 준비합니다. 주행 도중 그래픽 처리가 잠시 멈추는 원인을 줄이는 변경으로, 첫 로딩 시간과 실제 프레임 간격은 기기마다 다릅니다.</p>
+<h2><span>04</span>실행 중인 버전 확인하기</h2>
+<p><strong>설정 → 시스템</strong>에서 게임 v0.33.0과 공통 물리 v0.35.0을 확인하세요. Modern은 M3.3 · Three.js r188을 사용합니다. Classic은 Three.js r179 · WebGL 2를 유지합니다.</p>
+<footer><a href="../">차고로 돌아가기</a>　·　<a href="./0.32.0.html">이전 변경 이력 v0.32.0</a></footer>
+</main></body></html>

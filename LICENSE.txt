@@ -35,6 +35,15 @@ https://polyhaven.com/a/shanghai_bund
 Asphalt 01 maps are also distributed as UASTC KTX2 with mipmaps.
 Environment maps are graded at runtime.
 
+House roof and wall textures from Poly Haven, CC0 1.0
+https://polyhaven.com/a/clay_roof_tiles_03
+https://polyhaven.com/a/roof_slates_03
+https://polyhaven.com/a/painted_plaster_wall
+https://polyhaven.com/a/weathered_planks
+https://polyhaven.com/a/old_stone_wall
+Resized, colour-adjusted and packed into KTX2 colour/roughness and normal
+maps for env/scenery/houses/. Roofs and walls are tinted at runtime.
+
 The music is retained from APEX GT. The model and environment terms above
 do not grant rights to the music. Track data licenses are embedded in index.html.
 
@@ -304,7 +313,10 @@ percussion and mixed into Redline Run. No film soundtrack audio is included.
 Tree-01 A and B — Low Poly Tree Scene Free by Nicholas-3D
 https://sketchfab.com/3d-models/low-poly-tree-scene-free-89daa5e21f0d4f08a59dba0d566e88bd
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
-Two trees isolated, grounded, resized and instanced. Original textures retained.
+Two trees isolated, grounded, resized and instanced with their original textures.
+For distant views, trunk geometry and leaf cards were simplified. New colour
+and normal maps were rendered from the trees for two crossed planes.
+env/scenery/common/tree-01-far.glb and floor-tree-01-far*.ktx2
 
 Race Track Assets Pack by Cherk (https://sketchfab.com/alex20010804)
 https://sketchfab.com/3d-models/race-track-assets-pack-4a863e7005d647adb2f72775cf41e808
@@ -419,7 +431,40 @@ env/scenery/singapore/downtown.glb, env/scenery/shanghai/downtown.glb, env/scene
 Original geometry modelled in Blender with environment/downtown/build.py. No external models, textures or map data.
 The Singapore towers keep the footprints and heights of the Marina Bay export by Dave Bored (CC BY 4.0) credited above.
 
+Yas Marina hotel, Monza banking and Nürburg Castle
+env/scenery/yas-marina/hotel.glb, env/scenery/monza/bank.glb, env/scenery/nurburgring/castle.glb
+Modelled in Blender. The hotel roof curvature follows the Yas Marina layout
+by Dave Love credited above (CC BY 4.0). Dimensions and proportions were adapted.
+
 Suzuka amusement park, Shanghai canopies and bridges, Sepang canopies and pavilion
 env/scenery/suzuka/park.glb, env/scenery/shanghai/lotus.glb, env/scenery/sepang/leaves.glb
 Modelled in Blender with environment/landmarks/park.py and canopies.py.
 The canopies follow the existing Shanghai and Sepang grandstands credited above.
+
+Scanned vegetation, surfaces and tyre barriers
+Quixel Megascans assets from Fab, adapted for APEX GT
+https://www.fab.com/eula
+
+These assets are licensed only for use as embedded components of the
+compiled APEX GT game. You may not extract, redistribute or reuse them
+outside the game. No software license for this repository grants rights
+to these third-party assets. All rights remain with their licensors.
+이 리소스는 APEX GT 게임에 포함된 상태로만 이용할 수 있습니다.
+게임 외부로 추출하거나 별도 배포 및 재사용하는 것을 금지합니다.
+
+Roadside grasses — Grass Clumps (rbdoo) and Wild Grass (vlkhcbxia).
+Woodland — Fallen Pine Needles (xdoldde), Mossy Forest Floor (vfylbge),
+Beech Fern (vmkpdbeia), Forest European Broadleaf Rock L 04 (xlqjedd),
+Elderberry (wfzobb2ia) and Dry Fallen Leaves (vetladiaw).
+Tropical scenery — Xanadu (siroZ), Cat Palm (tjejafeia), Taro (sjli7)
+and Jungle Ground (tjeiabug).
+City scenery — Lawn Grass (tkynejer), Desert Sand (sfimkzh),
+Dead Shrubs (vdknafgha) and Concrete Pavement (wjvnbdv).
+Run-off area — Gravel Ground (vmbicjug).
+Buildings — Metal Panels Facade (ugtncdco), Metal Roofing Sheet (vhnheamfw)
+and Concrete Wall (vhjldck).
+Tyre barriers — Urban Race Track Tires Rubber Painted (xiwcfiesc).
+
+The models were selected, simplified and regrouped for real-time rendering.
+Textures were resized, repacked or converted to KTX2 for the game.
+The tyre model was rearranged into columns with three levels of detail.
